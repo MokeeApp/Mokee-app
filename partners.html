@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><rect width='1000' height='1000' rx='200' fill='%23080E04'/><path d='M543,832l-25-19c-24-18-53-30-83-33c-52-5-105,15-140,54L172,970L56,865l122-136c57-64,56-162-3-224l-21-23l86-96l25,22c26,22,57,36,91,39c48,5,96-11,131-45l23-22l96,86l-19,25c-52,68-44,163,18,221l24,23L543,832Z' fill='%23c6ff00'/><path d='M1000,227v773H669V368c-14-14-22-22-37-37H0V0h773C862,89,912,139,1000,227Z' fill='%23c6ff00'/></svg>" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOKEE Partners — Add Crypto Inheritance to Your Product</title>
+<meta name="description" content="Your users have no fail-safe for their crypto. MOKEE adds one. Two lines of code. Free. Non-custodial. Ships today.">
+<meta property="og:title" content="MOKEE Partners — The Layer Your Product Is Missing">
+<meta property="og:description" content="90% of your users will lose their crypto if something goes wrong. Add a fail-safe in 10 minutes. Free forever.">
+<meta property="og:url" content="https://mokee.app/partners">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mokee.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@MokeeApp">
+<meta name="twitter:title" content="MOKEE Partners — The Layer Your Product Is Missing">
+<meta name="twitter:description" content="90% of your users will lose their crypto if something goes wrong. Add a fail-safe in 10 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   TOKENS — identical to main page
+══════════════════════════════════════ */
+:root{
+  --f:#080E04;--d1:#0D1A06;--d2:#0B1505;--d3:#080D03;--d4:#050800;
+  --card:rgba(13,26,6,.72);--c2:rgba(8,16,3,.88);
+  --mint:#C8FF00;--mb:rgba(200,255,0,.13);--ms:rgba(200,255,0,.06);--mg:rgba(200,255,0,.09);
+  --iv:#EFFFCC;--b1:rgba(239,255,204,.72);--b2:rgba(239,255,204,.48);--b3:rgba(239,255,204,.28);
+  --e1:rgba(239,255,204,.06);--e2:rgba(239,255,204,.10);--e3:rgba(239,255,204,.16);
+  --red:#EF6060;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;overflow-x:hidden;max-width:100vw}
+body{font-family:'Inter',sans-serif;background:var(--f);color:var(--iv);-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;position:relative}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");background-size:150px}
+
+/* ── UTILITIES ── */
+.sr{opacity:0;transform:translateY(16px)}
+.mint{color:var(--mint)}
+.slabel{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.slabel::before{content:'//';opacity:.45;font-size:9px}
+.bmint{display:inline-flex;align-items:center;gap:8px;padding:15px 32px;background:var(--mint);color:var(--f);font-size:14px;font-weight:700;letter-spacing:-.01em;border-radius:100px;transition:opacity .15s,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.bmint:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,255,0,.22)}
+.boutline{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;color:var(--b2);border:1px solid var(--e2);font-size:14px;font-weight:500;border-radius:100px;transition:color .15s,border-color .15s}
+.boutline:hover{color:var(--iv);border-color:var(--e3)}
+.arr{display:inline-block;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.bmint:hover .arr{transform:translateX(4px)}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;height:62px;padding:0 52px;display:flex;align-items:center;justify-content:space-between;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+#nav.solid{background:rgba(3,7,1,.97);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);border-color:var(--e1)}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-wm{font-weight:800;font-size:16px;letter-spacing:.07em;color:var(--iv)}
+.nav-pill{display:flex;align-items:center;gap:7px;padding:5px 14px;background:var(--ms);border:1px solid var(--mb);border-radius:100px;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.nav-back{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--b3);transition:color .15s;display:flex;align-items:center;gap:6px}
+.nav-back:hover{color:var(--mint)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-app{padding:9px 20px;background:var(--mint);color:var(--f);font-size:12px;font-weight:700;border-radius:100px;transition:opacity .15s}
+.nav-app:hover{opacity:.88}
+.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;padding:4px}
+.nbl{width:100%;height:1.5px;background:var(--iv);border-radius:2px;transition:all .28s cubic-bezier(.16,1,.3,1);transform-origin:center}
+#nav.open .nbl:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+#nav.open .nbl:nth-child(2){opacity:0;transform:scaleX(0)}
+#nav.open .nbl:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.drawer{position:fixed;inset:0;z-index:490;background:rgba(3,6,1,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.drawer.open{opacity:1;pointer-events:auto}
+.dl{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--iv);padding:12px 32px;text-align:center;transition:color .15s;width:100%}
+.dl:hover{color:var(--mint)}
+.dc{margin-top:20px;padding:16px 48px;background:var(--mint);color:var(--f);font-size:15px;font-weight:700;border-radius:100px}
+.dx{position:absolute;top:22px;right:22px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--b3);cursor:pointer;transition:color .15s}
+.dx:hover{color:var(--iv)}
+
+/* ══════════════════════════════════════
+   HERO — Split editorial
+══════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--e1);
+  background:var(--d4);
+}
+.hero-text{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:120px 72px 80px;
+  position:relative;
+  border-right:1px solid var(--e1);
+}
+.hero-text::after{
+  content:'';position:absolute;top:0;bottom:0;right:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--e2) 20%,var(--e2) 80%,transparent);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 14px;border:1px solid var(--mb);border-radius:100px;
+  font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mint);background:var(--ms);margin-bottom:44px;
+  width:fit-content;
+  opacity:0;animation:fi .6s ease .3s forwards;
+}
+.hero-dot{width:4px;height:4px;border-radius:50%;background:var(--mint);animation:blink 2s ease infinite}
+.hero-h{
+  font-weight:800;
+  font-size:clamp(52px,7vw,90px);
+  line-height:.88;
+  letter-spacing:-.05em;
+  color:var(--iv);
+  margin-bottom:32px;
+  opacity:0;animation:fi .8s ease .45s forwards;
+}
+.hero-h .mint{color:var(--mint)}
+.hero-h .strike{
+  position:relative;display:inline-block;color:var(--b3);
+}
+.hero-h .strike::after{
+  content:'';position:absolute;left:0;right:0;top:52%;height:2px;
+  background:var(--red);transform:skewX(-8deg);
+}
+.hero-sub{
+  font-size:16px;font-weight:400;line-height:1.82;color:var(--b2);
+  max-width:400px;margin-bottom:48px;
+  opacity:0;animation:fi .7s ease .65s forwards;
+}
+.hero-ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap;opacity:0;animation:fi .6s ease .85s forwards}
+.hero-note{margin-top:16px;font-family:'DM Mono',monospace;font-size:9px;color:var(--b3);letter-spacing:.12em;text-transform:uppercase;opacity:0;animation:fi .6s ease 1.05s forwards}
+
+/* Hero visual panel */
+.hero-vis{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 80% 70% at 55% 50%,rgba(13,26,6,.8) 0%,var(--d4) 100%);
+}
+.hero-vis::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,255,0,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.02) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.hero-vis-inner{position:relative;z-index:1;width:88%;max-width:460px;opacity:0;animation:fi .9s ease .6s forwards}
+
+/* Wallet state cycling animation */
+.wallet-state{transition:opacity .8s ease}
+.wallet-unprotected{animation:cycleUnprotected 7s ease infinite}
+.wallet-protected{animation:cycleProtected 7s ease infinite}
+@keyframes cycleUnprotected{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+@keyframes cycleProtected{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+
+/* ══════════════════════════════════════
+   BIG STATEMENT — full width editorial
+══════════════════════════════════════ */
+.statement{
+  padding:100px 52px;
+  background:var(--f);
+  border-bottom:1px solid var(--e1);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.statement::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 100% at 50% 50%,rgba(200,255,0,.03) 0%,transparent 65%);
+}
+.statement-inner{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.statement-n{
+  font-weight:800;
+  font-size:clamp(80px,14vw,180px);
+  letter-spacing:-.06em;
+  line-height:.85;
+  color:var(--mint);
+  display:block;
+  margin-bottom:8px;
+  opacity:.9;
+}
+.statement-label{
+  font-family:'DM Mono',monospace;font-size:12px;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--b3);
+  margin-bottom:48px;display:block;
+}
+.statement-quote{
+  font-weight:800;
+  font-size:clamp(28px,4vw,50px);
+  letter-spacing:-.035em;
+  line-height:1.05;
+  color:var(--iv);
+  max-width:720px;
+  margin:0 auto;
+}
+.statement-quote .rw{color:var(--red)}
+
+/* ══════════════════════════════════════
+   WIDGET SHOWCASE — Full width, large
+══════════════════════════════════════ */
+#showcase{
+  padding:140px 52px;
+  background:var(--d2);
+  border-bottom:1px solid var(--e1);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+#showcase::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,255,0,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.018) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.showcase-inner{position:relative;z-index:1;max-width:1000px;margin:0 auto}
+.showcase-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.showcase-label::before{content:'';width:20px;height:1px;background:var(--mint)}
+.showcase-label::after{content:'';width:20px;height:1px;background:var(--mint)}
+.showcase-h{font-weight:800;font-size:clamp(36px,5vw,60px);letter-spacing:-.04em;line-height:.93;color:var(--iv);margin-bottom:16px}
+.showcase-h .mint{color:var(--mint)}
+.showcase-sub{font-size:15px;color:var(--b2);line-height:1.78;max-width:520px;margin:0 auto 72px}
+/* The actual illustration */
+.showcase-vis{position:relative;display:inline-block;width:100%;max-width:900px}
+.showcase-vis svg{width:100%;height:auto}
+
+/* ══════════════════════════════════════
+   FEATURE ROWS — Bron-style, same as main
+══════════════════════════════════════ */
+.features-p{border-bottom:1px solid var(--e1)}
+.feat-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:600px;border-bottom:1px solid var(--e1);
+}
+.feat-row:last-child{border-bottom:none}
+.feat-row.rev .feat-text{order:2}
+.feat-row.rev .feat-vis-p{order:1}
+.feat-text{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 72px;position:relative;
+}
+.feat-text::after{
+  content:'';position:absolute;top:0;bottom:0;right:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--e2) 30%,var(--e2) 70%,transparent);
+}
+.feat-row.rev .feat-text::after{right:auto;left:0}
+.feat-cat{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mint);margin-bottom:20px;display:flex;align-items:center;gap:8px;
+}
+.feat-cat::before{content:'';width:20px;height:1px;background:var(--mint)}
+.feat-h{font-weight:800;font-size:clamp(34px,4vw,52px);letter-spacing:-.04em;line-height:.94;color:var(--iv);margin-bottom:20px}
+.feat-h .mint{color:var(--mint)}
+.feat-p{font-size:15px;font-weight:400;line-height:1.8;color:var(--b2);max-width:400px;margin-bottom:32px}
+.feat-pts{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.fp{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;color:var(--b2);line-height:1.65}
+.fp::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--mint);flex-shrink:0;margin-top:6px;opacity:.7}
+.feat-vis-p{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.feat-row:nth-child(1) .feat-vis-p{background:radial-gradient(ellipse 80% 80% at 60% 50%,rgba(13,26,6,.7) 0%,var(--d2) 100%)}
+.feat-row:nth-child(2) .feat-vis-p{background:radial-gradient(ellipse 80% 80% at 40% 50%,rgba(6,13,3,.8) 0%,var(--d4) 100%)}
+.feat-row:nth-child(3) .feat-vis-p{background:radial-gradient(ellipse 80% 80% at 60% 50%,rgba(13,26,6,.6) 0%,var(--d2) 100%)}
+.feat-vis-p::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,255,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.025) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 75%);
+}
+.feat-vis-p svg{position:relative;z-index:1;max-width:90%;max-height:480px}
+
+/* ══════════════════════════════════════
+   TRUST — Protocol signals
+══════════════════════════════════════ */
+#trust{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--e1);
+  border-top:1px solid var(--e1);border-bottom:1px solid var(--e1);
+}
+.trust-cell{padding:52px 40px;background:var(--f);text-align:center;transition:background .2s}
+.trust-cell:hover{background:var(--card)}
+.trust-n{font-weight:800;font-size:clamp(36px,4vw,52px);letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.trust-l{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--b3)}
+
+/* ══════════════════════════════════════
+   TESTIMONIAL — Single, centered, large
+══════════════════════════════════════ */
+#quote{
+  padding:140px 52px;background:var(--d4);border-bottom:1px solid var(--e1);
+  text-align:center;
+}
+.quote-inner{max-width:780px;margin:0 auto}
+.quote-mark{
+  font-size:120px;font-weight:800;
+  color:var(--mint);opacity:.15;
+  line-height:.6;
+  display:block;margin-bottom:24px;
+  font-family:'Inter',sans-serif;
+}
+.quote-text{
+  font-weight:600;
+  font-size:clamp(20px,3vw,28px);
+  letter-spacing:-.025em;
+  line-height:1.5;
+  color:var(--iv);
+  margin-bottom:48px;
+}
+.quote-text em{font-style:normal;color:var(--mint)}
+.quote-person{display:flex;align-items:center;justify-content:center;gap:16px}
+.qp-av{width:48px;height:48px;border-radius:50%;background:var(--d1);border:1.5px solid var(--mb);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--mint);flex-shrink:0}
+.qp-name{font-size:15px;font-weight:700;color:var(--iv);text-align:left}
+.qp-role{font-family:'DM Mono',monospace;font-size:9px;color:var(--b3);letter-spacing:.06em;margin-top:3px;text-align:left}
+
+/* ══════════════════════════════════════
+   FAQ
+══════════════════════════════════════ */
+#faq{padding:120px 52px;background:var(--f);border-bottom:1px solid var(--e1)}
+.faq-inner{max-width:720px;margin:0 auto}
+.faq-h{font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-.04em;line-height:.94;color:var(--iv);margin-bottom:56px;text-align:center}
+.faq-item{border-bottom:1px solid var(--e1);overflow:hidden}
+.faq-q{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;font-size:15px;font-weight:600;color:var(--iv);transition:color .15s;user-select:none;line-height:1.4}
+.faq-q:hover{color:var(--mint)}
+.faq-icon{width:22px;height:22px;border-radius:50%;border:1px solid var(--e2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s,transform .3s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-q{color:var(--mint)}
+.faq-item.open .faq-icon{border-color:var(--mb);transform:rotate(45deg)}
+.faq-icon svg{width:10px;height:10px}
+.faq-a{height:0;overflow:hidden;transition:height .35s cubic-bezier(.16,1,.3,1)}
+.faq-a-inner{padding:0 0 24px;font-size:14px;color:var(--b2);line-height:1.85;max-width:580px}
+.faq-a-inner a{color:var(--mint);border-bottom:1px solid var(--mb);transition:opacity .15s}
+.faq-a-inner a:hover{opacity:.7}
+.faq-a-inner code{font-family:'DM Mono',monospace;font-size:12px;color:var(--mint)}
+
+/* ══════════════════════════════════════
+   CTA
+══════════════════════════════════════ */
+#cta{
+  padding:160px 52px;text-align:center;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(200,255,0,.05) 0%,transparent 65%),var(--d1);
+}
+.cring{position:absolute;border-radius:50%;border:1px solid var(--mb);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:rp 10s ease infinite}
+.cr1{width:800px;height:800px;opacity:.05}
+.cr2{width:520px;height:520px;opacity:.04;animation-delay:3.3s}
+.cr3{width:280px;height:280px;opacity:.03;animation-delay:6.6s}
+.cta-inner{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.cta-h{font-weight:800;font-size:clamp(48px,8vw,100px);letter-spacing:-.055em;line-height:.87;color:var(--iv);margin-bottom:24px}
+.cta-h .mint{color:var(--mint);display:block}
+.cta-s{font-size:16px;color:var(--b2);line-height:1.78;margin-bottom:48px;max-width:440px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.cta-note{font-family:'DM Mono',monospace;font-size:10px;color:var(--b3);letter-spacing:.12em;text-transform:uppercase}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{padding:52px;background:#080E04;border-top:1px solid var(--e1)}
+.fbot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.fb{display:flex;align-items:center;gap:10px}
+.fbw{font-weight:800;font-size:15px;letter-spacing:.07em;color:var(--iv)}
+.fcopy{font-size:11px;color:var(--b3)}
+.flinks{display:flex;gap:20px;flex-wrap:wrap}
+.flink{font-size:11px;color:var(--b3);transition:color .15s}
+.flink:hover{color:var(--mint)}
+
+/* ── KEYFRAMES ── */
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes rp{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.06}50%{transform:translate(-50%,-50%) scale(1.04);opacity:.02}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px){
+  #hero{grid-template-columns:1fr 1fr}
+  .hero-text{padding:100px 52px 72px}
+  .feat-text{padding:80px 52px}
+}
+@media(max-width:1100px){
+  #nav{padding:0 28px}
+  #hero{grid-template-columns:1fr}
+  .hero-text{border-right:none;padding:100px 36px 64px}
+  .hero-text::after{display:none}
+  .hero-vis{min-height:440px;padding:40px 28px}
+  .statement{padding:72px 28px}
+  #showcase{padding:100px 28px}
+  .feat-row{grid-template-columns:1fr}
+  .feat-row.rev .feat-text,.feat-row.rev .feat-vis-p{order:unset}
+  .feat-text::after,.feat-row.rev .feat-text::after{display:none}
+  .feat-text{padding:72px 36px}
+  .feat-vis-p{min-height:380px}
+  #trust{grid-template-columns:repeat(2,1fr)}
+  #quote{padding:100px 28px}
+  #faq{padding:80px 28px}
+  #cta{padding:112px 28px}
+  footer{padding:36px 28px}
+}
+@media(max-width:768px){
+  #nav{padding:0 20px;height:56px}
+  .nav-back,.nav-pill,.nav-app{display:none}
+  .nav-burger{display:flex}
+  #hero{min-height:auto}
+  .hero-text{padding:96px 20px 60px}
+  .hero-h{font-size:clamp(44px,12vw,72px)}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas .bmint,.hero-ctas .boutline{justify-content:center}
+  .hero-vis{min-height:340px;padding:32px 20px;overflow:hidden}
+  .statement{padding:64px 20px}
+  .statement-n{font-size:clamp(64px,18vw,120px)}
+  .statement-quote{font-size:clamp(22px,6vw,36px)}
+  #showcase{padding:72px 20px}
+  .feat-row{min-height:auto}
+  .feat-text{padding:60px 20px}
+  .feat-vis-p{min-height:300px}
+  #trust{grid-template-columns:repeat(2,1fr)}
+  .trust-cell{padding:36px 20px}
+  #quote{padding:80px 20px}
+  .quote-text{font-size:18px}
+  #faq{padding:72px 20px}
+  #cta{padding:96px 20px}
+  .cta-btns{flex-direction:column;align-items:stretch}
+  .cta-btns .bmint,.cta-btns .boutline{justify-content:center}
+  footer{padding:32px 20px}
+  .fbot{flex-direction:column;align-items:flex-start;gap:12px}
+
+  /* SVG illustrations — contain on mobile */
+  .hero-vis-inner{width:100%;max-width:100%}
+  .hero-vis-inner svg,.feat-vis-p svg,.showcase-vis svg{width:100%;height:auto;max-width:100%;display:block}
+  .showcase-vis{overflow:hidden;max-width:100%}
+  .feat-vis-p{overflow:hidden}
+}
+@media(max-width:480px){
+  #trust{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="/" class="nav-brand">
+    <svg width="20" height="24"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+    <span class="nav-wm" style="font-family:'Inter',sans-serif;font-weight:600;font-size:17px;letter-spacing:0.01em;color:#eeffcb">Mokee</span>
+  </a>
+  <div class="nav-pill"><span class="hero-dot" style="width:5px;height:5px;border-radius:50%;background:#C8FF00;animation:blink 2.2s ease infinite"></span>Partner Program Open</div>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Main site</a>
+    <a href="mailto:hello@mokee.app" class="nav-app">Get in Touch</a>
+  </div>
+  <button class="nav-burger" id="burger" aria-label="Open menu">
+    <span class="nbl"></span><span class="nbl"></span><span class="nbl"></span>
+  </button>
+</nav>
+
+<div class="drawer" id="drawer">
+  <button class="dx" id="drawerClose">✕</button>
+  <a href="/" class="dl">← Home</a>
+  <a href="#showcase" class="dl">The Widget</a>
+  <a href="#integrate" class="dl">Integration</a>
+  <a href="#faq" class="dl">FAQ</a>
+  <a href="mailto:hello@mokee.app" class="dc">Get in Touch</a>
+</div>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow"><span class="hero-dot"></span>For Wallets · DeFi · Portfolio Apps</div>
+    <h1 class="hero-h">Your product's<br><span class="strike">missing</span><br><span class="mint">layer.</span></h1>
+    <p class="hero-sub">90% of your users have no fail-safe for their crypto. If something goes wrong — accident, illness, lost keys — their funds are gone forever. MOKEE adds automatic protection. Two lines of code.</p>
+    <div class="hero-ctas">
+      <a href="mailto:hello@mokee.app" class="bmint">Integrate MOKEE <span class="arr">→</span></a>
+      <a href="#showcase" class="boutline">See the Widget</a>
+    </div>
+    <p class="hero-note">Free · Non-custodial · Ships in 10 minutes</p>
+  </div>
+
+  <div class="hero-vis">
+    <div class="hero-vis-inner">
+      <!-- Animated wallet: cycles between unprotected and protected -->
+      <svg viewBox="0 0 480 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="hglow"><feGaussianBlur stdDeviation="4" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+          <linearGradient id="hml" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="redLine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#EF6060" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#EF6060" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#EF6060" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(13,26,6,0.96)"/>
+            <stop offset="100%" stop-color="rgba(6,12,2,0.99)"/>
+          </linearGradient>
+          <radialGradient id="hAtm" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(200,255,0,0.06)"/>
+            <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Atmosphere -->
+        <ellipse cx="240" cy="260" rx="220" ry="220" fill="url(#hAtm)"/>
+
+        <!-- Wallet chrome — outer shadow/border -->
+        <rect x="44" y="32" width="392" height="456" rx="22" fill="rgba(6,12,2,0.8)" stroke="rgba(239,255,204,0.06)" stroke-width="8"/>
+        <!-- Main card -->
+        <rect x="48" y="36" width="384" height="448" rx="20" fill="url(#wGrad)" stroke="rgba(239,255,204,0.12)" stroke-width="1"/>
+
+        <!-- Header bar -->
+        <rect x="48" y="36" width="384" height="56" rx="20" fill="rgba(13,26,6,0.4)"/>
+        <rect x="48" y="72" width="384" height="20" fill="rgba(13,26,6,0.4)"/>
+        <!-- Nav dots -->
+        <circle cx="80" cy="64" r="4" fill="rgba(239,255,204,0.15)"/>
+        <circle cx="94" cy="64" r="4" fill="rgba(239,255,204,0.15)"/>
+        <circle cx="108" cy="64" r="4" fill="rgba(239,255,204,0.15)"/>
+        <text x="240" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.5)">MetaMask</text>
+        <!-- Separator -->
+        <line x1="68" y1="92" x2="412" y2="92" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+
+        <!-- Tabs -->
+        <text x="100" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#EFFFCC">Assets</text>
+        <rect x="76" y="122" width="48" height="2" rx="1" fill="#C8FF00"/>
+        <text x="180" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(239,255,204,0.35)">NFTs</text>
+        <text x="260" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(239,255,204,0.35)">Activity</text>
+
+        <!-- Balance -->
+        <text x="240" y="162" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="rgba(239,255,204,0.35)" letter-spacing="1">TOTAL BALANCE</text>
+        <text x="240" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="40" font-weight="800" fill="#EFFFCC" letter-spacing="-1.5">$24,840</text>
+        <text x="240" y="220" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.3)">8.24 ETH  ·  Ethereum Mainnet</text>
+
+        <!-- Asset rows -->
+        <line x1="68" y1="242" x2="412" y2="242" stroke="rgba(239,255,204,0.05)" stroke-width="1"/>
+        <!-- ETH -->
+        <rect x="68" y="254" width="344" height="44" rx="10" fill="rgba(239,255,204,0.03)"/>
+        <circle cx="90" cy="276" r="12" fill="rgba(100,120,200,0.2)" stroke="rgba(100,120,200,0.3)" stroke-width="1"/>
+        <text x="90" y="280" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(200,220,255,0.7)">ETH</text>
+        <text x="112" y="272" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#EFFFCC">Ethereum</text>
+        <text x="112" y="286" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">8.24 ETH</text>
+        <text x="400" y="272" text-anchor="end" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#EFFFCC">$24,720</text>
+        <text x="400" y="286" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">+2.4%</text>
+        <!-- USDC -->
+        <rect x="68" y="304" width="344" height="44" rx="10" fill="rgba(239,255,204,0.02)"/>
+        <circle cx="90" cy="326" r="12" fill="rgba(39,117,202,0.2)" stroke="rgba(39,117,202,0.3)" stroke-width="1"/>
+        <text x="90" y="330" text-anchor="middle" font-family="DM Mono,monospace" font-size="6" fill="rgba(100,160,240,0.7)">USDC</text>
+        <text x="112" y="322" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#EFFFCC">USD Coin</text>
+        <text x="112" y="336" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">120 USDC</text>
+        <text x="400" y="322" text-anchor="end" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#EFFFCC">$120</text>
+        <text x="400" y="336" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">stable</text>
+
+        <!-- MOKEE STATUS BAR — two states animated -->
+        <!-- STATE A: Unprotected (shows first) -->
+        <g class="wallet-unprotected">
+          <rect x="68" y="362" width="344" height="96" rx="14" fill="rgba(239,96,96,0.06)" stroke="rgba(239,96,96,0.2)" stroke-width="1"/>
+          <rect x="68" y="362" width="344" height="1" fill="url(#redLine)"/>
+          <text x="88" y="389" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,96,96,0.6)" letter-spacing="1">FAIL-SAFE STATUS</text>
+          <circle cx="82" cy="386" r="3.5" fill="#EF6060" opacity="0.8">
+            <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.5s" repeatCount="indefinite"/>
+          </circle>
+          <text x="88" y="412" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="rgba(239,255,204,0.8)">⚠ Not protected</text>
+          <text x="88" y="430" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">Your crypto has no fail-safe plan</text>
+          <rect x="88" y="440" width="132" height="10" rx="5" fill="rgba(239,96,96,0.7)"/>
+          <text x="154" y="449" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#080E04">Set Up Protection →</text>
+        </g>
+
+        <!-- STATE B: Protected (shows second) -->
+        <g class="wallet-protected" style="opacity:0">
+          <rect x="68" y="362" width="344" height="96" rx="14" fill="rgba(200,255,0,0.05)" stroke="rgba(200,255,0,0.2)" stroke-width="1.5"/>
+          <rect x="68" y="362" width="344" height="1.5" fill="url(#hml)"/>
+          <text x="88" y="389" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.6)" letter-spacing="1">FAIL-SAFE STATUS</text>
+          <circle cx="82" cy="386" r="3.5" fill="#C8FF00">
+            <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <text x="88" y="412" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#EFFFCC">✓ Active · 347 days remaining</text>
+          <text x="88" y="430" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">3 heirs registered · BNB Chain · V11</text>
+          <!-- Mini arc -->
+          <circle cx="392" cy="408" r="26" stroke="rgba(239,255,204,0.06)" stroke-width="2.5" fill="none"/>
+          <circle cx="392" cy="408" r="26" stroke="#C8FF00" stroke-width="2" fill="none" stroke-dasharray="118 45" stroke-dashoffset="28" stroke-linecap="round" transform="rotate(-90 392 408)" filter="url(#hglow)"/>
+          <text x="392" y="412" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#EFFFCC">347d</text>
+        </g>
+
+        <!-- Powered by MOKEE badge -->
+        <rect x="302" y="448" width="118" height="22" rx="7" fill="rgba(200,255,0,0.06)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+        <svg x="310" y="453" width="9" height="11"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+        <text x="324" y="463" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.5)" letter-spacing=".5">Powered by MOKEE</text>
+      </svg>
+
+      <!-- State labels below wallet -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin-top:20px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase">
+        <span style="color:rgba(239,96,96,0.6);display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:#EF6060;display:inline-block;opacity:.7"></span>Without MOKEE</span>
+        <span style="color:rgba(239,255,204,0.2)">→</span>
+        <span style="color:rgba(200,255,0,0.6);display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:#C8FF00;display:inline-block"></span>With MOKEE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     BIG STATEMENT
+══════════════════════════════════ -->
+<div class="statement">
+  <div class="statement-inner">
+    <span class="statement-n sr">0%</span>
+    <span class="statement-label sr">of your users · right now</span>
+    <h2 class="statement-quote sr">have <span class="rw">no plan</span> for what happens to their crypto if something goes wrong.</h2>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     WIDGET SHOWCASE — Full width
+══════════════════════════════════ -->
+<section id="showcase">
+  <div class="showcase-inner">
+    <div class="showcase-label sr">The Widget</div>
+    <h2 class="showcase-h sr">What your users<br>will <span class="mint">actually see.</span></h2>
+    <p class="showcase-sub sr">Drop the MOKEE widget into your product. It reads the blockchain directly — no backend needed — and shows each user their real fail-safe status. Live. Always accurate.</p>
+
+    <div class="showcase-vis sr">
+      <!--
+        Three widget states — visual hierarchy:
+        Widget 2 (Active) is center + largest.
+        1 (unprotected) and 3 (claimable) flank it, smaller.
+        Organic, editorial layout — not a grid.
+      -->
+      <svg viewBox="0 0 900 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="sw"><feGaussianBlur stdDeviation="4" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+          <filter id="sw2"><feGaussianBlur stdDeviation="7" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+          <linearGradient id="swml" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="swrl" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#EF6060" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#EF6060" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#EF6060" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="swcg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(13,26,6,0.96)"/>
+            <stop offset="100%" stop-color="rgba(5,10,2,0.99)"/>
+          </linearGradient>
+          <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(200,255,0,0.08)"/>
+            <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Glow behind center widget -->
+        <ellipse cx="450" cy="180" rx="200" ry="140" fill="url(#heroGlow)"/>
+
+        <!-- ─────────────────────────────────────────
+             LEFT: Unprotected state — smaller, offset lower
+        ──────────────────────────────────────────── -->
+        <g transform="translate(18, 72)">
+          <rect x="0" y="0" width="210" height="110" rx="14" fill="url(#swcg)" stroke="rgba(239,96,96,0.18)" stroke-width="1"/>
+          <rect x="0" y="0" width="210" height="1" fill="url(#swrl)"/>
+          <!-- icon -->
+          <rect x="14" y="14" width="32" height="32" rx="9" fill="rgba(239,96,96,0.07)" stroke="rgba(239,96,96,0.15)" stroke-width="1"/>
+          <text x="30" y="35" text-anchor="middle" font-family="DM Mono,monospace" font-size="13">⚠</text>
+          <!-- text -->
+          <text x="54" y="26" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,96,96,0.55)" letter-spacing=".8">FAIL-SAFE</text>
+          <text x="54" y="40" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="rgba(239,255,204,0.75)">Not protected</text>
+          <!-- bar -->
+          <rect x="14" y="60" width="182" height="34" rx="8" fill="rgba(239,255,204,0.02)" stroke="rgba(239,255,204,0.07)" stroke-width="1"/>
+          <text x="26" y="79" font-family="DM Mono,monospace" font-size="7.5" fill="rgba(239,255,204,0.3)">No fail-safe plan registered</text>
+          <rect x="134" y="68" width="52" height="18" rx="6" fill="rgba(239,96,96,0.65)"/>
+          <text x="160" y="81" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#080E04">Set Up →</text>
+          <!-- powered by -->
+          <text x="14" y="103" font-family="DM Mono,monospace" font-size="6.5" fill="rgba(239,255,204,0.18)">Powered by MOKEE · mokee.app</text>
+        </g>
+
+        <!-- Label below left widget -->
+        <text x="123" y="206" text-anchor="middle" font-family="DM Mono,monospace" font-size="8.5" fill="rgba(239,96,96,0.45)" letter-spacing=".5">Before MOKEE</text>
+
+        <!-- Connector: left → center (curved path) -->
+        <path d="M232 128 Q290 100 310 140" stroke="rgba(239,255,204,0.1)" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+        <text x="265" y="100" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.2)" transform="rotate(-12,265,100)">user sets up</text>
+
+        <!-- ─────────────────────────────────────────
+             CENTER: Active/Protected — largest, hero
+        ──────────────────────────────────────────── -->
+        <g transform="translate(300, 16)">
+          <!-- Outer glow border -->
+          <rect x="-3" y="-3" width="306" height="236" rx="19" fill="none" stroke="rgba(200,255,0,0.07)" stroke-width="6"/>
+          <!-- Main card -->
+          <rect x="0" y="0" width="300" height="230" rx="16" fill="url(#swcg)" stroke="rgba(200,255,0,0.24)" stroke-width="1.5"/>
+          <rect x="0" y="0" width="300" height="1.5" fill="url(#swml)"/>
+          <!-- Live indicator -->
+          <circle cx="14" cy="14" r="5" fill="#C8FF00" filter="url(#sw)">
+            <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <text x="24" y="18" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.7)" letter-spacing=".5">LIVE · FAIL-SAFE ACTIVE</text>
+          <!-- MOKEE icon -->
+          <rect x="16" y="30" width="40" height="40" rx="12" fill="rgba(200,255,0,0.09)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <svg x="23" y="37" width="26" height="30"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+          <!-- Status text -->
+          <text x="68" y="43" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.6)" letter-spacing=".8">FAIL-SAFE STATUS</text>
+          <text x="68" y="60" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#EFFFCC">✓ Active · Protected</text>
+          <!-- Arc — large, prominent -->
+          <circle cx="262" cy="55" r="36" stroke="rgba(239,255,204,0.05)" stroke-width="3.5" fill="none"/>
+          <circle cx="262" cy="55" r="36" stroke="#C8FF00" stroke-width="3" fill="none" stroke-dasharray="162 64" stroke-dashoffset="38" stroke-linecap="round" transform="rotate(-90 262 55)" filter="url(#sw)">
+            <animate attributeName="stroke-dasharray" values="162 64;168 58;162 64" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <text x="262" y="50" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.4)">REMAINING</text>
+          <text x="262" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#EFFFCC">347d</text>
+          <!-- Separator -->
+          <line x1="16" y1="88" x2="284" y2="88" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+          <!-- Details -->
+          <text x="16" y="108" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)" letter-spacing=".5">PROTECTED FUNDS</text>
+          <text x="284" y="108" text-anchor="end" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#EFFFCC">8.24 BNB</text>
+          <!-- Heirs strip -->
+          <rect x="16" y="118" width="268" height="36" rx="10" fill="rgba(200,255,0,0.04)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+          <circle cx="34" cy="136" r="10" fill="rgba(13,26,6,.9)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <text x="34" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="rgba(239,255,204,0.6)">SW</text>
+          <text x="52" y="132" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Sarah Williams</text>
+          <text x="52" y="146" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)">60% · heir</text>
+          <text x="276" y="140" text-anchor="end" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#C8FF00">60%</text>
+          <!-- Check in + edit -->
+          <rect x="16" y="164" width="142" height="36" rx="10" fill="#C8FF00" filter="url(#sw)"/>
+          <text x="87" y="186" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#080E04">✓ Check In</text>
+          <rect x="166" y="164" width="118" height="36" rx="10" fill="rgba(239,255,204,0.04)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+          <text x="225" y="186" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="rgba(239,255,204,0.5)">Edit Plan</text>
+          <!-- Powered by -->
+          <text x="150" y="220" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.18)">Powered by MOKEE · mokee.app</text>
+        </g>
+
+        <!-- Label below center widget -->
+        <text x="450" y="274" text-anchor="middle" font-family="DM Mono,monospace" font-size="8.5" fill="rgba(200,255,0,0.5)" letter-spacing=".5">With MOKEE — protected</text>
+
+        <!-- Connector: center → right -->
+        <path d="M606 128 Q640 100 660 132" stroke="rgba(239,255,204,0.1)" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+        <text x="626" y="100" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.2)" transform="rotate(10,626,100)">inactivity</text>
+
+        <!-- ─────────────────────────────────────────
+             RIGHT: Heir claim — smaller, offset lower
+        ──────────────────────────────────────────── -->
+        <g transform="translate(668, 72)">
+          <rect x="0" y="0" width="210" height="110" rx="14" fill="url(#swcg)" stroke="rgba(200,255,0,0.16)" stroke-width="1.5"/>
+          <rect x="0" y="0" width="210" height="1.5" fill="url(#swml)"/>
+          <!-- icon -->
+          <rect x="14" y="14" width="32" height="32" rx="9" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.18)" stroke-width="1"/>
+          <text x="30" y="35" text-anchor="middle" font-family="Inter,sans-serif" font-size="16">🎉</text>
+          <!-- text -->
+          <text x="54" y="26" font-family="DM Mono,monospace" font-size="7" fill="rgba(200,255,0,0.55)" letter-spacing=".8">INHERITANCE</text>
+          <text x="54" y="40" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#EFFFCC">4.944 BNB ready</text>
+          <!-- Claim button -->
+          <rect x="14" y="58" width="182" height="34" rx="8" fill="#C8FF00" filter="url(#sw)"/>
+          <text x="105" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#080E04">✓ Claim · Instant Transfer</text>
+          <!-- powered by -->
+          <text x="14" y="103" font-family="DM Mono,monospace" font-size="6.5" fill="rgba(239,255,204,0.18)">Powered by MOKEE · mokee.app</text>
+        </g>
+
+        <!-- Label below right widget -->
+        <text x="773" y="206" text-anchor="middle" font-family="DM Mono,monospace" font-size="8.5" fill="rgba(200,255,0,0.4)" letter-spacing=".5">Heir claims</text>
+
+        <!-- Bottom caption — understated -->
+        <text x="450" y="340" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.15)" letter-spacing=".5">No backend · Reads blockchain directly · Works on 6 chains</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FEATURE ROWS — Bron style
+══════════════════════════════════ -->
+<div class="features-p" id="integrate">
+
+  <!-- ROW 1: Integration — code + flow diagram -->
+  <div class="feat-row" style="background:var(--d4)">
+    <div class="feat-text sr">
+      <div class="feat-cat">Integration</div>
+      <h2 class="feat-h">Two lines.<br>Ships in<br><span class="mint">ten minutes.</span></h2>
+      <p class="feat-p">No API keys. No backend. No database. No webhooks. The widget reads chain state directly through public RPC endpoints with multi-chain fallbacks built in.</p>
+      <div class="feat-pts">
+        <div class="fp">Works in React, Vue, Angular, plain HTML — any stack</div>
+        <div class="fp">Auto-detects the user's active chain</div>
+        <div class="fp">Light and dark themes built in, CSS variables for full control</div>
+      </div>
+    </div>
+    <div class="feat-vis-p">
+      <svg viewBox="0 0 520 460" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:420px">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+          <linearGradient id="cml" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(13,26,6,0.95)"/>
+            <stop offset="100%" stop-color="rgba(6,12,2,0.98)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Code block -->
+        <rect x="40" y="30" width="440" height="220" rx="16" fill="url(#cg)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+        <rect x="40" y="30" width="440" height="1" fill="url(#cml)"/>
+        <!-- Code bar -->
+        <rect x="40" y="30" width="440" height="44" rx="16" fill="rgba(239,255,204,0.025)"/>
+        <rect x="40" y="60" width="440" height="14" fill="rgba(239,255,204,0.025)"/>
+        <circle cx="66" cy="52" r="5" fill="#FF5F57"/><circle cx="82" cy="52" r="5" fill="#FFBD2E"/><circle cx="98" cy="52" r="5" fill="#28CA41"/>
+        <text x="260" y="56" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">wallet-dashboard.html</text>
+        <!-- Code content -->
+        <text x="64" y="96" font-family="DM Mono,monospace" font-size="10" fill="rgba(239,255,204,0.22)">// 1 — Load once in your &lt;head&gt;</text>
+        <text x="64" y="118" font-family="DM Mono,monospace" font-size="10.5">
+          <tspan fill="#88C0FF">&lt;script</tspan>
+          <tspan fill="rgba(239,255,204,0.35)"> </tspan>
+          <tspan fill="#C8FF00">src</tspan>
+          <tspan fill="rgba(239,255,204,0.5)">=</tspan>
+          <tspan fill="#EFFFCC">"https://mokee.app/widget.js"</tspan>
+          <tspan fill="#88C0FF">&gt;&lt;/script&gt;</tspan>
+        </text>
+        <text x="64" y="148" font-family="DM Mono,monospace" font-size="10" fill="rgba(239,255,204,0.22)">// 2 — Drop anywhere in your UI</text>
+        <text x="64" y="170" font-family="DM Mono,monospace" font-size="10.5">
+          <tspan fill="#88C0FF">&lt;mokee-status</tspan>
+        </text>
+        <text x="82" y="190" font-family="DM Mono,monospace" font-size="10.5">
+          <tspan fill="#C8FF00">wallet</tspan>
+          <tspan fill="rgba(239,255,204,0.5)">=</tspan>
+          <tspan fill="#EFFFCC">"0x71C7...976F"</tspan>
+        </text>
+        <text x="64" y="210" font-family="DM Mono,monospace" font-size="10.5">
+          <tspan fill="#88C0FF">&gt;&lt;/mokee-status&gt;</tspan>
+        </text>
+        <text x="64" y="240" font-family="DM Mono,monospace" font-size="10" fill="rgba(239,255,204,0.22)">// That's it. Widget handles everything.</text>
+
+        <!-- Arrow down -->
+        <line x1="260" y1="260" x2="260" y2="295" stroke="rgba(200,255,0,0.3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <polygon points="260,300 255,290 265,290" fill="rgba(200,255,0,0.5)"/>
+
+        <!-- What happens block -->
+        <rect x="40" y="310" width="440" height="130" rx="16" fill="rgba(200,255,0,0.03)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+        <text x="64" y="338" font-family="DM Mono,monospace" font-size="9" fill="rgba(200,255,0,0.5)" letter-spacing="1">WHAT HAPPENS NEXT</text>
+        <!-- Flow: 3 steps inline -->
+        <circle cx="88" cy="370" r="14" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+        <text x="88" y="375" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#C8FF00">1</text>
+        <text x="108" y="368" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Widget loads</text>
+        <text x="108" y="382" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">Reads wallet address</text>
+
+        <line x1="228" y1="370" x2="248" y2="370" stroke="rgba(200,255,0,0.3)" stroke-width="1" stroke-dasharray="3 2"/>
+
+        <circle cx="268" cy="370" r="14" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+        <text x="268" y="375" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#C8FF00">2</text>
+        <text x="288" y="368" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Queries chain</text>
+        <text x="288" y="382" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">6 chains · live data</text>
+
+        <line x1="400" y1="370" x2="420" y2="370" stroke="rgba(200,255,0,0.3)" stroke-width="1" stroke-dasharray="3 2"/>
+
+        <circle cx="440" cy="370" r="14" fill="rgba(200,255,0,0.1)" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/>
+        <text x="440" y="375" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#C8FF00">3</text>
+
+        <text x="64" y="416" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.25)">Status renders correctly · No API key · No server · No maintenance</text>
+        <text x="440" y="397" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Renders</text>
+        <text x="440" y="411" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">Widget ready</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ROW 2: For non-custodial wallets -->
+  <div class="feat-row rev">
+    <div class="feat-text sr">
+      <div class="feat-cat">For Wallets</div>
+      <h2 class="feat-h">The security tab<br>that actually<br><span class="mint">protects.</span></h2>
+      <p class="feat-p">MetaMask, Rabby, Trust Wallet, Phantom, Rainbow — any self-custody wallet. Your users hold their own keys. They need a fail-safe. You can give them one without building it yourself.</p>
+      <div class="feat-pts">
+        <div class="fp">Shows in the security or settings section of your wallet</div>
+        <div class="fp">Turns inactivity into automatic protection</div>
+        <div class="fp">Compatible with any EVM chain you already support</div>
+      </div>
+      <a href="mailto:hello@mokee.app" class="bmint" style="width:fit-content;margin-top:8px">Integrate for Your Wallet <span class="arr">→</span></a>
+    </div>
+    <div class="feat-vis-p">
+      <!-- Wallet security tab illustration -->
+      <svg viewBox="0 0 520 460" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:420px">
+        <defs>
+          <linearGradient id="wml2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="gw2"><feGaussianBlur stdDeviation="4" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+          <linearGradient id="wg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(13,26,6,0.95)"/>
+            <stop offset="100%" stop-color="rgba(6,12,2,0.98)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Wallet outer chrome -->
+        <rect x="52" y="20" width="416" height="420" rx="20" fill="rgba(5,10,2,0.8)" stroke="rgba(239,255,204,0.05)" stroke-width="6"/>
+        <!-- Main frame -->
+        <rect x="56" y="24" width="408" height="412" rx="18" fill="url(#wg2)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+
+        <!-- Header -->
+        <rect x="56" y="24" width="408" height="52" rx="18" fill="rgba(13,26,6,0.4)"/>
+        <rect x="56" y="62" width="408" height="14" fill="rgba(13,26,6,0.4)"/>
+        <text x="260" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="rgba(239,255,204,0.7)">Wallet Settings</text>
+        <!-- Back arrow -->
+        <text x="80" y="52" font-family="DM Mono,monospace" font-size="14" fill="rgba(239,255,204,0.4)">←</text>
+
+        <!-- Settings tabs -->
+        <rect x="56" y="76" width="408" height="36" fill="rgba(13,26,6,0.3)"/>
+        <text x="88" y="98" font-family="Inter,sans-serif" font-size="10" fill="rgba(239,255,204,0.4)">General</text>
+        <text x="152" y="98" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#EFFFCC">Security</text>
+        <rect x="148" y="110" width="44" height="2" rx="1" fill="#C8FF00"/>
+        <text x="218" y="98" font-family="Inter,sans-serif" font-size="10" fill="rgba(239,255,204,0.4)">Network</text>
+        <text x="288" y="98" font-family="Inter,sans-serif" font-size="10" fill="rgba(239,255,204,0.4)">Advanced</text>
+        <line x1="72" y1="112" x2="448" y2="112" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+
+        <!-- Security settings items -->
+        <!-- Item: seed phrase -->
+        <rect x="72" y="128" width="376" height="48" rx="10" fill="rgba(239,255,204,0.03)"/>
+        <text x="88" y="150" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.7)">Reveal Secret Recovery Phrase</text>
+        <text x="88" y="165" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)">View your 12-word phrase</text>
+        <text x="432" y="157" text-anchor="end" font-family="Inter,sans-serif" font-size="14" fill="rgba(239,255,204,0.3)">›</text>
+
+        <!-- Item: connected sites -->
+        <rect x="72" y="184" width="376" height="48" rx="10" fill="rgba(239,255,204,0.03)"/>
+        <text x="88" y="206" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.7)">Connected Sites</text>
+        <text x="88" y="221" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)">3 sites connected</text>
+        <text x="432" y="213" text-anchor="end" font-family="Inter,sans-serif" font-size="14" fill="rgba(239,255,204,0.3)">›</text>
+
+        <!-- Separator -->
+        <line x1="72" y1="242" x2="448" y2="242" stroke="rgba(239,255,204,0.05)" stroke-width="1"/>
+        <text x="88" y="260" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)" letter-spacing="1">FAIL-SAFE PROTECTION</text>
+
+        <!-- MOKEE widget integrated — highlighted -->
+        <rect x="72" y="268" width="376" height="140" rx="14" fill="rgba(200,255,0,0.05)" stroke="rgba(200,255,0,0.22)" stroke-width="1.5"/>
+        <rect x="72" y="268" width="376" height="1.5" fill="url(#wml2)"/>
+
+        <!-- Widget content -->
+        <rect x="88" y="284" width="36" height="36" rx="10" fill="rgba(200,255,0,0.1)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+        <svg x="94" y="290" width="24" height="28"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+        <!-- Active dot on icon -->
+        <circle cx="122" cy="270" r="5" fill="#C8FF00" filter="url(#gw2)">
+          <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <text x="136" y="297" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.6)" letter-spacing=".8">MOKEE FAIL-SAFE</text>
+        <text x="136" y="312" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#EFFFCC">Active · Protected</text>
+
+        <!-- Arc -->
+        <circle cx="418" cy="305" r="22" stroke="rgba(239,255,204,0.06)" stroke-width="2.5" fill="none"/>
+        <circle cx="418" cy="305" r="22" stroke="#C8FF00" stroke-width="2.5" fill="none" stroke-dasharray="100 38" stroke-dashoffset="22" stroke-linecap="round" transform="rotate(-90 418 305)" filter="url(#gw2)"/>
+        <text x="418" y="309" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#EFFFCC">347d</text>
+
+        <!-- Recipients mini -->
+        <rect x="88" y="324" width="320" height="24" rx="7" fill="rgba(239,255,204,0.03)" stroke="rgba(239,255,204,0.07)" stroke-width="1"/>
+        <text x="100" y="340" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.4)">3 heirs · 8.24 BNB protected · 1yr threshold</text>
+
+        <!-- Check in CTA -->
+        <rect x="88" y="358" width="160" height="34" rx="9" fill="#C8FF00" filter="url(#gw2)"/>
+        <text x="168" y="379" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#080E04">✓ Check In</text>
+        <rect x="258" y="358" width="150" height="34" rx="9" fill="rgba(239,255,204,0.05)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+        <text x="333" y="379" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="rgba(239,255,204,0.55)">Edit Plan</text>
+
+        <!-- Powered by -->
+        <text x="260" y="404" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.2)">Powered by MOKEE · mokee.app</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ROW 3: For DeFi / Portfolio -->
+  <div class="feat-row" style="background:var(--d3)">
+    <div class="feat-text sr">
+      <div class="feat-cat">For DeFi & Portfolio</div>
+      <h2 class="feat-h">One signal.<br>Every user<br><span class="mint">needs it.</span></h2>
+      <p class="feat-p">Zapper, Zerion, DeBank, Safe. Your dashboard shows every asset, every position, every protocol. The fail-safe status is the one thing missing — the most important signal for long-term holders.</p>
+      <div class="feat-pts">
+        <div class="fp">Sits naturally alongside portfolio value and asset breakdown</div>
+        <div class="fp">Triggers a setup prompt for users who aren't protected</div>
+        <div class="fp">No extra auth — reads the same address your app already has</div>
+      </div>
+      <a href="mailto:hello@mokee.app" class="bmint" style="width:fit-content;margin-top:8px">Integrate for Your Dashboard <span class="arr">→</span></a>
+    </div>
+    <div class="feat-vis-p">
+      <!-- Portfolio dashboard illustration -->
+      <svg viewBox="0 0 520 460" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:420px">
+        <defs>
+          <linearGradient id="pml" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(13,26,6,0.95)"/>
+            <stop offset="100%" stop-color="rgba(6,12,2,0.98)"/>
+          </linearGradient>
+          <filter id="pglow"><feGaussianBlur stdDeviation="4" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+        </defs>
+
+        <!-- Dashboard outer -->
+        <rect x="32" y="20" width="456" height="420" rx="18" fill="url(#pg)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+
+        <!-- Sidebar -->
+        <rect x="32" y="20" width="100" height="420" rx="18" fill="rgba(7,13,3,0.8)"/>
+        <rect x="120" y="20" width="12" height="420" fill="rgba(7,13,3,0.8)"/>
+        <rect x="132" y="20" width="356" height="420" rx="18" fill="url(#pg)"/>
+        <!-- Sidebar logo -->
+        <svg x="48" y="38" width="22" height="26"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+        <!-- Sidebar nav items -->
+        <rect x="40" y="84" width="76" height="28" rx="7" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+        <text x="78" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#C8FF00">Portfolio</text>
+        <text x="78" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(239,255,204,0.4)">DeFi</text>
+        <text x="78" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(239,255,204,0.4)">NFTs</text>
+        <text x="78" y="198" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(239,255,204,0.4)">History</text>
+        <text x="78" y="226" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(239,255,204,0.4)">Bridge</text>
+
+        <!-- Main header -->
+        <text x="156" y="50" font-family="Inter,sans-serif" font-size="11" fill="rgba(239,255,204,0.35)">Portfolio</text>
+        <text x="156" y="75" font-family="Inter,sans-serif" font-size="26" font-weight="800" fill="#EFFFCC" letter-spacing="-1">$48,204</text>
+        <text x="280" y="72" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="rgba(99,200,99,0.7)">+$1,240 (2.6%)</text>
+        <!-- Address badge -->
+        <rect x="390" y="40" width="82" height="22" rx="8" fill="rgba(239,255,204,0.05)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+        <text x="431" y="55" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.45)">0x71C7...976F</text>
+        <line x1="148" y1="90" x2="476" y2="90" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+
+        <!-- Asset breakdown -->
+        <text x="156" y="112" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)" letter-spacing="1">ASSETS</text>
+        <!-- ETH row -->
+        <rect x="148" y="120" width="316" height="38" rx="8" fill="rgba(239,255,204,0.025)"/>
+        <circle cx="166" cy="139" r="10" fill="rgba(80,100,200,0.2)"/>
+        <text x="166" y="143" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(150,170,255,0.7)">ETH</text>
+        <text x="182" y="136" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.8)">Ethereum</text>
+        <text x="182" y="150" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)">12.4 ETH</text>
+        <text x="452" y="136" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.8)">$36,800</text>
+        <text x="452" y="150" text-anchor="end" font-family="DM Mono,monospace" font-size="8" fill="rgba(99,200,99,0.6)">+3.1%</text>
+        <!-- USDC row -->
+        <rect x="148" y="164" width="316" height="38" rx="8" fill="rgba(239,255,204,0.02)"/>
+        <circle cx="166" cy="183" r="10" fill="rgba(39,117,202,0.2)"/>
+        <text x="166" y="187" text-anchor="middle" font-family="DM Mono,monospace" font-size="6" fill="rgba(100,160,240,0.7)">USDC</text>
+        <text x="182" y="180" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.8)">USD Coin</text>
+        <text x="182" y="194" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)">11,400 USDC</text>
+        <text x="452" y="180" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.8)">$11,400</text>
+        <line x1="148" y1="210" x2="464" y2="210" stroke="rgba(239,255,204,0.04)" stroke-width="1"/>
+
+        <!-- MOKEE status — featured prominently in dashboard -->
+        <text x="156" y="228" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)" letter-spacing="1">PORTFOLIO HEALTH</text>
+
+        <!-- MOKEE widget block — wide format for dashboard -->
+        <rect x="148" y="236" width="316" height="180" rx="14" fill="rgba(200,255,0,0.04)" stroke="rgba(200,255,0,0.2)" stroke-width="1.5"/>
+        <rect x="148" y="236" width="316" height="1.5" fill="url(#pml)"/>
+
+        <!-- Top row: status + arc -->
+        <rect x="164" y="252" width="36" height="36" rx="10" fill="rgba(200,255,0,0.1)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+        <svg x="170" y="258" width="24" height="28"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+        <circle cx="198" cy="238" r="5" fill="#C8FF00" filter="url(#pglow)">
+          <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <text x="210" y="264" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.6)" letter-spacing=".8">FAIL-SAFE</text>
+        <text x="210" y="279" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#EFFFCC">Active · Protected</text>
+        <text x="210" y="295" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">3 heirs · 1 year threshold</text>
+
+        <!-- Big arc top right of widget -->
+        <circle cx="428" cy="278" r="30" stroke="rgba(239,255,204,0.05)" stroke-width="3" fill="none"/>
+        <circle cx="428" cy="278" r="30" stroke="#C8FF00" stroke-width="2.5" fill="none" stroke-dasharray="140 48" stroke-dashoffset="34" stroke-linecap="round" transform="rotate(-90 428 278)" filter="url(#pglow)"/>
+        <text x="428" y="274" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.4)">LEFT</text>
+        <text x="428" y="287" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#EFFFCC">347d</text>
+
+        <!-- Asset breakdown in widget -->
+        <line x1="164" y1="310" x2="448" y2="310" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+        <text x="164" y="326" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)">Protected amount</text>
+        <text x="448" y="326" text-anchor="end" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#EFFFCC">8.24 BNB</text>
+
+        <!-- Progress bar -->
+        <rect x="164" y="336" width="284" height="4" rx="2" fill="rgba(239,255,204,0.06)"/>
+        <rect x="164" y="336" width="240" height="4" rx="2" fill="#C8FF00" opacity="0.7"/>
+
+        <!-- CTA row -->
+        <rect x="164" y="350" width="134" height="30" rx="8" fill="#C8FF00" filter="url(#pglow)"/>
+        <text x="231" y="369" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#080E04">✓ Check In</text>
+        <rect x="308" y="350" width="134" height="30" rx="8" fill="rgba(239,255,204,0.04)" stroke="rgba(239,255,204,0.09)" stroke-width="1"/>
+        <text x="375" y="369" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(239,255,204,0.5)">Edit Plan</text>
+
+        <text x="302" y="410" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.15)">Powered by MOKEE · mokee.app</text>
+      </svg>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════
+     TRUST SIGNALS
+══════════════════════════════════ -->
+<div id="trust">
+  <div class="trust-cell sr">
+    <div class="trust-n mint">V11</div>
+    <div class="trust-l">Protocol — Security Hardened</div>
+  </div>
+  <div class="trust-cell sr">
+    <div class="trust-n">6</div>
+    <div class="trust-l">Chains — All Verified Mainnet</div>
+  </div>
+  <div class="trust-cell sr">
+    <div class="trust-n"><span class="mint">0</span></div>
+    <div class="trust-l">Critical Bugs — Post-audit</div>
+  </div>
+  <div class="trust-cell sr">
+    <div class="trust-n"><span class="mint">Free</span></div>
+    <div class="trust-l">For Partners — Forever</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TESTIMONIAL
+══════════════════════════════════ -->
+<section id="quote">
+  <div class="quote-inner">
+    <div class="slabel sr" style="justify-content:center">Trusted by builders</div>
+    <span class="quote-mark sr">"</span>
+    <p class="quote-text sr">The non-custodial architecture is exactly right. <em>No custody layer, no company in the transfer path</em> — the smart contract executes the plan and that's it. I reviewed the V11 contracts. The reentrancy guards, the timelock on fee changes, the 2-minute cancel window — this was built with real security thinking. Infrastructure, not a product.</p>
+    <div class="quote-person sr">
+      <div class="qp-av">AH</div>
+      <div>
+        <div class="qp-name">Amir Hassan</div>
+        <div class="qp-role">Head of Protocol Security · Lyra Finance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FAQ
+══════════════════════════════════ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="slabel sr" style="justify-content:center">Before you email</div>
+    <h2 class="faq-h sr">Common questions</h2>
+
+    <div class="faq-item sr">
+      <div class="faq-q">Is the widget live or coming soon?<div class="faq-icon"><svg viewBox="0 0 10 10" fill="none"><line x1="5" y1="1" x2="5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">The MOKEE protocol is live on 6 mainnets today — contracts verified, 0 critical bugs, real vaults active. The partner widget is in final integration testing. Email us at <a href="mailto:hello@mokee.app">hello@mokee.app</a> to get early partner access. We are onboarding integrations now and providing direct hands-on setup support for each partner.</div></div>
+    </div>
+
+    <div class="faq-item sr">
+      <div class="faq-q">Does it require any backend work?<div class="faq-icon"><svg viewBox="0 0 10 10" fill="none"><line x1="5" y1="1" x2="5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">None. The widget reads directly from the blockchain through public RPC endpoints with multi-chain fallbacks. No API key, no server, no database, no webhooks, no cron job. You add <code>&lt;script src="..."&gt;</code> and <code>&lt;mokee-status wallet="..."&gt;</code> and it works.</div></div>
+    </div>
+
+    <div class="faq-item sr">
+      <div class="faq-q">What does it cost us or our users?<div class="faq-icon"><svg viewBox="0 0 10 10" fill="none"><line x1="5" y1="1" x2="5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">The integration is free for all partners permanently. MOKEE earns a 1% protocol fee on vault deposits — that is how we sustain the protocol. You pay nothing. Your users pay nothing for the widget. The only cost to users is the 1% fee if they choose to use MOKEE to deposit into a vault.</div></div>
+    </div>
+
+    <div class="faq-item sr">
+      <div class="faq-q">Does MOKEE ever hold user funds?<div class="faq-icon"><svg viewBox="0 0 10 10" fill="none"><line x1="5" y1="1" x2="5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Never. The MOKEE V11 smart contract holds vault assets — not the MOKEE company. The contract is non-custodial, verified on-chain, and open for audit. MOKEE cannot access, move, freeze, or confiscate any user funds. This is enforced by the protocol architecture, not a policy. You can verify every contract on the relevant block explorer.</div></div>
+    </div>
+
+    <div class="faq-item sr">
+      <div class="faq-q">Can we customise the widget to match our brand?<div class="faq-icon"><svg viewBox="0 0 10 10" fill="none"><line x1="5" y1="1" x2="5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes. The widget exposes CSS custom properties for full colour and typography control. <code>theme="dark"</code> and <code>theme="light"</code> are built in. For deeper integration — embedding status data into your own components rather than using the widget — email us and we will discuss direct data API access for partners.</div></div>
+    </div>
+
+    <div class="faq-item sr">
+      <div class="faq-q">What chains are supported?<div class="faq-icon"><svg viewBox="0 0 10 10" fill="none"><line x1="5" y1="1" x2="5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">BNB Chain, Base, Ethereum, Polygon, Arbitrum, and Optimism — all mainnet, all contracts verified. The widget detects the active chain automatically. Sepolia testnet is available for integration testing. More EVM chains are planned. If your users are on a chain we don't support yet, email us and we will prioritise it.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CTA
+══════════════════════════════════ -->
+<section id="cta">
+  <div class="cring cr1"></div>
+  <div class="cring cr2"></div>
+  <div class="cring cr3"></div>
+  <div class="cta-inner">
+    <div class="slabel sr" style="justify-content:center">One email. That's all it takes.</div>
+    <h2 class="cta-h sr">Ready to ship<br>the <span class="mint">missing layer?</span></h2>
+    <p class="cta-s sr">Email us. Tell us your product. We will get you integrated — with direct support from the team that built the protocol. Usually ships within a week.</p>
+    <div class="cta-btns">
+      <a href="mailto:hello@mokee.app" class="bmint sr">Email hello@mokee.app <span class="arr">→</span></a>
+      <a href="https://app.mokee.app" class="boutline sr">Try the App First</a>
+    </div>
+    <p class="cta-note sr">Free · Non-custodial · Ships in under a week with our support</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fbot">
+    <a href="/" class="fb">
+      <svg width="18" height="22"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+      <span class="fbw">Mokee</span>
+    </a>
+    <span class="fcopy">© 2026 MOKEE Protocol · The Fail-Safe Layer for Crypto</span>
+    <div class="flinks">
+      <a href="/" class="flink">Home</a>
+      <a href="https://app.mokee.app" class="flink">Launch App</a>
+      <a href="https://twitter.com/MokeeApp" class="flink">@MokeeApp</a>
+      <a href="mailto:hello@mokee.app" class="flink">hello@mokee.app</a>
+    </div>
+  </div>
+</footer>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>20),{passive:true});
+
+// Burger
+const burger=document.getElementById('burger'),drawer=document.getElementById('drawer'),dClose=document.getElementById('drawerClose');
+function openMenu(){drawer.classList.add('open');nav.classList.add('open');document.body.style.overflow='hidden'}
+function closeMenu(){drawer.classList.remove('open');nav.classList.remove('open');document.body.style.overflow=''}
+if(burger)burger.addEventListener('click',openMenu);
+if(dClose)dClose.addEventListener('click',closeMenu);
+drawer.querySelectorAll('.dl,.dc').forEach(el=>el.addEventListener('click',closeMenu));
+
+// Scroll reveals — staggered per group
+gsap.utils.toArray('.sr').forEach(el=>{
+  const par=el.closest('.why,.trust,.feat-pts,.faq-inner,.cta-inner');
+  const siblings=par?[...par.querySelectorAll('.sr')]:[];
+  const idx=Math.max(0,siblings.indexOf(el));
+  gsap.to(el,{opacity:1,y:0,duration:.7,ease:'power3.out',delay:Math.min(idx*.09,.4),scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none none'}});
+});
+
+// Feature rows — slide in from sides
+if(window.innerWidth>1100){
+  gsap.utils.toArray('.feat-row').forEach(row=>{
+    const text=row.querySelector('.feat-text');
+    const vis=row.querySelector('.feat-vis-p svg');
+    const isRev=row.classList.contains('rev');
+    if(text)gsap.fromTo(text,{opacity:0,x:isRev?40:-40},{opacity:1,x:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 85%',toggleActions:'play none none none'}});
+    if(vis)gsap.fromTo(vis,{opacity:0,x:isRev?-40:40},{opacity:1,x:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 85%',toggleActions:'play none none none'},delay:.15});
+  });
+} else {
+  gsap.utils.toArray('.feat-row').forEach(row=>{
+    gsap.fromTo(row,{opacity:0},{opacity:1,duration:.6,ease:'power2.out',scrollTrigger:{trigger:row,start:'top 90%',toggleActions:'play none none none'}});
+  });
+}
+
+// Showcase illustration
+gsap.fromTo('.showcase-vis svg',{opacity:0,y:24},{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#showcase',start:'top 85%',toggleActions:'play none none none'}});
+
+// Statement number counter
+ScrollTrigger.create({trigger:'.statement',start:'top 80%',once:true,onEnter:()=>{
+  const el=document.querySelector('.statement-n');
+  if(!el)return;
+  gsap.to({v:0},{v:90,duration:1.6,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(this.targets()[0].v)+'%'},onComplete:()=>{el.textContent='90%'}});
+}});
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q');
+  const a=item.querySelector('.faq-a');
+  const inner=item.querySelector('.faq-a-inner');
+  q.addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.height='0';
+    });
+    if(!isOpen){item.classList.add('open');a.style.height=inner.offsetHeight+'px'}
+  });
+});
+</script>
+<script>
+setTimeout(function(){document.querySelectorAll('.sr').forEach(function(el){el.style.opacity='1';el.style.transform='none';});},1500);
+</script>
+</body>
+</html>

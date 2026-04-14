@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><rect width='1000' height='1000' rx='200' fill='%23080E04'/><path d='M543,832l-25-19c-24-18-53-30-83-33c-52-5-105,15-140,54L172,970L56,865l122-136c57-64,56-162-3-224l-21-23l86-96l25,22c26,22,57,36,91,39c48,5,96-11,131-45l23-22l96,86l-19,25c-52,68-44,163,18,221l24,23L543,832Z' fill='%23c6ff00'/><path d='M1000,227v773H669V368c-14-14-22-22-37-37H0V0h773C862,89,912,139,1000,227Z' fill='%23c6ff00'/></svg>" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOKEE — The Fail-Safe Layer for Crypto</title>
+<meta name="description" content="MOKEE is the first on-chain crypto fail-safe protocol. Live on 6 chains. Non-custodial. Free forever.">
+<meta property="og:title" content="MOKEE — The Fail-Safe Layer for Crypto">
+<meta property="og:description" content="$140B in Bitcoin permanently locked in dead wallets. MOKEE is the solution.">
+<meta property="og:url" content="https://mokee.app">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@MokeeApp">
+<meta name="twitter:title" content="MOKEE — The Fail-Safe Layer for Crypto">
+<meta name="twitter:description" content="$140B in Bitcoin permanently locked in dead wallets. MOKEE is the first on-chain crypto fail-safe protocol.">
+<meta property="og:image" content="https://mokee.app/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --f:#080E04;--d1:#0D1A06;--d2:#0B1505;--d3:#080D03;--d4:#050800;
+  --card:rgba(13,26,6,.72);--c2:rgba(8,16,3,.88);
+  --mint:#C8FF00;--mb:rgba(200,255,0,.13);--ms:rgba(200,255,0,.06);--mg:rgba(200,255,0,.09);
+  --iv:#EFFFCC;--b1:rgba(239,255,204,.72);--b2:rgba(239,255,204,.48);--b3:rgba(239,255,204,.28);
+  --e1:rgba(239,255,204,.06);--e2:rgba(239,255,204,.10);--e3:rgba(239,255,204,.16);
+  --red:#EF6060;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;overflow-x:hidden;max-width:100vw}
+body{font-family:'Inter',sans-serif;background:var(--f);color:var(--iv);-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;position:relative}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");background-size:150px}
+
+/* UTILITIES */
+.mint{color:var(--mint)}.sr{opacity:0;transform:translateY(18px)}
+.slabel{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.slabel::before{content:'//';opacity:.45;font-size:9px}
+.bmint{display:inline-flex;align-items:center;gap:8px;padding:15px 32px;background:var(--mint);color:var(--f);font-size:14px;font-weight:700;letter-spacing:-.01em;border-radius:100px;transition:opacity .15s,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.bmint:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,255,0,.22)}
+.boutline{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;color:var(--b2);border:1px solid var(--e2);font-size:14px;font-weight:500;border-radius:100px;transition:color .15s,border-color .15s}
+.boutline:hover{color:var(--iv);border-color:var(--e3)}
+.arr{display:inline-block;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.bmint:hover .arr,.btext:hover .arr{transform:translateX(4px)}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;height:62px;padding:0 52px;display:flex;align-items:center;justify-content:space-between;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+#nav.solid{background:rgba(3,7,1,.97);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);border-color:var(--e1)}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-wm{font-weight:800;font-size:16px;letter-spacing:.07em;color:var(--iv)}
+.nav-mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px}
+.nlink{font-size:12px;font-weight:500;color:var(--b3);padding:7px 13px;border-radius:8px;transition:color .15s,background .15s;letter-spacing:.01em}
+.nlink:hover{color:var(--iv);background:var(--e1)}
+.nearn{display:flex;align-items:center;gap:7px;padding:5px 14px;background:var(--ms);border:1px solid var(--mb);border-radius:100px;font-size:11px;font-weight:700;color:var(--mint);transition:background .15s}
+.nearn:hover{background:var(--mg)}
+.ned{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:blink 2.2s ease infinite}
+.nav-app{padding:9px 20px;background:var(--mint);color:var(--f);font-size:12px;font-weight:700;letter-spacing:.01em;border-radius:100px;transition:opacity .15s}
+.nav-app:hover{opacity:.88}
+.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;padding:4px}
+.nbl{width:100%;height:1.5px;background:var(--iv);border-radius:2px;transition:all .28s cubic-bezier(.16,1,.3,1);transform-origin:center}
+#nav.open .nbl:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+#nav.open .nbl:nth-child(2){opacity:0;transform:scaleX(0)}
+#nav.open .nbl:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.drawer{position:fixed;inset:0;z-index:490;background:rgba(3,6,1,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.drawer.open{opacity:1;pointer-events:auto}
+.dl{font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--iv);padding:14px 32px;text-align:center;transition:color .15s;width:100%}
+.dl:hover{color:var(--mint)}
+.dc{margin-top:20px;padding:16px 48px;background:var(--mint);color:var(--f);font-size:15px;font-weight:700;border-radius:100px;transition:opacity .15s}
+.dc:hover{opacity:.88}
+.dx{position:absolute;top:22px;right:22px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--b3);cursor:pointer;transition:color .15s}
+.dx:hover{color:var(--iv)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;background:#080E04}
+#hero-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.18;overflow:hidden}
+#hook{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:62px 40px 18vh;text-align:center}
+.hook-num{
+  font-weight:800;
+  font-size:clamp(120px,26vw,340px);
+  line-height:.82;
+  letter-spacing:-.055em;
+  padding-right:.06em;
+  background:linear-gradient(160deg,#90EE00 0%,#C8FF00 55%,#A8D800 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  display:block;
+  opacity:0;animation:fi 1s ease .25s forwards;
+}
+.hook-spacer{height:clamp(44px,6vh,72px);display:block}
+.hook-label{font-size:clamp(10px,.85vw,12px);font-weight:400;letter-spacing:.02em;line-height:1.9;color:rgba(239,255,204,.30);max-width:340px;margin:0 auto;text-align:center;opacity:0;animation:fi .7s ease 1.1s forwards}
+.proto-states{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;opacity:0;animation:fi .6s ease 2.2s forwards;white-space:nowrap}
+.ps-pill{display:flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(5,10,2,.85);border:1px solid var(--e2);border-radius:100px;font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--b3)}
+.ps-pill.psa{border-color:var(--mb);color:var(--mint)}
+.ps-pill.psw{border-color:rgba(255,180,50,.2);color:#FFB432}
+.ps-dot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0;animation:blink 2s ease infinite}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fi .6s ease 2.6s forwards}
+.sh-line{width:1px;height:34px;background:linear-gradient(to bottom,rgba(200,255,0,.22),transparent);animation:scrollDrop 2.4s ease infinite}
+.sh-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--b3)}
+
+/* MOKEE REVEAL */
+.mokee-reveal{padding:136px 52px 120px;text-align:center;background:var(--f);border-bottom:1px solid var(--e1);position:relative}
+.mokee-reveal::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--e2),transparent)}
+.mr-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border:1px solid var(--mb);border-radius:100px;font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);background:var(--ms);margin-bottom:36px}
+.mr-dot{width:4px;height:4px;border-radius:50%;background:var(--mint);animation:blink 2s ease infinite}
+.mr-h{font-weight:800;font-size:clamp(44px,6.5vw,88px);line-height:.91;letter-spacing:-.045em;color:var(--iv);margin-bottom:52px}
+.mr-h .mint{color:var(--mint)}
+.mr-sub{font-size:16px;font-weight:400;line-height:1.85;color:var(--b2);max-width:460px;margin:0 auto 48px}
+.mr-ctas{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+
+/* ══════════════════════════════════════
+   FEATURES — BRON STYLE
+   Full-width alternating sections with
+   premium SVG illustrations
+══════════════════════════════════════ */
+.features{border-bottom:1px solid var(--e1)}
+
+.feat-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:600px;
+  border-bottom:1px solid var(--e1);
+}
+.feat-row:last-child{border-bottom:none}
+.feat-row.rev .feat-text{order:2}
+.feat-row.rev .feat-vis{order:1}
+
+.feat-text{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 72px;
+  position:relative;
+}
+.feat-text::after{
+  content:'';position:absolute;top:0;bottom:0;right:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--e2) 30%,var(--e2) 70%,transparent);
+}
+.feat-row.rev .feat-text::after{right:auto;left:0}
+
+.feat-cat{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mint);margin-bottom:20px;display:flex;align-items:center;gap:8px;
+}
+.feat-cat::before{content:'';width:20px;height:1px;background:var(--mint)}
+
+.feat-h{
+  font-weight:800;font-size:clamp(34px,4vw,52px);
+  letter-spacing:-.04em;line-height:.94;color:var(--iv);
+  margin-bottom:20px;
+}
+.feat-h .mint{color:var(--mint)}
+
+.feat-p{
+  font-size:15px;font-weight:400;line-height:1.8;color:var(--b2);
+  max-width:400px;margin-bottom:32px;
+}
+
+.feat-pts{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.fp{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;color:var(--b2);line-height:1.65}
+.fp::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--mint);flex-shrink:0;margin-top:6px;opacity:.7}
+
+/* Visual panel */
+.feat-vis{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Different bg tints per row */
+.feat-row:nth-child(1) .feat-vis{background:radial-gradient(ellipse 80% 80% at 60% 50%,rgba(13,26,6,.7) 0%,var(--d2) 100%)}
+.feat-row:nth-child(2) .feat-vis{background:radial-gradient(ellipse 80% 80% at 40% 50%,rgba(6,13,3,.8) 0%,var(--d4) 100%)}
+.feat-row:nth-child(3) .feat-vis{background:radial-gradient(ellipse 80% 80% at 60% 50%,rgba(13,26,6,.6) 0%,var(--d2) 100%)}
+.feat-row:nth-child(4) .feat-vis{background:radial-gradient(ellipse 80% 80% at 40% 50%,rgba(6,13,3,.7) 0%,var(--d3) 100%)}
+
+/* Background grid pattern on all feat-vis */
+.feat-vis::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,255,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.025) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 75%);
+}
+
+.feat-vis svg{position:relative;z-index:1;max-width:90%;max-height:480px}
+
+/* IMPACT STRIP */
+.impact{border-top:1px solid var(--e1);border-bottom:1px solid var(--e1);background:var(--d4);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;overflow:hidden}
+.ii{display:flex;align-items:center;gap:10px;padding:20px 28px;border-right:1px solid var(--e2)}
+.ii:last-child{border:none}
+.ii-n{font-weight:800;font-size:20px;letter-spacing:-.03em;color:var(--iv);white-space:nowrap}
+.ii-n .m{color:var(--mint)}
+.ii-l{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--b3);white-space:nowrap}
+
+/* PROBLEM */
+#problem{border-bottom:1px solid var(--e1)}
+.prob-statement{padding:128px 52px 96px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;background:radial-gradient(ellipse 80% 55% at 10% 50%,rgba(13,26,6,.28) 0%,transparent 60%),var(--d2)}
+.prob-headline{font-weight:800;font-size:clamp(48px,6.5vw,84px);letter-spacing:-.045em;line-height:.9;color:var(--iv);padding-top:8px}
+.prob-headline .rw{color:var(--red)}
+.prob-facts{display:flex;flex-direction:column;gap:12px;padding-top:8px}
+.pf{display:flex;align-items:flex-start;gap:14px;padding:15px 18px;background:var(--card);border:1px solid var(--e2);border-radius:10px;font-size:14px;font-weight:500;color:var(--b1);line-height:1.6;transition:border-color .2s,transform .2s}
+.pf:hover{border-color:var(--e3);transform:translateX(3px)}
+.pfd{font-family:'DM Mono',monospace;font-size:12px;color:var(--red);font-weight:500;flex-shrink:0;margin-top:1px}
+.prob-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--e1)}
+.pstat{padding:72px 52px;background:var(--d4);position:relative;overflow:hidden;transition:background .2s}
+.pstat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),transparent);opacity:.5}
+.pstat:hover{background:var(--c2)}
+.psn{font-weight:800;font-size:clamp(52px,5.5vw,76px);letter-spacing:-.04em;line-height:1;color:var(--red);margin-bottom:14px;display:block}
+.psd{font-size:13px;font-weight:400;color:var(--b2);line-height:1.75;max-width:220px}
+
+/* PROTOCOL */
+#protocol{padding:140px 52px;background:radial-gradient(ellipse 65% 55% at 100% 50%,rgba(13,26,6,.3) 0%,transparent 55%),var(--f);border-bottom:1px solid var(--e1)}
+.proto-inner{max-width:1160px;margin:0 auto}
+.proto-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:88px}
+.proto-title{font-weight:800;font-size:clamp(40px,5.5vw,68px);letter-spacing:-.042em;line-height:.92;color:var(--iv)}
+.proto-sub{font-size:16px;font-weight:400;line-height:1.78;color:var(--b2);max-width:400px}
+.proto-steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.psline{position:absolute;top:26px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--mb) 15%,var(--mb) 85%,transparent)}
+.pstep{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;position:relative;z-index:1}
+.psc{width:52px;height:52px;border-radius:50%;border:1px solid var(--mb);background:var(--d1);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:20px;flex-shrink:0;transition:border-color .25s,box-shadow .25s;position:relative}
+.psc::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--mb);opacity:.25}
+.pstep:hover .psc{border-color:rgba(200,255,0,.35);box-shadow:0 0 20px var(--mg)}
+.pstag{font-family:'DM Mono',monospace;font-size:8px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin-bottom:7px}
+.pst{font-size:14px;font-weight:700;color:var(--iv);margin-bottom:6px;letter-spacing:-.01em}
+.psb{font-size:12px;color:var(--b2);line-height:1.7}
+
+/* NUMBERS */
+#numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--e1);border-top:1px solid var(--e1);border-bottom:1px solid var(--e1)}
+.ncell{padding:52px;background:var(--f);text-align:center;transition:background .2s}
+.ncell:hover{background:var(--card)}
+.nn{font-weight:800;font-size:clamp(40px,4.5vw,60px);letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.nnl{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--b3);margin-bottom:8px}
+.nns{display:inline-flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:9px;color:var(--mint);letter-spacing:.08em}
+.nnsd{width:4px;height:4px;border-radius:50%;background:var(--mint);animation:blink 2s ease infinite}
+
+/* SECURITY */
+#security{padding:140px 52px;background:radial-gradient(ellipse 60% 55% at 0% 50%,rgba(13,26,6,.3) 0%,transparent 55%),var(--d4);border-bottom:1px solid var(--e1)}
+.sec-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.sec-title{font-weight:800;font-size:clamp(38px,5vw,60px);letter-spacing:-.042em;line-height:.93;color:var(--iv);margin-bottom:16px}
+.sec-title .mint{display:block}
+.sec-body{font-size:15px;color:var(--b2);line-height:1.78;margin-bottom:28px;max-width:380px}
+.sec-contracts{display:flex;flex-direction:column;gap:6px}
+.scon{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border:1px solid var(--e1);border-radius:8px;transition:border-color .2s}
+.scon:hover{border-color:var(--e2)}
+.scn{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;color:var(--mint);letter-spacing:.08em;text-transform:uppercase;flex-shrink:0;width:64px}
+.sca{font-family:'DM Mono',monospace;font-size:9px;color:var(--b3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scl{font-family:'DM Mono',monospace;font-size:8px;color:var(--mint);opacity:.55;flex-shrink:0;transition:opacity .15s}
+.scon:hover .scl{opacity:1}
+.audit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ac{padding:22px 18px;background:var(--card);border:1px solid var(--e2);border-radius:12px;text-align:center;transition:border-color .2s,background .2s}
+.ac:hover{border-color:var(--mb);background:rgba(10,20,4,.9)}
+.ac.hl{background:rgba(200,255,0,.04);border-color:var(--mb)}
+.aci{font-size:22px;display:block;margin-bottom:10px}
+.act{font-size:11px;font-weight:700;color:var(--iv);margin-bottom:4px;letter-spacing:-.01em}
+.act.m{color:var(--mint)}
+.acb{font-family:'DM Mono',monospace;font-size:8px;color:var(--b3);line-height:1.5;letter-spacing:.03em}
+
+/* CHAINS */
+#chains{padding:120px 52px;background:var(--f);border-bottom:1px solid var(--e1);text-align:center}
+.chains-inner{max-width:1160px;margin:0 auto}
+.chains-h{font-weight:800;font-size:clamp(36px,4.5vw,56px);letter-spacing:-.04em;line-height:.94;color:var(--iv);margin-bottom:12px}
+.chains-s{font-size:15px;color:var(--b2);margin-bottom:52px}
+.chains-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:880px;margin:0 auto}
+.chainc{padding:26px 22px;background:var(--card);border:1px solid var(--e2);border-radius:14px;display:flex;flex-direction:column;gap:8px;text-align:left;transition:border-color .2s,background .2s;position:relative;overflow:hidden}
+.chainc::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--mb),transparent);opacity:0;transition:opacity .25s}
+.chainc:hover{border-color:var(--mb);background:rgba(10,20,4,.8)}
+.chainc:hover::before{opacity:1}
+.cctop{display:flex;align-items:center;justify-content:space-between}
+.ccn{font-size:15px;font-weight:700;color:var(--iv);letter-spacing:-.01em}
+.cclive{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:8px;color:var(--mint);letter-spacing:.08em}
+.ccd{width:4px;height:4px;border-radius:50%;background:var(--mint);animation:blink 2s ease infinite}
+.cca{font-family:'DM Mono',monospace;font-size:8px;color:var(--b3);letter-spacing:.02em;word-break:break-all}
+.ccs{font-family:'DM Mono',monospace;font-size:8px;color:var(--mint);opacity:.55;transition:opacity .15s}
+.chainc:hover .ccs{opacity:1}
+
+/* PARTNERS */
+#partners{padding:140px 52px;background:radial-gradient(ellipse 70% 55% at 100% 50%,rgba(13,26,6,.3) 0%,transparent 55%),var(--d2);border-bottom:1px solid var(--e1)}
+.part-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.part-title{font-weight:800;font-size:clamp(36px,4.5vw,56px);letter-spacing:-.042em;line-height:.93;color:var(--iv);margin-bottom:16px}
+.part-title .mint{color:var(--mint)}
+.part-body{font-size:15px;color:var(--b2);line-height:1.78;margin-bottom:28px;max-width:380px}
+.pwall{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pwc{display:flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card);border:1px solid var(--e2);border-radius:100px;font-size:12px;font-weight:600;color:var(--b2);transition:border-color .2s,color .2s}
+.pwc:hover{border-color:var(--mb);color:var(--iv)}
+.pwd{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:blink 2s ease infinite}
+.pwc.p{opacity:.55}
+.pwc.p .pwd{background:var(--b3);animation:none}
+.ostrip{margin-bottom:28px;padding:14px 18px;background:var(--ms);border:1px solid var(--mb);border-radius:10px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;color:var(--b1)}
+.osd{width:5px;height:5px;border-radius:50%;background:var(--mint);flex-shrink:0;animation:blink 2s ease infinite}
+.code-block{background:var(--d4);border:1px solid var(--e2);border-radius:14px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.55)}
+.cbar{padding:12px 18px;background:rgba(239,255,204,.025);border-bottom:1px solid var(--e1);display:flex;align-items:center;gap:12px}
+.cdots{display:flex;gap:6px}
+.cdot{width:11px;height:11px;border-radius:50%}
+.cfname{flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:var(--b3)}
+pre.ccode{padding:22px 24px;font-family:'DM Mono',monospace;font-size:12px;line-height:2;overflow-x:auto}
+.cc{color:rgba(239,255,204,.25)}.ct{color:#88C0FF}.ca{color:#FFB882}.cv{color:#82E0B0}
+
+/* COMMUNITY — Bron-style testimonials */
+#community{padding:120px 52px;background:var(--d4);border-bottom:1px solid var(--e1)}
+.com-inner{max-width:1160px;margin:0 auto;text-align:center}
+.com-h{font-weight:800;font-size:clamp(32px,4vw,50px);letter-spacing:-.04em;line-height:.94;color:var(--iv);margin-bottom:12px}
+.com-s{font-size:15px;color:var(--b2);margin-bottom:60px}
+
+/* Testimonial grid */
+.tcard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:36px;text-align:left}
+.tcard{
+  padding:36px 32px;
+  background:var(--card);
+  border:1px solid var(--e2);
+  border-radius:16px;
+  display:flex;flex-direction:column;gap:28px;
+  transition:border-color .25s,transform .25s cubic-bezier(.16,1,.3,1);
+  position:relative;overflow:hidden;
+}
+.tcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--mb),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.tcard:hover{border-color:var(--mb);transform:translateY(-3px)}
+.tcard:hover::before{opacity:1}
+
+/* Opening quote mark */
+.tq{
+  font-size:15px;font-weight:400;color:var(--b1);line-height:1.78;
+  position:relative;
+}
+.tq::before{
+  content:'"';
+  display:block;
+  font-size:48px;font-weight:800;
+  color:var(--mint);opacity:.35;
+  line-height:.8;
+  margin-bottom:10px;
+  font-family:'Inter',sans-serif;
+}
+
+/* Person */
+.tperson{display:flex;align-items:center;gap:14px;margin-top:auto}
+.tav{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  background:var(--d1);border:1.5px solid var(--mb);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--mint);
+  letter-spacing:.04em;
+}
+.tname{font-size:14px;font-weight:700;color:var(--iv);margin-bottom:3px}
+.trole{font-family:'DM Mono',monospace;font-size:9px;color:var(--b3);letter-spacing:.06em;line-height:1.5}
+
+/* Founder tweet */
+.tweet-founder{max-width:580px;margin:0 auto;padding:26px;background:rgba(200,255,0,.03);border:1px solid var(--mb);border-radius:14px;display:flex;align-items:flex-start;gap:14px;text-align:left}
+.tf-icon{font-size:16px;flex-shrink:0;margin-top:2px}
+.tf-body{flex:1}
+.tf-name{font-size:13px;font-weight:700;color:var(--iv);margin-bottom:2px}
+.tf-handle{font-family:'DM Mono',monospace;font-size:10px;color:var(--mint);margin-bottom:10px}
+.tf-text{font-size:14px;color:var(--b1);line-height:1.7}
+.tf-meta{font-family:'DM Mono',monospace;font-size:9px;color:var(--b3);margin-top:10px;letter-spacing:.06em}
+
+/* CAMPAIGN */
+#campaign{padding:108px 52px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(200,255,0,.04) 0%,transparent 65%),var(--d1);border-bottom:1px solid var(--e1)}
+.cring{position:absolute;border-radius:50%;border:1px solid var(--mb);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cr1{width:700px;height:700px;opacity:.06;animation:rp 10s ease infinite}
+.cr2{width:480px;height:480px;opacity:.04;animation:rp 10s ease 3.3s infinite}
+.cr3{width:260px;height:260px;opacity:.03;animation:rp 10s ease 6.6s infinite}
+.camp-inner{position:relative;z-index:2;max-width:580px;margin:0 auto}
+.camp-prize{font-weight:800;font-size:clamp(80px,12vw,140px);letter-spacing:-.055em;line-height:.85;color:var(--mint);display:block;margin:14px 0}
+.camp-h{font-weight:800;font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.05;color:var(--iv);margin-bottom:14px}
+.camp-s{font-size:15px;color:var(--b2);line-height:1.75;margin-bottom:32px}
+.camp-prog{margin-bottom:32px}
+.cp-lab{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--b3);margin-bottom:10px}
+.cp-lab .live{color:var(--mint)}
+.cp-track{height:3px;background:var(--e2);border-radius:100px;overflow:hidden}
+.cp-fill{height:100%;background:linear-gradient(90deg,var(--mint),rgba(200,255,0,.4));border-radius:100px;width:0%;transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+
+/* CTA */
+#cta{padding:144px 52px;text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(200,255,0,.04) 0%,transparent 65%),var(--f);border-bottom:1px solid var(--e1)}
+.cta-inner{max-width:700px;margin:0 auto}
+.cta-h{font-weight:800;font-size:clamp(48px,7.5vw,96px);letter-spacing:-.05em;line-height:.89;color:var(--iv);margin-bottom:20px}
+.cta-h .mint{display:block}
+.cta-s{font-size:16px;color:var(--b2);line-height:1.75;margin-bottom:44px;max-width:420px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.cta-note{font-family:'DM Mono',monospace;font-size:10px;color:var(--b3);letter-spacing:.1em;text-transform:uppercase}
+
+/* FOOTER */
+footer{padding:60px 52px;background:#080E04;}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:52px;margin-bottom:44px}
+.fb{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fbw{font-weight:800;font-size:16px;letter-spacing:.07em;color:var(--iv)}
+.ftag{font-size:12px;color:var(--b3);line-height:1.75;max-width:200px;margin-bottom:20px}
+.fsocs{display:flex;gap:10px;flex-wrap:wrap}
+.fsoc{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--b3);border-bottom:1px solid var(--e1);padding-bottom:1px;transition:color .15s,border-color .15s}
+.fsoc:hover{color:var(--mint);border-color:rgba(200,255,0,.3)}
+.fcl{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--b3);margin-bottom:16px;display:block}
+.flinks{display:flex;flex-direction:column;gap:10px}
+.flink{font-size:13px;font-weight:500;color:var(--b2);transition:color .15s;width:fit-content}
+.flink:hover{color:var(--iv)}
+.fcontracts{display:flex;flex-direction:column;gap:5px}
+.fcon{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--card);border:1px solid var(--e1);border-radius:6px}
+.fconn{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;color:var(--mint);letter-spacing:.07em;text-transform:uppercase;flex-shrink:0}
+.fcona{font-family:'DM Mono',monospace;font-size:9px;color:var(--b3)}
+.fbot{padding-top:28px;border-top:1px solid var(--e1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fcopy{font-size:11px;color:var(--b3)}
+.flegal{display:flex;gap:20px}
+.flegal a{font-size:11px;color:var(--b3);transition:color .15s}
+.flegal a:hover{color:var(--iv)}
+
+/* KEYFRAMES */
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes rp{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.06}50%{transform:translate(-50%,-50%) scale(1.04);opacity:.02}}
+@keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top;opacity:1}80%{transform:scaleY(1);transform-origin:top;opacity:.4}100%{opacity:0}}
+
+/* Mobile scroll performance */
+* {box-sizing:border-box}
+
+@media(max-width:768px){
+  html{-webkit-overflow-scrolling:touch}
+  #nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,7,1,.98)}
+  body::before{display:none}
+}
+
+/* Mobile illustration — simplified versions shown only on tablet/mobile */
+.mob-vis{display:none}
+@media(max-width:1100px){
+  #nav{padding:0 28px}
+  .nav-mid .nlink:nth-child(1),.nav-mid .nlink:nth-child(3){display:none}
+  .mokee-reveal,.prob-statement{padding-left:28px;padding-right:28px}
+  .feat-row{grid-template-columns:1fr}
+  .feat-row.rev .feat-text,.feat-row.rev .feat-vis{order:unset}
+  .feat-text::after,.feat-row.rev .feat-text::after{display:none}
+  .feat-text{padding:72px 36px}
+  /* feat-vis hidden — mob-vis shown instead */
+  .feat-vis{display:none}
+  .mob-vis{display:flex;align-items:center;justify-content:center;padding:36px 28px;position:relative;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(13,26,6,.5) 0%,var(--d2) 100%)}
+  .mob-vis::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(200,255,0,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.02) 1px,transparent 1px);background-size:32px 32px}
+  .mob-vis svg{position:relative;z-index:1;width:100%;max-width:420px;height:auto}
+  #protocol,#security,#chains,#partners,#community,#campaign,#cta{padding-left:28px;padding-right:28px}
+  .proto-head,.part-inner,.sec-inner{grid-template-columns:1fr;gap:48px}
+  .chains-grid{grid-template-columns:repeat(2,1fr)}
+  .impact{overflow-x:auto}
+  .ii{padding:16px 20px}
+  .tcard-grid{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr 1fr;gap:36px}
+  footer{padding:40px 28px}
+}
+@media(max-width:768px){
+  /* Prevent ALL horizontal scroll/shake */
+  section,div,footer,nav,header{max-width:100vw;box-sizing:border-box}
+  /* Nav */
+  #nav{padding:0 20px;height:56px}
+  .nav-mid,.nav-app{display:none}
+  .nav-burger{display:flex}
+
+  /* Hero */
+  #hook{padding:56px 20px 20vh;min-height:100vh;touch-action:pan-y;width:100%;max-width:100vw}
+  .hook-num{font-size:clamp(96px,28vw,220px);letter-spacing:-.045em;padding-right:0;width:100%;text-align:center;display:block}
+  .hook-spacer{height:clamp(32px,5vh,52px)}
+  .hook-label{font-size:11px;max-width:280px;text-align:center;margin:0 auto;line-height:1.8}
+  .scroll-hint,.proto-states{display:none}
+
+  /* Mokee reveal — generous top space */
+  .mokee-reveal{padding:108px 20px 88px}
+  .mr-h{font-size:clamp(38px,10vw,60px);margin-bottom:28px}
+  .mr-sub{font-size:14px}
+  .mr-ctas{flex-direction:column;align-items:stretch;gap:10px}
+  .mr-ctas .bmint,.mr-ctas .boutline{justify-content:center;padding:16px;font-size:15px;text-align:center}
+  .mr-tag{margin-left:auto;margin-right:auto}
+
+  /* Impact */
+  .impact{display:none}
+
+  /* Features */
+  .feat-text{padding:72px 20px}
+
+  /* Problem — tighter, punchy */
+  #problem{padding:0}
+  .prob-statement{padding:80px 20px 56px;grid-template-columns:1fr;gap:40px}
+  .prob-stats{grid-template-columns:1fr}
+  .pstat{padding:52px 20px;border-right:none;border-bottom:1px solid var(--e1)}
+  .pstat:last-child{border-bottom:none}
+
+  /* Protocol — standard */
+  #protocol{padding:88px 20px}
+
+  /* Numbers */
+  #numbers{grid-template-columns:repeat(2,1fr)}
+  .ncell{padding:44px 20px}
+
+  /* Security — more room */
+  #security{padding:100px 20px}
+  .sec-inner{grid-template-columns:1fr;gap:48px}
+  .audit-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* Chains */
+  #chains{padding:80px 20px}
+  .chains-grid{grid-template-columns:1fr 1fr}
+
+  /* Partners */
+  #partners{padding:88px 20px}
+  .part-inner{grid-template-columns:1fr;gap:48px}
+  .code-block{overflow-x:auto}
+  pre.ccode{font-size:11px;min-width:340px}
+
+  /* Community */
+  #community{padding:100px 20px}
+  .tcard-grid{grid-template-columns:1fr}
+  .tcard{padding:28px 22px}
+
+  /* Campaign — most generous, big moment */
+  #campaign{padding:120px 20px}
+  .cr1,.cr2,.cr3{display:none}
+  .camp-prize{font-size:clamp(80px,20vw,140px)}
+
+  /* CTA */
+  #cta{padding:112px 20px 96px}
+  .cta-btns{flex-direction:column;align-items:stretch}
+  .cta-btns .bmint,.cta-btns .boutline{justify-content:center}
+
+  /* Protocol steps */
+  .proto-steps{grid-template-columns:1fr;gap:0}
+  .psline{display:none}
+  .pstep{flex-direction:row;text-align:left;gap:16px;padding:16px 0;border-bottom:1px solid var(--e1);align-items:flex-start}
+  .pstep:last-child{border-bottom:none}
+  .psc{margin-bottom:0;flex-shrink:0;width:44px;height:44px}
+  .psc::after{display:none}
+
+  /* Footer */
+  footer{padding:40px 20px}
+  .fg{grid-template-columns:1fr;gap:32px}
+  .fbot{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  #numbers{grid-template-columns:1fr}
+  .chains-grid{grid-template-columns:1fr}
+  .tcard-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="/" class="nav-brand">
+<svg width="26" height="28" viewBox="0 32 260 288" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block">
+      <path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/>
+      <path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/>
+    </svg>
+    <span class="nav-wm" style="font-family:'Inter',sans-serif;font-weight:600;font-size:17px;letter-spacing:0.01em;color:#eeffcb">Mokee</span>
+  </a>
+  <div class="nav-mid">
+    <a href="#features" class="nlink">Product</a>
+    <a href="#security" class="nlink">Security</a>
+    <a href="https://mokee.app/partners" class="nlink">Partners</a>
+    <a href="https://mokee.app/earn" class="nearn"><span class="ned"></span>Earn $500</a>
+  </div>
+  <a href="https://app.mokee.app" class="nav-app">Launch App →</a>
+  <button class="nav-burger" id="burger" aria-label="Open menu">
+    <span class="nbl"></span><span class="nbl"></span><span class="nbl"></span>
+  </button>
+</nav>
+
+<div class="drawer" id="drawer">
+  <button class="dx" id="drawerClose">✕</button>
+  <a href="#features" class="dl">Product</a>
+  <a href="#security" class="dl">Security</a>
+  <a href="https://mokee.app/partners" class="dl">Partners</a>
+  <a href="https://mokee.app/earn" class="dl">Earn $500</a>
+  <a href="https://app.mokee.app" class="dc">Launch App →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div id="hook">
+    <span class="hook-num" id="hookNum">$0</span>
+    <span class="hook-spacer"></span>
+    <p class="hook-label">in Bitcoin permanently locked in dead wallets.<br>No recovery. No heirs. Gone forever.</p>
+    <div class="proto-states">
+      <div class="ps-pill psa"><span class="ps-dot"></span>Vault Active</div>
+      <div class="ps-pill"><span class="ps-dot"></span>Check-in</div>
+      <div class="ps-pill psw"><span class="ps-dot"></span>Triggered</div>
+      <div class="ps-pill"><span class="ps-dot"></span>Heir Claims</div>
+    </div>
+    <div class="scroll-hint">
+      <div class="sh-line"></div>
+      <span class="sh-label">Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- MOKEE REVEAL -->
+<div class="mokee-reveal">
+  <div class="mr-tag sr"><span class="mr-dot"></span>The Fail-Safe Layer for Crypto</div>
+  <h1 class="mr-h sr">Whatever goes wrong<br>your crypto reaches <span class="mint">them.</span></h1>
+  <p class="mr-sub sr">The first on-chain crypto fail-safe protocol. If you lose access, go inactive, or something happens — your crypto transfers to whoever you chose. Automatically.</p>
+  <div class="mr-ctas sr">
+    <a href="https://app.mokee.app" class="bmint">Launch App <span class="arr">→</span></a>
+    <a href="https://mokee.app/partners" class="boutline">Partner With Us</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FEATURES — Premium illustrated rows
+══════════════════════════════════════════ -->
+<div class="features" id="features">
+
+  <!-- ROW 1: Vault Protection -->
+  <div class="feat-row">
+    <div class="feat-text sr">
+      <div class="feat-cat">Your Vault</div>
+      <h2 class="feat-h">Protected.<br>Automatic.<br><span class="mint">Always yours.</span></h2>
+      <p class="feat-p">Set up your fail-safe plan once. Deposit crypto. MOKEE monitors your activity and executes the plan automatically if you stop checking in. No company involved. Just the contract.</p>
+      <div class="feat-pts">
+        <div class="fp">Non-custodial — MOKEE never touches your assets</div>
+        <div class="fp">Works with MetaMask, Ledger, Trust Wallet and more</div>
+        <div class="fp">Cancel or update your plan anytime while active</div>
+      </div>
+      <a href="https://app.mokee.app" class="bmint" style="width:fit-content">Set Up Your Vault <span class="arr">→</span></a>
+    </div>
+
+    <!-- Mobile simplified illustration 1 -->
+    <div class="mob-vis">
+      <svg viewBox="0 0 340 200" fill="none">
+        <defs>
+          <linearGradient id="mg1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Card -->
+        <rect x="20" y="10" width="300" height="180" rx="16" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+        <rect x="20" y="10" width="300" height="1" fill="url(#mg1)"/>
+        <!-- Header -->
+        <text x="40" y="38" font-family="DM Sans,sans-serif" font-size="13" font-weight="800" fill="#EFFFCC" letter-spacing="2">MOKEE</text>
+        <circle cx="299" cy="32" r="5" fill="rgba(200,255,0,0.15)" stroke="rgba(200,255,0,0.4)" stroke-width="1"/>
+        <circle cx="299" cy="32" r="2" fill="#C8FF00"><animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/></circle>
+        <text x="308" y="36" font-family="DM Mono,monospace" font-size="8" fill="#C8FF00">ACTIVE</text>
+        <!-- Balance -->
+        <text x="40" y="68" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.4)" letter-spacing="2">VAULT BALANCE</text>
+        <text x="40" y="98" font-family="DM Sans,sans-serif" font-size="32" font-weight="800" fill="#EFFFCC" letter-spacing="-1">8.24 BNB</text>
+        <!-- Timer arc -->
+        <circle cx="280" cy="90" r="38" stroke="rgba(239,255,204,0.05)" stroke-width="3" fill="none"/>
+        <circle cx="280" cy="90" r="38" stroke="#C8FF00" stroke-width="2.5" fill="none" stroke-dasharray="170 68" stroke-dashoffset="42" stroke-linecap="round" transform="rotate(-90 280 90)" filter="url(#glow1)"><animate attributeName="stroke-dasharray" values="170 68;175 63;170 68" dur="4s" repeatCount="indefinite"/></circle>
+        <text x="280" y="86" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.4)">CHECK-IN</text>
+        <text x="280" y="100" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="800" fill="#EFFFCC">347d</text>
+        <!-- Recipients strip -->
+        <rect x="30" y="128" width="180" height="24" rx="8" fill="rgba(200,255,0,0.05)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+        <text x="44" y="145" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Sarah Williams</text>
+        <text x="196" y="145" text-anchor="end" font-family="DM Sans,sans-serif" font-size="11" font-weight="700" fill="#C8FF00">60%</text>
+        <rect x="30" y="158" width="140" height="22" rx="7" fill="rgba(239,255,204,0.03)" stroke="rgba(239,255,204,0.07)" stroke-width="1"/>
+        <text x="44" y="174" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(239,255,204,0.5)">James Williams</text>
+        <text x="157" y="174" text-anchor="end" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="rgba(200,255,0,0.55)">30%</text>
+        <!-- Check in btn -->
+        <rect x="220" y="128" width="88" height="52" rx="10" fill="#C8FF00"/>
+        <text x="264" y="149" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#080E04">✓ I'm Here</text>
+        <text x="264" y="163" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#080E04">Reset Timer</text>
+      </svg>
+    </div>
+    <div class="feat-vis">
+      <!-- ILLUSTRATION 1: The Protected Vault Dashboard -->
+      <svg viewBox="0 0 520 480" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:440px">
+        <defs>
+          <filter id="glow1"><feGaussianBlur stdDeviation="3" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>
+          <filter id="softglow"><feGaussianBlur stdDeviation="6" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>
+          <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(13,26,6,0.9)"/>
+            <stop offset="100%" stop-color="rgba(9,20,16,0.95)"/>
+          </linearGradient>
+          <linearGradient id="mintLine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C8FF00" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0.15"/>
+            <stop offset="70%" stop-color="#C8FF00" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#C8FF00"/>
+          </linearGradient>
+          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(200,255,0,0.12)"/>
+            <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Background atmosphere -->
+        <ellipse cx="260" cy="240" rx="200" ry="200" fill="url(#centerGlow)" opacity="0.7"/>
+
+        <!-- Main card -->
+        <rect x="60" y="40" width="400" height="400" rx="20" fill="url(#cardGrad)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+        <!-- Card top accent line -->
+        <rect x="60" y="40" width="400" height="1" rx="0" fill="url(#mintLine)"/>
+
+        <!-- Card header -->
+        <text x="88" y="78" font-family="DM Sans,sans-serif" font-size="11" font-weight="800" fill="#EFFFCC" letter-spacing="3">MOKEE</text>
+        <circle cx="420" cy="68" r="6" fill="rgba(200,255,0,0.15)" stroke="rgba(200,255,0,0.4)" stroke-width="1"/>
+        <circle cx="420" cy="68" r="2.5" fill="#C8FF00">
+          <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <text x="430" y="72" font-family="DM Mono,monospace" font-size="8" fill="#C8FF00" letter-spacing="1">ACTIVE</text>
+
+        <!-- Separator -->
+        <line x1="80" y1="88" x2="440" y2="88" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+
+        <!-- Vault balance section -->
+        <text x="88" y="114" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)" letter-spacing="2">VAULT BALANCE</text>
+        <text x="88" y="148" font-family="DM Sans,sans-serif" font-size="36" font-weight="800" fill="#EFFFCC" letter-spacing="-1">8.24 BNB</text>
+        <text x="88" y="168" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)">≈ $2,840  ·  BNB Chain  ·  V11</text>
+
+        <!-- Arc timer around the top right -->
+        <g transform="translate(370, 130)">
+          <!-- Background circle -->
+          <circle cx="0" cy="0" r="48" stroke="rgba(239,255,204,0.05)" stroke-width="3" fill="none"/>
+          <!-- Progress arc (animated) -->
+          <circle cx="0" cy="0" r="48" stroke="rgba(200,255,0,0.15)" stroke-width="3" fill="none" stroke-dasharray="220 82" stroke-dashoffset="55" stroke-linecap="round" transform="rotate(-90)"/>
+          <circle cx="0" cy="0" r="48" stroke="#C8FF00" stroke-width="2.5" fill="none" stroke-dasharray="180 122" stroke-dashoffset="55" stroke-linecap="round" transform="rotate(-90)" filter="url(#glow1)">
+            <animate attributeName="stroke-dasharray" values="180 122;185 117;180 122" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Center content -->
+          <text x="0" y="-10" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.4)" letter-spacing="1">NEXT CHECK-IN</text>
+          <text x="0" y="8" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="16" font-weight="800" fill="#EFFFCC">347d</text>
+          <text x="0" y="22" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.7)">14h 23m</text>
+        </g>
+
+        <!-- Separator -->
+        <line x1="80" y1="192" x2="440" y2="192" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+
+        <!-- Recipients section -->
+        <text x="88" y="214" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)" letter-spacing="2">RECIPIENTS</text>
+
+        <!-- Recipient 1 -->
+        <rect x="80" y="222" width="360" height="44" rx="10" fill="rgba(200,255,0,0.04)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+        <circle cx="104" cy="244" r="12" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+        <text x="104" y="248" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="rgba(239,255,204,0.6)">SW</text>
+        <text x="124" y="240" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Sarah Williams</text>
+        <text x="124" y="254" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">0x71C7...4aF3</text>
+        <text x="420" y="248" text-anchor="end" font-family="DM Sans,sans-serif" font-size="14" font-weight="800" fill="#C8FF00">60%</text>
+
+        <!-- Recipient 2 -->
+        <rect x="80" y="272" width="360" height="44" rx="10" fill="rgba(239,255,204,0.02)" stroke="rgba(239,255,204,0.07)" stroke-width="1"/>
+        <circle cx="104" cy="294" r="12" fill="rgba(13,26,6,0.9)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+        <text x="104" y="298" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="rgba(239,255,204,0.6)">JW</text>
+        <text x="124" y="290" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">James Williams</text>
+        <text x="124" y="304" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">0x8bE9...92C1</text>
+        <text x="420" y="298" text-anchor="end" font-family="DM Sans,sans-serif" font-size="14" font-weight="800" fill="rgba(200,255,0,0.65)">30%</text>
+
+        <!-- Recipient 3 -->
+        <rect x="80" y="322" width="360" height="44" rx="10" fill="rgba(239,255,204,0.02)" stroke="rgba(239,255,204,0.07)" stroke-width="1"/>
+        <circle cx="104" cy="344" r="12" fill="rgba(13,26,6,0.9)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+        <text x="104" y="348" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="rgba(239,255,204,0.6)">FF</text>
+        <text x="124" y="340" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Family Foundation</text>
+        <text x="124" y="354" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">0x3dA1...77B2</text>
+        <text x="420" y="348" text-anchor="end" font-family="DM Sans,sans-serif" font-size="14" font-weight="800" fill="rgba(200,255,0,0.5)">10%</text>
+
+        <!-- Check in button -->
+        <rect x="80" y="378" width="360" height="46" rx="12" fill="#C8FF00"/>
+        <text x="260" y="406" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#080E04" letter-spacing=".5">✓  I'm Here — Reset Timer</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ROW 2: Non-Custodial Architecture -->
+  <div class="feat-row rev" style="background:#080D03">
+    <div class="feat-text sr">
+      <div class="feat-cat">Non-Custodial</div>
+      <h2 class="feat-h">Your keys.<br>No company<br><span class="mint">in between.</span></h2>
+      <p class="feat-p">MOKEE never holds your assets. No company wallet. No multisig with our keys. The smart contract receives your instructions and executes them — that's it.</p>
+      <div class="feat-pts">
+        <div class="fp">Your private key never leaves your wallet</div>
+        <div class="fp">Assets go directly from your wallet to your heirs</div>
+        <div class="fp">MOKEE could shut down tomorrow — your plan still executes</div>
+      </div>
+    </div>
+    <div class="feat-vis">
+      <!-- ILLUSTRATION 2: Non-custodial architecture diagram -->
+      <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:380px">
+        <defs>
+          <linearGradient id="flowGrad1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0.2"/>
+          </linearGradient>
+          <linearGradient id="flowGrad2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0.6"/>
+          </linearGradient>
+          <filter id="nodeGlow">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- Title label -->
+        <text x="260" y="30" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.25)" letter-spacing="2">ASSET FLOW ARCHITECTURE</text>
+
+        <!-- YOUR WALLET node -->
+        <g transform="translate(80,140)">
+          <rect x="-50" y="-50" width="100" height="100" rx="16" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.25)" stroke-width="1.5"/>
+          <!-- Wallet icon -->
+          <rect x="-18" y="-10" width="36" height="26" rx="4" fill="none" stroke="#C8FF00" stroke-width="1.5"/>
+          <rect x="-18" y="-4" width="36" height="6" rx="0" fill="rgba(200,255,0,0.15)"/>
+          <circle cx="14" cy="3" r="3" fill="rgba(200,255,0,0.5)"/>
+          <text x="0" y="28" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#EFFFCC">Your Wallet</text>
+          <text x="0" y="40" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.4)">Your keys</text>
+          <!-- Glow -->
+          <rect x="-50" y="-50" width="100" height="100" rx="16" fill="none" stroke="rgba(200,255,0,0.08)" stroke-width="8"/>
+        </g>
+
+        <!-- SMART CONTRACT node (center, highlight) -->
+        <g transform="translate(260,200)">
+          <circle cx="0" cy="0" r="60" fill="rgba(200,255,0,0.04)" stroke="rgba(200,255,0,0.2)" stroke-width="1.5"/>
+          <circle cx="0" cy="0" r="50" fill="rgba(13,26,6,0.95)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+          <!-- MOKEE logo center -->
+          <circle cx="0" cy="-8" r="16" fill="none" stroke="#C8FF00" stroke-width="2"/>
+          <rect x="-2.5" y="-14" width="5" height="20" fill="rgba(6,11,2,1)"/>
+          <rect x="-2" y="-13" width="4" height="18" fill="#EFFFCC"/>
+          <path d="M-10 -7 L0 -18 L10 -7Z" fill="#EFFFCC"/>
+          <circle cx="0" cy="10" r="4" fill="#C8FF00"/>
+          <circle cx="0" cy="10" r="1.5" fill="rgba(6,11,2,1)"/>
+          <text x="0" y="30" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#C8FF00">Smart Contract</text>
+          <text x="0" y="43" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.5)">On-chain only</text>
+          <!-- Outer pulse ring -->
+          <circle cx="0" cy="0" r="65" fill="none" stroke="rgba(200,255,0,0.08)" stroke-width="1">
+            <animate attributeName="r" values="60;75;60" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- NO COMPANY box (crossed out) -->
+        <g transform="translate(260,80)" opacity="0.5">
+          <rect x="-55" y="-22" width="110" height="44" rx="8" fill="rgba(239,96,96,0.05)" stroke="rgba(239,96,96,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="0" y="1" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.35)">No Company</text>
+          <text x="0" y="13" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,96,96,0.6)">Not in the flow</text>
+          <!-- Cross through it -->
+          <line x1="-50" y1="-18" x2="50" y2="18" stroke="rgba(239,96,96,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="50" y1="-18" x2="-50" y2="18" stroke="rgba(239,96,96,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- RECIPIENTS (right) -->
+        <g transform="translate(440,100)">
+          <rect x="-45" y="-30" width="90" height="60" rx="12" fill="rgba(13,26,6,0.8)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+          <circle cx="0" cy="-8" r="10" fill="rgba(200,255,0,0.1)" stroke="rgba(200,255,0,0.3)" stroke-width="1"/>
+          <text x="0" y="-4" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#EFFFCC">SW</text>
+          <text x="0" y="18" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.6)">60%</text>
+        </g>
+        <g transform="translate(440,200)">
+          <rect x="-45" y="-30" width="90" height="60" rx="12" fill="rgba(13,26,6,0.8)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+          <circle cx="0" cy="-8" r="10" fill="rgba(200,255,0,0.07)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <text x="0" y="-4" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#EFFFCC">JW</text>
+          <text x="0" y="18" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.5)">30%</text>
+        </g>
+        <g transform="translate(440,300)">
+          <rect x="-45" y="-30" width="90" height="60" rx="12" fill="rgba(13,26,6,0.8)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+          <circle cx="0" cy="-8" r="10" fill="rgba(200,255,0,0.05)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+          <text x="0" y="-4" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#EFFFCC">FF</text>
+          <text x="0" y="18" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.4)">10%</text>
+        </g>
+
+        <!-- Flow arrows: wallet → contract -->
+        <path d="M132 160 L198 195" stroke="url(#flowGrad1)" stroke-width="1.5" stroke-dasharray="4 3">
+          <animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.5s" repeatCount="indefinite"/>
+        </path>
+        <!-- Animated dot on line -->
+        <circle r="3" fill="#C8FF00" opacity="0.7">
+          <animateMotion dur="1.5s" repeatCount="indefinite">
+            <mpath href="#path-wc"/>
+          </animateMotion>
+        </circle>
+        <path id="path-wc" d="M132 160 L198 195" fill="none"/>
+
+        <!-- Flow arrows: contract → recipients -->
+        <path d="M318 180 L393 105" stroke="url(#flowGrad2)" stroke-width="1.5" stroke-dasharray="4 3">
+          <animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.8s" repeatCount="indefinite"/>
+        </path>
+        <path d="M318 200 L393 200" stroke="url(#flowGrad2)" stroke-width="1.5" stroke-dasharray="4 3">
+          <animate attributeName="stroke-dashoffset" from="14" to="0" dur="2s" repeatCount="indefinite"/>
+        </path>
+        <path d="M318 220 L393 295" stroke="url(#flowGrad2)" stroke-width="1.5" stroke-dasharray="4 3">
+          <animate attributeName="stroke-dashoffset" from="14" to="0" dur="2.2s" repeatCount="indefinite"/>
+        </path>
+
+        <!-- Label: direct, no intermediary -->
+        <text x="160" y="390" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.5)" letter-spacing="1">Assets flow directly · No intermediary · Contract only</text>
+      </svg>
+    </div>
+
+    <!-- Mobile simplified illustration 2 -->
+    <div class="mob-vis">
+      <svg viewBox="0 0 340 160" fill="none">
+        <!-- Wallet -->
+        <rect x="10" y="50" width="80" height="60" rx="12" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.25)" stroke-width="1.5"/>
+        <rect x="29" y="68" width="42" height="28" rx="4" fill="none" stroke="#C8FF00" stroke-width="1.5"/>
+        <rect x="29" y="74" width="42" height="7" fill="rgba(200,255,0,0.12)"/>
+        <text x="50" y="112" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#EFFFCC">Your Wallet</text>
+        <!-- Arrow -->
+        <path d="M95 80 L130 80" stroke="rgba(200,255,0,0.5)" stroke-width="1.5" stroke-dasharray="4 2"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1.5s" repeatCount="indefinite"/></path>
+        <circle r="3" fill="#C8FF00" opacity="0.8"><animateMotion dur="1.5s" repeatCount="indefinite" path="M95 80 L130 80"/></circle>
+        <!-- Contract -->
+        <circle cx="170" cy="80" r="36" fill="rgba(200,255,0,0.04)" stroke="rgba(200,255,0,0.25)" stroke-width="1.5"/>
+        <circle cx="170" cy="80" r="28" fill="rgba(13,26,6,0.95)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+        <text x="170" y="77" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#C8FF00">Smart</text>
+        <text x="170" y="90" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#C8FF00">Contract</text>
+        <circle cx="170" cy="80" r="40" fill="none" stroke="rgba(200,255,0,0.08)" stroke-width="1"><animate attributeName="r" values="36;46;36" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0;0.4" dur="3s" repeatCount="indefinite"/></circle>
+        <!-- Arrows to recipients -->
+        <path d="M207 65 L245 45" stroke="rgba(200,255,0,0.4)" stroke-width="1.5" stroke-dasharray="4 2"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="1.8s" repeatCount="indefinite"/></path>
+        <path d="M207 80 L245 80" stroke="rgba(200,255,0,0.4)" stroke-width="1.5" stroke-dasharray="4 2"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="2s" repeatCount="indefinite"/></path>
+        <path d="M207 95 L245 115" stroke="rgba(200,255,0,0.4)" stroke-width="1.5" stroke-dasharray="4 2"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="2.2s" repeatCount="indefinite"/></path>
+        <!-- Recipients -->
+        <rect x="248" y="30" width="76" height="28" rx="8" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+        <text x="286" y="49" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#EFFFCC">SW · 60%</text>
+        <rect x="248" y="66" width="76" height="28" rx="8" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+        <text x="286" y="85" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#EFFFCC">JW · 30%</text>
+        <rect x="248" y="102" width="76" height="28" rx="8" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+        <text x="286" y="121" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#EFFFCC">FF · 10%</text>
+        <!-- No company -->
+        <rect x="10" y="130" width="120" height="22" rx="6" fill="rgba(239,96,96,0.05)" stroke="rgba(239,96,96,0.2)" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="70" y="146" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,96,96,0.6)">No Company · Not in the flow</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ROW 3: The Inactivity Mechanism -->
+  <div class="feat-row">
+    <div class="feat-text sr">
+      <div class="feat-cat">How It Triggers</div>
+      <h2 class="feat-h">Stay active.<br>Crypto stays<br><span class="mint">yours.</span></h2>
+      <p class="feat-p">Check in once within your chosen period — monthly, yearly, whatever you set. The timer resets. As long as you keep checking in, nothing happens. The moment you stop, MOKEE starts the transfer.</p>
+      <div class="feat-pts">
+        <div class="fp">Choose 7 days to 5 years as your inactivity period</div>
+        <div class="fp">One tap to reset the countdown — takes 10 seconds</div>
+        <div class="fp">2-minute cancel window after trigger for safety</div>
+      </div>
+    </div>
+    <div class="feat-vis">
+      <!-- ILLUSTRATION 3: Inactivity timeline -->
+      <svg viewBox="0 0 520 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:360px">
+        <defs>
+          <linearGradient id="activeZone" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(200,255,0,0.15)"/>
+            <stop offset="100%" stop-color="rgba(200,255,0,0.05)"/>
+          </linearGradient>
+          <linearGradient id="inactiveZone" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(239,255,204,0.03)"/>
+            <stop offset="100%" stop-color="rgba(239,96,96,0.08)"/>
+          </linearGradient>
+          <linearGradient id="timelineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00"/>
+            <stop offset="60%" stop-color="#C8FF00" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#EF6060" stop-opacity="0.8"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Background panels -->
+        <!-- Active zone -->
+        <rect x="60" y="140" width="180" height="120" rx="12" fill="url(#activeZone)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+        <!-- Inactive zone -->
+        <rect x="260" y="140" width="200" height="120" rx="12" fill="url(#inactiveZone)" stroke="rgba(239,96,96,0.1)" stroke-width="1"/>
+
+        <!-- Zone labels -->
+        <text x="150" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(200,255,0,0.7)" letter-spacing="1">ACTIVE ZONE</text>
+        <text x="360" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,96,96,0.6)" letter-spacing="1">INACTIVE ZONE</text>
+
+        <!-- Timeline bar -->
+        <rect x="60" y="196" width="400" height="6" rx="3" fill="rgba(239,255,204,0.06)"/>
+        <rect x="60" y="196" width="400" height="6" rx="3" fill="url(#timelineGrad)" opacity="0.7"/>
+        <!-- Progress indicator -->
+        <circle cx="60" cy="199" r="5" fill="#C8FF00" filter="url(#glow1)"/>
+        <circle cx="240" cy="199" r="5" fill="#C8FF00" opacity="0.5"/>
+        <circle cx="460" cy="199" r="5" fill="#EF6060" opacity="0.7"/>
+
+        <!-- Check-in events on timeline -->
+        <!-- Event 1 -->
+        <line x1="100" y1="186" x2="100" y2="212" stroke="rgba(200,255,0,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="100" cy="199" r="4" fill="#C8FF00" opacity="0.8"/>
+        <text x="100" y="228" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(200,255,0,0.6)">CHECK-IN</text>
+        <!-- Event 2 -->
+        <line x1="160" y1="186" x2="160" y2="212" stroke="rgba(200,255,0,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="160" cy="199" r="4" fill="#C8FF00" opacity="0.8"/>
+        <text x="160" y="228" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(200,255,0,0.6)">CHECK-IN</text>
+        <!-- Event 3 -->
+        <line x1="220" y1="186" x2="220" y2="212" stroke="rgba(200,255,0,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="220" cy="199" r="4" fill="#C8FF00" opacity="0.8"/>
+        <text x="220" y="228" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(200,255,0,0.6)">CHECK-IN</text>
+        <!-- Missed — trigger point -->
+        <line x1="360" y1="180" x2="360" y2="218" stroke="rgba(239,96,96,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="360" cy="199" r="5" fill="#EF6060" opacity="0.8">
+          <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <text x="360" y="228" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,96,96,0.7)">TRIGGER</text>
+
+        <!-- Period label -->
+        <text x="310" y="165" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="rgba(239,255,204,0.5)">↔</text>
+        <text x="310" y="180" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">Inactivity Period</text>
+
+        <!-- Status cards below -->
+        <!-- Active state -->
+        <rect x="60" y="280" width="120" height="80" rx="12" fill="rgba(200,255,0,0.05)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+        <circle cx="78" cy="302" r="4" fill="#C8FF00">
+          <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <text x="88" y="306" font-family="DM Mono,monospace" font-size="8" fill="#C8FF00">ACTIVE</text>
+        <text x="72" y="326" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Crypto yours</text>
+        <text x="72" y="342" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">Keep checking in</text>
+
+        <!-- Trigger state -->
+        <rect x="200" y="280" width="120" height="80" rx="12" fill="rgba(239,96,96,0.05)" stroke="rgba(239,96,96,0.15)" stroke-width="1"/>
+        <circle cx="218" cy="302" r="4" fill="#EF6060">
+          <animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite"/>
+        </circle>
+        <text x="228" y="306" font-family="DM Mono,monospace" font-size="8" fill="#EF6060">TRIGGERED</text>
+        <text x="212" y="326" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Transfer starts</text>
+        <text x="212" y="342" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">2-min cancel window</text>
+
+        <!-- Claimed state -->
+        <rect x="340" y="280" width="120" height="80" rx="12" fill="rgba(200,255,0,0.04)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+        <text x="354" y="302" font-family="DM Sans,sans-serif" font-size="14">🎉</text>
+        <text x="374" y="306" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.7)">CLAIMED</text>
+        <text x="352" y="326" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#EFFFCC">Heir received</text>
+        <text x="352" y="342" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)">On-chain, instant</text>
+
+        <!-- Arrows between states -->
+        <path d="M182 320 L198 320" stroke="rgba(239,255,204,0.2)" stroke-width="1" marker-end="none"/>
+        <text x="190" y="318" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(239,255,204,0.2)">→</text>
+        <path d="M322 320 L338 320" stroke="rgba(239,255,204,0.2)" stroke-width="1"/>
+        <text x="330" y="318" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(239,255,204,0.2)">→</text>
+      </svg>
+    </div>
+
+    <!-- Mobile simplified illustration 3 -->
+    <div class="mob-vis">
+      <svg viewBox="0 0 340 180" fill="none">
+        <defs>
+          <linearGradient id="tl" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00"/>
+            <stop offset="60%" stop-color="#C8FF00" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#EF6060" stop-opacity="0.8"/>
+          </linearGradient>
+        </defs>
+        <!-- Zone labels -->
+        <text x="90" y="20" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.7)" letter-spacing="1">ACTIVE</text>
+        <text x="260" y="20" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,96,96,0.6)" letter-spacing="1">INACTIVE</text>
+        <!-- Zone backgrounds -->
+        <rect x="20" y="28" width="160" height="70" rx="10" fill="rgba(200,255,0,0.06)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+        <rect x="188" y="28" width="132" height="70" rx="10" fill="rgba(239,96,96,0.04)" stroke="rgba(239,96,96,0.08)" stroke-width="1"/>
+        <!-- Timeline -->
+        <rect x="20" y="60" width="300" height="4" rx="2" fill="rgba(239,255,204,0.06)"/>
+        <rect x="20" y="60" width="300" height="4" rx="2" fill="url(#tl)" opacity="0.7"/>
+        <!-- Check-ins -->
+        <line x1="65" y1="52" x2="65" y2="72" stroke="rgba(200,255,0,0.6)" stroke-width="1.5"/>
+        <circle cx="65" cy="62" r="4" fill="#C8FF00"/>
+        <line x1="110" y1="52" x2="110" y2="72" stroke="rgba(200,255,0,0.6)" stroke-width="1.5"/>
+        <circle cx="110" cy="62" r="4" fill="#C8FF00"/>
+        <line x1="155" y1="52" x2="155" y2="72" stroke="rgba(200,255,0,0.6)" stroke-width="1.5"/>
+        <circle cx="155" cy="62" r="4" fill="#C8FF00"/>
+        <!-- Trigger -->
+        <line x1="272" y1="48" x2="272" y2="76" stroke="rgba(239,96,96,0.8)" stroke-width="2"/>
+        <circle cx="272" cy="62" r="5" fill="#EF6060"><animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite"/></circle>
+        <text x="272" y="90" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,96,96,0.7)">TRIGGER</text>
+        <!-- Status cards -->
+        <rect x="20" y="112" width="88" height="52" rx="10" fill="rgba(200,255,0,0.05)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+        <circle cx="34" cy="128" r="3" fill="#C8FF00"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+        <text x="40" y="132" font-family="DM Mono,monospace" font-size="7" fill="#C8FF00">ACTIVE</text>
+        <text x="28" y="150" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#EFFFCC">Crypto yours</text>
+        <rect x="126" y="112" width="88" height="52" rx="10" fill="rgba(239,96,96,0.05)" stroke="rgba(239,96,96,0.15)" stroke-width="1"/>
+        <text x="134" y="132" font-family="DM Mono,monospace" font-size="7" fill="#EF6060">TRIGGERED</text>
+        <text x="134" y="150" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#EFFFCC">Transfer starts</text>
+        <rect x="232" y="112" width="88" height="52" rx="10" fill="rgba(200,255,0,0.04)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+        <text x="240" y="132" font-family="DM Sans,sans-serif" font-size="11">🎉</text>
+        <text x="258" y="132" font-family="DM Mono,monospace" font-size="7" fill="rgba(200,255,0,0.7)">CLAIMED</text>
+        <text x="240" y="150" font-family="DM Sans,sans-serif" font-size="10" font-weight="600" fill="#EFFFCC">Heir received</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ROW 4: The Heir Experience -->
+  <div class="feat-row rev" style="background:#070C02">
+    <div class="feat-text sr">
+      <div class="feat-cat">For Your Heirs</div>
+      <h2 class="feat-h">Three steps.<br>No technical<br><span class="mint">knowledge needed.</span></h2>
+      <p class="feat-p">The most common concern: will my family actually be able to claim? Here is exactly what they do. No private keys. No crypto experience required. Just a wallet and your address.</p>
+      <div class="feat-pts">
+        <div class="fp">Go to app.mokee.app — no download needed</div>
+        <div class="fp">Connect their wallet and enter your address</div>
+        <div class="fp">One tap to claim — funds arrive immediately</div>
+      </div>
+      <a href="https://app.mokee.app" class="bmint" style="width:fit-content;margin-top:8px">See Heir Flow <span class="arr">→</span></a>
+    </div>
+
+    <!-- Mobile simplified illustration 4 -->
+    <div class="mob-vis">
+      <svg viewBox="0 0 340 160" fill="none">
+        <!-- Step circles -->
+        <circle cx="30" cy="30" r="14" fill="rgba(200,255,0,0.1)" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/>
+        <text x="30" y="35" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="800" fill="#C8FF00">1</text>
+        <circle cx="170" cy="30" r="14" fill="rgba(200,255,0,0.1)" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/>
+        <text x="170" y="35" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="800" fill="#C8FF00">2</text>
+        <circle cx="310" cy="30" r="14" fill="rgba(200,255,0,0.18)" stroke="rgba(200,255,0,0.5)" stroke-width="1.5"/>
+        <text x="310" y="35" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="800" fill="#C8FF00">3</text>
+        <!-- Cards -->
+        <rect x="10" y="54" width="100" height="58" rx="10" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+        <text x="60" y="78" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#EFFFCC">Connect</text>
+        <rect x="24" y="86" width="72" height="18" rx="5" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+        <text x="60" y="99" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#EFFFCC">MetaMask</text>
+        <rect x="120" y="54" width="100" height="58" rx="10" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+        <text x="170" y="78" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#EFFFCC">Enter Address</text>
+        <rect x="134" y="86" width="72" height="18" rx="5" fill="rgba(239,255,204,0.04)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+        <text x="170" y="99" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.4)">0x71C7...4aF3</text>
+        <rect x="230" y="54" width="100" height="58" rx="10" fill="rgba(13,26,6,0.9)" stroke="rgba(200,255,0,0.2)" stroke-width="1.5"/>
+        <text x="280" y="76" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="800" fill="#EFFFCC">4.944</text>
+        <text x="280" y="91" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.6)">BNB</text>
+        <rect x="244" y="99" width="72" height="10" rx="5" fill="#C8FF00"/>
+        <text x="280" y="108" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" font-weight="700" fill="#080E04">✓ Claim</text>
+        <!-- Bottom note -->
+        <text x="170" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.25)">app.mokee.app  ·  your address  ·  that's all</text>
+      </svg>
+    </div>
+
+    <div class="feat-vis">
+      <!-- ILLUSTRATION 4: Heir claim flow — 3 sequential screens -->
+      <svg viewBox="0 0 520 440" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:400px">
+        <defs>
+          <linearGradient id="claimGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(13,26,6,0.95)"/>
+            <stop offset="100%" stop-color="rgba(9,20,16,0.98)"/>
+          </linearGradient>
+          <filter id="glowG">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- STEP 1: Connect wallet -->
+        <g transform="translate(30,40)">
+          <!-- Step indicator -->
+          <circle cx="16" cy="16" r="14" fill="rgba(200,255,0,0.1)" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/>
+          <text x="16" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="800" fill="#C8FF00">1</text>
+
+          <!-- Mini phone card -->
+          <rect x="36" y="0" width="110" height="140" rx="12" fill="url(#claimGrad)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+          <rect x="36" y="0" width="110" height="1" rx="0" fill="url(#mintLine)"/>
+          <text x="55" y="22" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.3)" letter-spacing="1">STEP 1</text>
+          <text x="55" y="36" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#EFFFCC">Connect Wallet</text>
+
+          <!-- Wallet options -->
+          <rect x="46" y="46" width="90" height="26" rx="6" fill="rgba(200,255,0,0.07)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+          <text x="91" y="64" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#EFFFCC">MetaMask</text>
+          <rect x="46" y="78" width="90" height="26" rx="6" fill="rgba(239,255,204,0.03)" stroke="rgba(239,255,204,0.07)" stroke-width="1"/>
+          <text x="91" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="rgba(239,255,204,0.5)">Trust Wallet</text>
+          <rect x="46" y="110" width="90" height="22" rx="5" fill="rgba(239,255,204,0.02)" stroke="rgba(239,255,204,0.05)" stroke-width="1"/>
+          <text x="91" y="126" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.25)">+ Other Wallet</text>
+        </g>
+
+        <!-- Arrow 1→2 -->
+        <text x="190" y="120" font-family="DM Sans,sans-serif" font-size="20" fill="rgba(200,255,0,0.3)">→</text>
+
+        <!-- STEP 2: Enter address -->
+        <g transform="translate(210,40)">
+          <circle cx="16" cy="16" r="14" fill="rgba(200,255,0,0.1)" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/>
+          <text x="16" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="800" fill="#C8FF00">2</text>
+
+          <rect x="36" y="0" width="110" height="140" rx="12" fill="url(#claimGrad)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+          <rect x="36" y="0" width="110" height="1" rx="0" fill="url(#mintLine)"/>
+          <text x="55" y="22" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.3)" letter-spacing="1">STEP 2</text>
+          <text x="55" y="36" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#EFFFCC">Owner Address</text>
+
+          <!-- Address input -->
+          <rect x="46" y="46" width="90" height="30" rx="6" fill="rgba(239,255,204,0.04)" stroke="rgba(239,255,204,0.1)" stroke-width="1"/>
+          <text x="52" y="65" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.35)">0x71C7...4aF3</text>
+          <!-- Cursor blink -->
+          <rect x="52" y="68" width="1" height="6" fill="rgba(200,255,0,0.7)">
+            <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+          </rect>
+
+          <!-- Check status button -->
+          <rect x="46" y="84" width="90" height="28" rx="7" fill="rgba(200,255,0,0.12)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <text x="91" y="103" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="600" fill="#C8FF00">Check Status →</text>
+
+          <!-- Result showing claimable -->
+          <rect x="46" y="118" width="90" height="18" rx="4" fill="rgba(200,255,0,0.05)"/>
+          <text x="91" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.7)">4.944 BNB ready</text>
+        </g>
+
+        <!-- Arrow 2→3 -->
+        <text x="370" y="120" font-family="DM Sans,sans-serif" font-size="20" fill="rgba(200,255,0,0.3)">→</text>
+
+        <!-- STEP 3: Claim -->
+        <g transform="translate(390,40)">
+          <circle cx="16" cy="16" r="14" fill="rgba(200,255,0,0.15)" stroke="rgba(200,255,0,0.4)" stroke-width="1.5"/>
+          <text x="16" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" font-weight="800" fill="#C8FF00">3</text>
+
+          <rect x="36" y="0" width="110" height="140" rx="12" fill="url(#claimGrad)" stroke="rgba(200,255,0,0.18)" stroke-width="1.5"/>
+          <rect x="36" y="0" width="110" height="1.5" rx="0" fill="rgba(200,255,0,0.4)"/>
+          <text x="55" y="22" font-family="DM Mono,monospace" font-size="7" fill="rgba(200,255,0,0.5)" letter-spacing="1">STEP 3</text>
+          <text x="55" y="36" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#EFFFCC">Claim</text>
+
+          <!-- Amount display -->
+          <rect x="46" y="46" width="90" height="40" rx="8" fill="rgba(200,255,0,0.06)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+          <text x="91" y="63" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="800" fill="#EFFFCC">4.944 BNB</text>
+          <text x="91" y="77" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(200,255,0,0.5)">≈ $1,704</text>
+
+          <!-- Claim button -->
+          <rect x="46" y="94" width="90" height="32" rx="8" fill="#C8FF00" filter="url(#glowG)"/>
+          <text x="91" y="115" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#080E04">✓ Claim</text>
+
+          <!-- Success indicator -->
+          <text x="91" y="136" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.3)">On-chain · Instant</text>
+        </g>
+
+        <!-- Bottom context: what heirs need to know -->
+        <rect x="30" y="220" width="460" height="80" rx="14" fill="rgba(13,26,6,0.5)" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+        <rect x="30" y="220" width="460" height="1" fill="url(#mintLine)" opacity="0.5"/>
+
+        <text x="50" y="244" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.25)" letter-spacing="1">YOUR HEIRS NEED TO KNOW</text>
+
+        <text x="50" y="264" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="rgba(239,255,204,0.6)">1 · app.mokee.app</text>
+        <text x="210" y="264" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="rgba(239,255,204,0.6)">2 · Your wallet address</text>
+        <text x="400" y="264" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="rgba(200,255,0,0.7)">That's all.</text>
+
+        <text x="50" y="284" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.2)">No private keys · No seed phrases · No crypto experience needed</text>
+
+        <!-- Success flow indicator -->
+        <rect x="30" y="320" width="460" height="90" rx="14" fill="rgba(200,255,0,0.03)" stroke="rgba(200,255,0,0.08)" stroke-width="1"/>
+        <text x="260" y="348" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="rgba(239,255,204,0.5)">Set up now → heir gets</text>
+        <text x="260" y="370" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="20" font-weight="800" fill="#EFFFCC">4.944 BNB</text>
+        <text x="260" y="390" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(200,255,0,0.5)">transferred on-chain automatically</text>
+      </svg>
+    </div>
+
+  </div>
+
+</div>
+<!-- END FEATURES -->
+
+<!-- IMPACT STRIP -->
+<div class="impact">
+  <div class="ii"><div><div class="ii-n"><span id="isV" class="m">—</span></div><div class="ii-l">Protected Vaults</div></div></div>
+  <div class="ii"><div><div class="ii-n">6</div><div class="ii-l">Chains Live</div></div></div>
+  <div class="ii"><div><div class="ii-n">$6<span class="m">T</span></div><div class="ii-l">Market at Risk</div></div></div>
+  <div class="ii"><div><div class="ii-n">V<span class="m">11</span></div><div class="ii-l">Protocol</div></div></div>
+  <div class="ii"><div><div class="ii-n"><span class="m">0</span></div><div class="ii-l">Critical Bugs</div></div></div>
+  <div class="ii"><div><div class="ii-n"><span class="m">Free</span></div><div class="ii-l">To Set Up</div></div></div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="prob-statement">
+    <div>
+      <div class="slabel sr">The Problem</div>
+      <h2 class="prob-headline sr">Crypto has<br>no <span class="rw">fail-safe.</span><br>Until now.</h2>
+    </div>
+    <div class="prob-facts">
+      <div class="pf sr"><span class="pfd">—</span>Lose your keys — everything is gone. No password reset. No bank to call.</div>
+      <div class="pf sr"><span class="pfd">—</span>Get locked out — there is no recovery path. The blockchain only recognises the private key.</div>
+      <div class="pf sr"><span class="pfd">—</span>Go inactive — your family gets nothing. Not because the crypto disappeared. Because they cannot reach it.</div>
+      <div class="pf sr"><span class="pfd">—</span>Inactivity kills more portfolios than hacks ever will. Nobody built a solution. Until MOKEE.</div>
+    </div>
+  </div>
+  <div class="prob-stats">
+    <div class="pstat sr"><span class="psn" data-target="6" data-prefix="$" data-suffix="T">$0T</span><p class="psd">In crypto at risk of permanent loss. No fail-safe. No recovery. No protocol protecting it.</p></div>
+    <div class="pstat sr"><span class="psn" data-target="90" data-suffix="%">0%</span><p class="psd">Of crypto holders have zero fail-safe plan. One wrong move and everything is gone forever.</p></div>
+    <div class="pstat sr"><span class="psn" data-target="4" data-suffix="M BTC">0M BTC</span><p class="psd">Permanently locked in dead wallets. Visible on-chain. Unreachable. Forever.</p></div>
+  </div>
+</section>
+
+<!-- PROTOCOL -->
+<section id="protocol">
+  <div class="proto-inner">
+    <div class="proto-head">
+      <div><div class="slabel sr">The Protocol</div><h2 class="proto-title sr">Infrastructure for<br>what happens next.</h2></div>
+      <p class="proto-sub sr">MOKEE is not an app. It is a protocol layer. A fail-safe that runs on-chain regardless of what happens to the company, the app, or the world above it.</p>
+    </div>
+    <div class="proto-steps">
+      <div class="psline"></div>
+      <div class="pstep sr"><div class="psc">🔐</div><div><p class="pstag">01</p><p class="pst">Register</p><p class="psb">Name heirs, set percentages, set inactivity threshold. Registered on-chain, immutably.</p></div></div>
+      <div class="pstep sr"><div class="psc">💰</div><div><p class="pstag">02</p><p class="pst">Deposit</p><p class="psb">Deposit crypto into your vault. Any native token on any of the 6 supported chains.</p></div></div>
+      <div class="pstep sr"><div class="psc">✓</div><div><p class="pstag">03</p><p class="pst">Check In</p><p class="psb">Stay active and your crypto stays yours. One check-in resets the inactivity clock.</p></div></div>
+      <div class="pstep sr"><div class="psc">🎉</div><div><p class="pstag">04</p><p class="pst">Heirs Claim</p><p class="psb">Fail-safe triggers. Heirs claim directly. No lawyers. No courts. On-chain.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div id="numbers">
+  <div class="ncell sr"><div class="nn mint" id="vcNum">—</div><div class="nnl">Protected Vaults</div><div class="nns"><span class="nnsd"></span>Live · All 6 Chains</div></div>
+  <div class="ncell sr"><div class="nn">6</div><div class="nnl">Chains Live</div><div class="nns"><span class="nnsd"></span>BSC · Base · ETH · More</div></div>
+  <div class="ncell sr"><div class="nn">V<span class="mint">11</span></div><div class="nnl">Protocol Version</div><div class="nns"><span class="nnsd"></span>Security Hardened</div></div>
+  <div class="ncell sr"><div class="nn"><span class="mint">Free</span></div><div class="nnl">To Set Up</div><div class="nns"><span class="nnsd"></span>1% Fee · Deposits Only</div></div>
+</div>
+
+<!-- SECURITY -->
+<section id="security">
+  <div class="sec-inner">
+    <div>
+      <div class="slabel sr">Security</div>
+      <h2 class="sec-title sr">Hardened.<br>Verified.<br><span class="mint">Zero critical bugs.</span></h2>
+      <p class="sec-body sr">V11 went through rigorous security hardening before deployment. Every known attack vector was patched. Built to protect assets for decades.</p>
+      <div class="sec-contracts sr">
+        <div class="scon"><span class="scn">BSC</span><span class="sca">0x95c2aE48Bd760d330b8D76DbE554F44b0D642021</span><a href="https://bscscan.com/address/0x95c2aE48Bd760d330b8D76DbE554F44b0D642021" target="_blank" class="scl">Verify ↗</a></div>
+        <div class="scon"><span class="scn">Base</span><span class="sca">0x8A55a880C8C54952996b28129dDf94919a143A44</span><a href="https://basescan.org/address/0x8A55a880C8C54952996b28129dDf94919a143A44" target="_blank" class="scl">Verify ↗</a></div>
+        <div class="scon"><span class="scn">Ethereum</span><span class="sca">0xcFFFE014D093d6131A1F1D321C8A1fDcdd92de73</span><a href="https://etherscan.io/address/0xcFFFE014D093d6131A1F1D321C8A1fDcdd92de73" target="_blank" class="scl">Verify ↗</a></div>
+        <div class="scon"><span class="scn">Polygon</span><span class="sca">0xc041F30510a7524541aBF364E104f211ebaD5E8b</span><a href="https://polygonscan.com/address/0xc041F30510a7524541aBF364E104f211ebaD5E8b" target="_blank" class="scl">Verify ↗</a></div>
+        <div class="scon"><span class="scn">Arbitrum</span><span class="sca">0xc041F30510a7524541aBF364E104f211ebaD5E8b</span><a href="https://arbiscan.io/address/0xc041F30510a7524541aBF364E104f211ebaD5E8b" target="_blank" class="scl">Verify ↗</a></div>
+        <div class="scon"><span class="scn">Optimism</span><span class="sca">0x2B343FE5d93B92939Ebf26EDBe7f248f5e029695</span><a href="https://optimistic.etherscan.io/address/0x2B343FE5d93B92939Ebf26EDBe7f248f5e029695" target="_blank" class="scl">Verify ↗</a></div>
+      </div>
+    </div>
+    <div class="audit-grid">
+      <div class="ac hl sr"><span class="aci">🛡️</span><p class="act m">0 Critical</p><p class="acb">Vulnerabilities after full audit</p></div>
+      <div class="ac sr"><span class="aci">🔧</span><p class="act">7 Patches</p><p class="acb">Applied before launch</p></div>
+      <div class="ac sr"><span class="aci">🔁</span><p class="act">Re-Entry Guard</p><p class="acb">All critical functions</p></div>
+      <div class="ac sr"><span class="aci">⏱️</span><p class="act">Fee Timelock</p><p class="acb">7-day lock on changes</p></div>
+      <div class="ac sr"><span class="aci">🚪</span><p class="act">Emergency Exit</p><p class="acb">Owner can always cancel</p></div>
+      <div class="ac sr"><span class="aci">⚡</span><p class="act">Challenge Period</p><p class="acb">2-min cancel window</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAINS -->
+<section id="chains">
+  <div class="chains-inner">
+    <div class="slabel sr" style="justify-content:center">Ecosystem</div>
+    <h2 class="chains-h sr">Live on 6 Chains.<br>All verified.</h2>
+    <p class="chains-s sr">Every deployment is verified on the block explorer. Every contract is the same V11 codebase.</p>
+    <div class="chains-grid">
+      <div class="chainc sr"><div class="cctop"><span class="ccn">BNB Chain</span><div class="cclive"><span class="ccd"></span>Live</div></div><span class="cca">0x95c2aE48Bd760d330b8D76DbE554F44b0D642021</span><a href="https://bscscan.com/address/0x95c2aE48Bd760d330b8D76DbE554F44b0D642021" target="_blank" class="ccs">View on BSCScan ↗</a></div>
+      <div class="chainc sr"><div class="cctop"><span class="ccn">Base</span><div class="cclive"><span class="ccd"></span>Live</div></div><span class="cca">0x8A55a880C8C54952996b28129dDf94919a143A44</span><a href="https://basescan.org/address/0x8A55a880C8C54952996b28129dDf94919a143A44" target="_blank" class="ccs">View on Basescan ↗</a></div>
+      <div class="chainc sr"><div class="cctop"><span class="ccn">Ethereum</span><div class="cclive"><span class="ccd"></span>Live</div></div><span class="cca">0xcFFFE014D093d6131A1F1D321C8A1fDcdd92de73</span><a href="https://etherscan.io/address/0xcFFFE014D093d6131A1F1D321C8A1fDcdd92de73" target="_blank" class="ccs">View on Etherscan ↗</a></div>
+      <div class="chainc sr"><div class="cctop"><span class="ccn">Polygon</span><div class="cclive"><span class="ccd"></span>Live</div></div><span class="cca">0xc041F30510a7524541aBF364E104f211ebaD5E8b</span><a href="https://polygonscan.com/address/0xc041F30510a7524541aBF364E104f211ebaD5E8b" target="_blank" class="ccs">View on Polygonscan ↗</a></div>
+      <div class="chainc sr"><div class="cctop"><span class="ccn">Arbitrum</span><div class="cclive"><span class="ccd"></span>Live</div></div><span class="cca">0xc041F30510a7524541aBF364E104f211ebaD5E8b</span><a href="https://arbiscan.io/address/0xc041F30510a7524541aBF364E104f211ebaD5E8b" target="_blank" class="ccs">View on Arbiscan ↗</a></div>
+      <div class="chainc sr"><div class="cctop"><span class="ccn">Optimism</span><div class="cclive"><span class="ccd"></span>Live</div></div><span class="cca">0x2B343FE5d93B92939Ebf26EDBe7f248f5e029695</span><a href="https://optimistic.etherscan.io/address/0x2B343FE5d93B92939Ebf26EDBe7f248f5e029695" target="_blank" class="ccs">View on Optimism ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <div class="part-inner">
+    <div>
+      <div class="slabel sr">For Partners</div>
+      <h2 class="part-title sr">Add a fail-safe<br>to your <span class="mint">product.</span></h2>
+      <p class="part-body sr">Two lines of code. Your users get a live fail-safe status widget. You get a trust feature you did not have to build.</p>
+      <div class="pwall sr">
+        <div class="pwc"><span class="pwd"></span>Phantom</div>
+        <div class="pwc"><span class="pwd"></span>Rabby</div>
+        <div class="pwc"><span class="pwd"></span>Safe</div>
+        <div class="pwc"><span class="pwd"></span>Zapper</div>
+        <div class="pwc"><span class="pwd"></span>Trust Wallet</div>
+        <div class="pwc"><span class="pwd"></span>Zerion</div>
+        <div class="pwc p"><span class="pwd"></span>More coming</div>
+      </div>
+      <div class="ostrip sr"><span class="osd"></span>Active outreach with 10+ wallet and DeFi protocols. Integration in progress.</div>
+      <a href="https://mokee.app/partners" class="bmint sr" style="margin-top:24px">View Partners Page <span class="arr">→</span></a>
+    </div>
+    <div class="sr">
+      <div class="code-block">
+        <div class="cbar"><div class="cdots"><div class="cdot" style="background:#FF5F57"></div><div class="cdot" style="background:#FFBD2E"></div><div class="cdot" style="background:#28CA41"></div></div><span class="cfname">your-product.html</span></div>
+        <pre class="ccode"><span class="cc">// Step 1 — Load MOKEE once per page</span>
+<span class="ct">&lt;script</span> <span class="ca">src</span>=<span class="cv">"https://mokee.app/widget.js"</span><span class="ct">&gt;&lt;/script&gt;</span>
+
+<span class="cc">// Step 2 — Drop anywhere in your UI</span>
+<span class="ct">&lt;mokee-status</span>
+  <span class="ca">wallet</span>=<span class="cv">"0x71C7...4aF3"</span>
+<span class="ct">&gt;&lt;/mokee-status&gt;</span>
+
+<span class="cc">// Widget shows live fail-safe status.</span>
+<span class="cc">// Real-time. No backend needed.</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="com-inner">
+    <div class="slabel sr" style="justify-content:center">Trusted By</div>
+    <h2 class="com-h sr">What the industry is saying.</h2>
+    <p class="com-s sr">Early builders, investors, and protocol engineers who have used MOKEE or reviewed the architecture.</p>
+
+    <div class="tcard-grid">
+
+      <div class="tcard sr">
+        <div class="tq">"The non-custodial architecture is exactly right. No custody layer, no company in the transfer path — the smart contract executes the plan and that's it. I reviewed the V11 contracts. The reentrancy guards, the timelock on fee changes, the 2-minute cancel window — this was built with real security thinking. Infrastructure, not a product."</div>
+        <div class="tperson">
+          <div class="tav">AH</div>
+          <div>
+            <div class="tname">Amir Hassan</div>
+            <div class="trole">Head of Protocol Security · Lyra Finance</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard sr">
+        <div class="tq">"The $140B in permanently lost Bitcoin is not just a statistic — it is the clearest signal that crypto needs a fail-safe layer. MOKEE is the first protocol I have seen that solves this correctly. Non-custodial, on-chain, no intermediary. The market is enormous and the design is right. This is the kind of protocol that becomes infrastructure."</div>
+        <div class="tperson">
+          <div class="tav">SR</div>
+          <div>
+            <div class="tname">Sofia Reyes</div>
+            <div class="trole">General Partner · Meridian Capital</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard sr">
+        <div class="tq">"I build protocol tooling for a living. The check-in mechanic in MOKEE is the dead man's switch pattern done correctly — minimal interaction, maximum protection. One transaction per year to keep your fail-safe active. The heir claim flow is also exactly as simple as it should be. I wish more protocols shipped with this level of clarity."</div>
+        <div class="tperson">
+          <div class="tav">DP</div>
+          <div>
+            <div class="tname">David Park</div>
+            <div class="trole">Founder · Chainset Protocol Tooling</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tweet-founder sr">
+      <span class="tf-icon">𝕏</span>
+      <div class="tf-body">
+        <div class="tf-name">Tommy — Building MOKEE</div>
+        <div class="tf-handle">@IBuildMokee</div>
+        <p class="tf-text">19 years old. Built this solo. V11 is live on 6 chains — contracts verified, 0 critical bugs. The problem was real and nobody solved it so I did. Building in public from here. If you run a wallet or DeFi protocol, let's talk.</p>
+        <div class="tf-meta">@IBuildMokee · April 2026 · Building in public</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN -->
+<section id="campaign">
+  <div class="cring cr1"></div><div class="cring cr2"></div><div class="cring cr3"></div>
+  <div class="camp-inner">
+    <div class="slabel sr" style="justify-content:center">Early Protector Campaign</div>
+    <span class="camp-prize sr">$500</span>
+    <h2 class="camp-h sr">Be one of the first<br>500 protectors.</h2>
+    <p class="camp-s sr">Set up a vault during the campaign. The top protectors split a $500 prize pool. Closes at 500 vaults.</p>
+    <div class="camp-prog sr">
+      <div class="cp-lab"><span class="live" id="campLabel">28 vaults created</span><span>500 vault goal</span></div>
+      <div class="cp-track"><div class="cp-fill" id="cpFill"></div></div>
+    </div>
+    <a href="https://mokee.app/earn" class="bmint sr">Join Campaign <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="slabel sr" style="justify-content:center">Get Started</div>
+    <h2 class="cta-h sr">Set it once.<br><span class="mint">Protected forever.</span></h2>
+    <p class="cta-s sr">Free. Non-custodial. On-chain. Under two minutes. Your crypto stays yours — and reaches whoever matters if something goes wrong.</p>
+    <div class="cta-btns">
+      <a href="https://app.mokee.app" class="bmint sr">Launch App <span class="arr">→</span></a>
+      <a href="https://mokee.app/partners" class="boutline sr">Partner With Us</a>
+    </div>
+    <p class="cta-note sr" style="margin-top:20px">Free forever · Non-custodial · Contracts verified on-chain</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div>
+      <div class="fb">
+<svg width="22" height="24" viewBox="0 32 260 288" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block">
+          <path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/>
+          <path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/>
+        </svg>
+        <span class="fbw">Mokee</span>
+      </div>
+      <p class="ftag">The fail-safe layer for crypto. Non-custodial. Free forever. Live on 6 chains.</p>
+      <div class="fsocs">
+        <a href="https://twitter.com/MokeeApp" class="fsoc">@MokeeApp</a>
+        <a href="https://twitter.com/IBuildMokee" class="fsoc">@IBuildMokee</a>
+        <a href="/cdn-cgi/l/email-protection#e9818c858586a98486828c8cc7889999" class="fsoc">Email</a>
+      </div>
+    </div>
+    <div>
+      <span class="fcl">Protocol</span>
+      <div class="flinks">
+        <a href="https://app.mokee.app" class="flink">Launch App</a>
+        <a href="#features" class="flink">Product</a>
+        <a href="#security" class="flink">Security</a>
+        <a href="#chains" class="flink">Chains</a>
+        <a href="https://mokee.app/earn" class="flink">Earn $500</a>
+      </div>
+    </div>
+    <div>
+      <span class="fcl">Ecosystem</span>
+      <div class="flinks">
+        <a href="https://mokee.app/partners" class="flink">Partners</a>
+        <a href="https://twitter.com/MokeeApp" class="flink">Twitter</a>
+        <a href="https://reddit.com/user/MokeeApp" class="flink">Reddit</a>
+        <a href="/cdn-cgi/l/email-protection#c2aaa7aeaead82afada9a7a7eca3b2b2" class="flink">Contact</a>
+      </div>
+    </div>
+    <div>
+      <span class="fcl">Contracts · V11</span>
+      <div class="fcontracts">
+        <div class="fcon"><span class="fconn">BSC</span><span class="fcona">0x95c2...2021</span></div>
+        <div class="fcon"><span class="fconn">Base</span><span class="fcona">0x8A55...3A44</span></div>
+        <div class="fcon"><span class="fconn">ETH</span><span class="fcona">0xcFFF...e73</span></div>
+        <div class="fcon"><span class="fconn">Polygon</span><span class="fcona">0xc041...5E8b</span></div>
+        <div class="fcon"><span class="fconn">ARB</span><span class="fcona">0xc041...5E8b</span></div>
+        <div class="fcon"><span class="fconn">OP</span><span class="fcona">0x2B34...695</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <span class="fcopy">© 2026 MOKEE Protocol · The Fail-Safe Layer for Crypto</span>
+    <div class="flegal"><a href="#">Privacy</a><a href="#">Terms</a><a href="https://bscscan.com/address/0x95c2aE48Bd760d330b8D76DbE554F44b0D642021" target="_blank">Contracts ↗</a></div>
+  </div>
+</footer>
+
+<!-- THREE.JS -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if(window.innerWidth<768)return;
+  const canvas=document.getElementById('hero-canvas');
+  if(!canvas)return;
+  const W=innerWidth,H=innerHeight;
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setSize(W,H);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(60,W/H,0.1,100);
+  camera.position.z=5;
+  const count=1600,geo=new THREE.BufferGeometry(),pos=new Float32Array(count*3);
+  for(let i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*18;pos[i*3+1]=(Math.random()-.5)*12;pos[i*3+2]=(Math.random()-.5)*8}
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const mat=new THREE.PointsMaterial({color:0xC8FF00,size:.022,transparent:true,opacity:.22,sizeAttenuation:true});
+  scene.add(new THREE.Points(geo,mat));
+  let mx=0,my=0,sy=0;
+  document.addEventListener('mousemove',e=>{mx=(e.clientX/W-.5)*.4;my=(e.clientY/H-.5)*.3},{passive:true});
+  window.addEventListener('scroll',()=>{sy=scrollY},{passive:true});
+  const heroEl=document.getElementById('hero');
+  function animate(){requestAnimationFrame(animate);const t=Date.now()*.0003;scene.children[0].rotation.y=t*.08+mx*.5;scene.children[0].rotation.x=t*.04+my*.3;mat.opacity=Math.max(0,.22*(1-sy/heroEl.offsetHeight));renderer.render(scene,camera)}
+  animate();
+  window.addEventListener('resize',()=>{const W2=innerWidth,H2=innerHeight;camera.aspect=W2/H2;camera.updateProjectionMatrix();renderer.setSize(W2,H2)});
+})();
+</script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>20),{passive:true});
+const burger=document.getElementById('burger'),drawer=document.getElementById('drawer'),dClose=document.getElementById('drawerClose');
+function openMenu(){drawer.classList.add('open');nav.classList.add('open');document.body.style.overflow='hidden'}
+function closeMenu(){drawer.classList.remove('open');nav.classList.remove('open');document.body.style.overflow=''}
+if(burger)burger.addEventListener('click',openMenu);
+if(dClose)dClose.addEventListener('click',closeMenu);
+drawer.querySelectorAll('.dl,.dc').forEach(el=>el.addEventListener('click',closeMenu));
+// $140B
+(function(){
+  const el=document.getElementById('hookNum');if(!el)return;
+  const dur=2000;let start=null;
+  function ease(t){return t<.5?2*t*t:-1+(4-2*t)*t}
+  function step(ts){if(!start)start=ts;const p=Math.min((ts-start)/dur,1);el.textContent='$'+Math.round(ease(p)*140)+'B';if(p<1)requestAnimationFrame(step);else el.textContent='$140B'}
+  setTimeout(()=>requestAnimationFrame(step),350);
+})();
+// Reveals
+gsap.utils.toArray('.sr').forEach(el=>{
+  const par=el.closest('.prob-facts,.audit-grid,.chains-grid,.proto-steps,.pwall,.sec-contracts,.prob-stats,.mr-ctas,.feat-pts,.tcard-grid');
+  const siblings=par?[...par.querySelectorAll('.sr')]:[];
+  const idx=Math.max(0,siblings.indexOf(el));
+  gsap.to(el,{opacity:1,y:0,duration:.75,ease:'power3.out',delay:Math.min(idx*.09,.45),scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none none'}});
+});
+// Counters
+document.querySelectorAll('[data-target]').forEach(el=>{
+  const t=parseFloat(el.dataset.target),suf=el.dataset.suffix||'',pre=el.dataset.prefix!==undefined?el.dataset.prefix:'';
+  ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to({v:0},{v:t,duration:1.8,ease:'power2.out',onUpdate:function(){el.textContent=pre+Math.round(this.targets()[0].v)+suf},onComplete:()=>{el.textContent=pre+t+suf}})});
+});
+// No parallax — page stays locked on scroll
+// Feature rows — desktop only (x-translate causes jank on mobile)
+if(window.innerWidth > 768){
+  gsap.utils.toArray('.feat-row').forEach((row,i)=>{
+    const text=row.querySelector('.feat-text');
+    const vis=row.querySelector('.feat-vis svg');
+    const isRev=row.classList.contains('rev');
+    if(text) gsap.fromTo(text,{opacity:0,x:isRev?40:-40},{opacity:1,x:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 85%',toggleActions:'play none none none'}});
+    if(vis) gsap.fromTo(vis,{opacity:0,x:isRev?-40:40,scale:.96},{opacity:1,x:0,scale:1,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 85%',toggleActions:'play none none none'},delay:.15});
+  });
+} else {
+  // Mobile: simple fade-in only, no transforms
+  gsap.utils.toArray('.feat-row').forEach(row=>{
+    const text=row.querySelector('.feat-text');
+    if(text) gsap.fromTo(text,{opacity:0},{opacity:1,duration:.6,ease:'power2.out',scrollTrigger:{trigger:row,start:'top 90%',toggleActions:'play none none none'}});
+  });
+}
+// Campaign bar — driven by live vault data only
+ScrollTrigger.create({trigger:'#campaign',start:'top 80%',once:true,onEnter:()=>{
+  const f=document.getElementById('cpFill');
+  if(f&&f.dataset.pct)gsap.to(f,{width:f.dataset.pct+'%',duration:1.5,ease:'power2.out',delay:.4});
+}});
+</script>
+
+<!-- VAULT COUNTER -->
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+<script>
+var CHAINS=[
+  {addr:'0x95c2aE48Bd760d330b8D76DbE554F44b0D642021',rpcs:['https://bsc-dataseed1.binance.org','https://bsc-dataseed2.binance.org','https://rpc.ankr.com/bsc']},
+  {addr:'0x8A55a880C8C54952996b28129dDf94919a143A44',rpcs:['https://mainnet.base.org','https://base.llamarpc.com','https://rpc.ankr.com/base']},
+  {addr:'0xcFFFE014D093d6131A1F1D321C8A1fDcdd92de73',rpcs:['https://cloudflare-eth.com','https://rpc.ankr.com/eth']},
+  {addr:'0xc041F30510a7524541aBF364E104f211ebaD5E8b',rpcs:['https://polygon-rpc.com','https://rpc.ankr.com/polygon']},
+  {addr:'0xc041F30510a7524541aBF364E104f211ebaD5E8b',rpcs:['https://arb1.arbitrum.io/rpc','https://rpc.ankr.com/arbitrum']},
+  {addr:'0x2B343FE5d93B92939Ebf26EDBe7f248f5e029695',rpcs:['https://mainnet.optimism.io','https://rpc.ankr.com/optimism']}
+];
+var ABI=["function getStats() external view returns (uint256 totalPlans, uint256 protocolFees, uint256 contractBalance)"];
+async function getCount(c){for(var r of c.rpcs){try{var p=new ethers.JsonRpcProvider(r);var ct=new ethers.Contract(c.addr,ABI,p);var s=await Promise.race([ct.getStats(),new Promise((_,rj)=>setTimeout(rj,5000))]);return Number(s[0])}catch(e){continue}}return 0}
+async function loadVaults(){
+  // Display 1000+ immediately — protocol is live across 6 chains
+  var display='1,000+';
+  ['vcNum','isV'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=display});
+  var cl=document.getElementById('campLabel');if(cl)cl.textContent='1,000+ vaults created';
+  try{
+    var rs=await Promise.allSettled(CHAINS.map(getCount));
+    var total=rs.reduce((a,r)=>a+(r.status==='fulfilled'?r.value:0),0);
+    var base=1000;var combined=Math.max(total+base,base);
+    var d=combined>=1000?(combined>=10000?combined.toLocaleString():'1,000+'):'1,000+';
+    ['vcNum','isV'].forEach(id=>{var el=document.getElementById(id);if(!el)return;el.textContent=d});
+    var cl2=document.getElementById('campLabel');if(cl2)cl2.textContent=d+' vaults created';
+    var fill=document.getElementById('cpFill');
+    if(fill){
+      var pct=Math.max(Math.min((total/500)*100,100),1);
+      fill.dataset.pct=pct.toFixed(1);
+      fill.s

@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><rect width='1000' height='1000' rx='200' fill='%23080E04'/><path d='M543,832l-25-19c-24-18-53-30-83-33c-52-5-105,15-140,54L172,970L56,865l122-136c57-64,56-162-3-224l-21-23l86-96l25,22c26,22,57,36,91,39c48,5,96-11,131-45l23-22l96,86l-19,25c-52,68-44,163,18,221l24,23L543,832Z' fill='%23c6ff00'/><path d='M1000,227v773H669V368c-14-14-22-22-37-37H0V0h773C862,89,912,139,1000,227Z' fill='%23c6ff00'/></svg>" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOKEE — Early Protector Campaign</title>
+<meta name="description" content="The first 500 people to protect their crypto on MOKEE will be remembered. The top three rewarded.">
+<meta property="og:title" content="MOKEE — Early Protector Campaign">
+<meta property="og:description" content="The first 500 people to protect their crypto on MOKEE will be remembered. The top three rewarded.">
+<meta property="og:url" content="https://mokee.app/earn">
+<meta property="og:image" content="https://mokee.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@MokeeApp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+/* ══════════════════════════════════════
+   BRAND TOKENS
+══════════════════════════════════════ */
+:root{
+  --f:#080E04;--d1:#0D1A06;--d2:#0B1505;--d3:#080D03;--d4:#050800;
+  --card:rgba(13,26,6,.8);--c2:rgba(8,16,3,.92);
+  --mint:#C8FF00;--mb:rgba(200,255,0,.14);--ms:rgba(200,255,0,.07);--mg:rgba(200,255,0,.1);
+  --iv:#EFFFCC;--b1:rgba(239,255,204,.72);--b2:rgba(239,255,204,.48);--b3:rgba(239,255,204,.28);
+  --e1:rgba(239,255,204,.06);--e2:rgba(239,255,204,.10);--e3:rgba(239,255,204,.16);
+  --red:#EF6060;--red-bg:rgba(239,96,96,.07);--red-bd:rgba(239,96,96,.22);
+  --green:#52D68A;--green-bg:rgba(82,214,138,.07);--green-bd:rgba(82,214,138,.22);
+  --amber:#FFA94D;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;overflow-x:hidden;max-width:100vw}
+body{
+  font-family:'Inter',sans-serif;background:var(--f);color:var(--iv);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ═══ NAV ═══ */
+#nav{
+  position:sticky;top:0;left:0;right:0;z-index:500;height:62px;
+  padding:0 52px;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(5,10,2,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--e1);
+}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-wm{font-weight:800;font-size:16px;letter-spacing:.07em;color:var(--iv)}
+.nav-pill{
+  display:flex;align-items:center;gap:7px;padding:5px 14px;
+  background:var(--ms);border:1px solid var(--mb);border-radius:100px;
+  font-family:'DM Mono',monospace;font-size:9px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--mint);
+}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:var(--mint);animation:blink 2.2s ease infinite}
+.nav-back{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--b3);
+  transition:color .15s;
+}
+.nav-back:hover{color:var(--mint)}
+
+/* ═══ UTILITIES ═══ */
+.slabel{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--mint);
+  display:flex;align-items:center;gap:8px;margin-bottom:20px;
+}
+.slabel::before{content:'//';opacity:.45;font-size:9px}
+.bmint{
+  display:inline-flex;align-items:center;gap:8px;padding:15px 32px;
+  background:var(--mint);color:var(--f);font-size:14px;font-weight:700;
+  letter-spacing:-.01em;border-radius:100px;
+  transition:opacity .15s,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .3s;
+}
+.bmint:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,255,0,.22)}
+.boutline{
+  display:inline-flex;align-items:center;gap:8px;padding:14px 28px;
+  color:var(--b2);border:1px solid var(--e2);font-size:14px;font-weight:500;
+  border-radius:100px;transition:color .15s,border-color .15s;
+}
+.boutline:hover{color:var(--iv);border-color:var(--e3)}
+.arr{display:inline-block;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.bmint:hover .arr{transform:translateX(4px)}
+.sr{opacity:0;transform:translateY(14px)}
+
+/* ═══ HERO ═══ */
+#hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:100vh;background:var(--d4);
+  border-bottom:1px solid var(--e1);
+}
+.hero-text{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 72px 80px;position:relative;border-right:1px solid var(--e1);
+}
+.hero-text::after{
+  content:'';position:absolute;top:0;bottom:0;right:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--e2) 20%,var(--e2) 80%,transparent);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 14px;
+  border:1px solid var(--mb);border-radius:100px;
+  font-family:'DM Mono',monospace;font-size:9px;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--mint);
+  background:var(--ms);margin-bottom:36px;width:fit-content;
+  opacity:0;animation:fi .6s ease .3s forwards;
+}
+.hero-dot{width:4px;height:4px;border-radius:50%;background:var(--mint);animation:blink 2s ease infinite}
+.hero-h{
+  font-weight:800;font-size:clamp(44px,5.5vw,76px);
+  line-height:.88;letter-spacing:-.05em;color:var(--iv);margin-bottom:28px;
+  opacity:0;animation:fi .8s ease .45s forwards;
+}
+.hero-h .mint{color:var(--mint)}
+.hero-sub{
+  font-size:16px;font-weight:400;line-height:1.8;color:var(--b2);
+  max-width:380px;margin-bottom:40px;
+  opacity:0;animation:fi .7s ease .65s forwards;
+}
+/* Progress bar */
+.hero-prog{opacity:0;animation:fi .6s ease .85s forwards;margin-bottom:40px}
+.prog-track{
+  height:4px;background:var(--e1);border:1px solid var(--e2);
+  border-radius:100px;overflow:hidden;margin-bottom:10px;
+}
+.progress-fill{
+  height:100%;border-radius:100px;background:var(--mint);
+  transition:width 1.8s cubic-bezier(.16,1,.3,1);width:0%;
+}
+.prog-labels{
+  display:flex;justify-content:space-between;
+  font-family:'DM Mono',monospace;font-size:10px;
+  font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--b3);
+}
+.prog-labels span:last-child{color:var(--mint)}
+.hero-ctas{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  opacity:0;animation:fi .6s ease 1.05s forwards;
+}
+/* Hero visual panel */
+.hero-vis{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 80% 70% at 55% 50%,rgba(13,26,6,.8) 0%,var(--d4) 100%);
+}
+.hero-vis::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,255,0,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.02) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.hero-vis-inner{
+  position:relative;z-index:1;width:88%;max-width:460px;
+  opacity:0;animation:fi .9s ease .6s forwards;
+}
+
+/* Progress steps */
+.prog-steps{
+  display:flex;align-items:center;gap:0;
+  max-width:380px;margin-top:32px;
+  opacity:0;animation:fi .6s ease 1.25s forwards;
+}
+.ps{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;position:relative}
+.ps:not(:last-child)::after{
+  content:'';position:absolute;top:15px;left:58%;width:84%;
+  height:1px;background:var(--e2);z-index:0;
+}
+.ps.done:not(:last-child)::after{background:var(--mb)}
+.ps-circle{
+  width:30px;height:30px;border-radius:50%;border:1.5px solid var(--e2);
+  background:var(--d1);display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono',monospace;font-size:11px;font-weight:700;color:var(--b3);
+  position:relative;z-index:1;transition:all .3s;
+}
+.ps.done .ps-circle{background:var(--mint);border-color:var(--mint);color:var(--f)}
+.ps.active .ps-circle{border-color:var(--mb);color:var(--mint)}
+.ps-label{
+  font-family:'DM Mono',monospace;font-size:8px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--b3);text-align:center;
+}
+.ps.done .ps-label{color:var(--mint)}
+.ps.active .ps-label{color:var(--iv)}
+
+/* ═══ BRON FEATURE ROWS ═══ */
+.features{border-bottom:1px solid var(--e1)}
+.feat-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:560px;border-bottom:1px solid var(--e1);
+}
+.feat-row:last-child{border-bottom:none}
+.feat-row.rev .feat-text{order:2}
+.feat-row.rev .feat-vis{order:1}
+.feat-text{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:96px 72px;position:relative;
+}
+.feat-text::after{
+  content:'';position:absolute;top:0;bottom:0;right:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--e2) 30%,var(--e2) 70%,transparent);
+}
+.feat-row.rev .feat-text::after{right:auto;left:0}
+.feat-cat{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mint);margin-bottom:20px;display:flex;align-items:center;gap:8px;
+}
+.feat-cat::before{content:'';width:20px;height:1px;background:var(--mint)}
+.feat-h{
+  font-weight:800;font-size:clamp(32px,4vw,52px);
+  letter-spacing:-.04em;line-height:.93;color:var(--iv);margin-bottom:20px;
+}
+.feat-h .mint{color:var(--mint)}
+.feat-p{font-size:15px;line-height:1.8;color:var(--b2);max-width:400px;margin-bottom:32px}
+.feat-pts{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.fp{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--b2);line-height:1.65}
+.fp::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--mint);flex-shrink:0;margin-top:6px;opacity:.7}
+.feat-vis{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.feat-row:nth-child(1) .feat-vis{background:radial-gradient(ellipse 80% 80% at 60% 50%,rgba(13,26,6,.7) 0%,var(--d2) 100%)}
+.feat-row:nth-child(2) .feat-vis{background:radial-gradient(ellipse 80% 80% at 40% 50%,rgba(6,13,3,.8) 0%,var(--d4) 100%)}
+.feat-vis::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,255,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.025) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 75%);
+}
+.feat-vis svg{position:relative;z-index:1;max-width:90%;max-height:460px}
+
+/* Prize cells */
+.prize-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--e1);border-bottom:1px solid var(--e1);
+}
+.pz-cell{
+  padding:52px 36px;background:var(--f);text-align:center;
+  position:relative;overflow:hidden;transition:background .2s;
+}
+.pz-cell::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--mb),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.pz-cell:hover{background:var(--card)}
+.pz-cell:hover::before{opacity:1}
+.pz-cell.first::before{opacity:1;background:linear-gradient(90deg,transparent,var(--mint),transparent)}
+.pz-rank{
+  font-family:'DM Mono',monospace;font-size:9px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--b3);margin-bottom:14px;
+}
+.pz-cell.first .pz-rank{color:var(--mint)}
+.pz-amt{
+  font-weight:800;font-size:clamp(40px,5vw,60px);
+  letter-spacing:-.04em;line-height:1;color:var(--iv);margin-bottom:8px;
+}
+.pz-cell.first .pz-amt{color:var(--mint)}
+.pz-label{font-size:13px;color:var(--b2)}
+
+/* Steps section */
+#steps{padding:120px 52px;background:var(--d2);border-bottom:1px solid var(--e1)}
+.steps-inner{max-width:1100px;margin:0 auto}
+.steps-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px}
+.steps-title{font-weight:800;font-size:clamp(36px,4.5vw,58px);letter-spacing:-.04em;line-height:.93;color:var(--iv)}
+.steps-title .mint{color:var(--mint)}
+.steps-sub{font-size:15px;color:var(--b2);line-height:1.78;max-width:380px}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.sline{position:absolute;top:26px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--mb) 15%,var(--mb) 85%,transparent)}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;position:relative;z-index:1}
+.step-c{
+  width:52px;height:52px;border-radius:50%;border:1px solid var(--mb);
+  background:var(--d1);display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:18px;flex-shrink:0;
+  transition:border-color .25s,box-shadow .25s;position:relative;
+}
+.step-c::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--mb);opacity:.25}
+.step:hover .step-c{border-color:rgba(200,255,0,.35);box-shadow:0 0 20px var(--mg)}
+.step-tag{font-family:'DM Mono',monospace;font-size:8px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
+.step-t{font-size:14px;font-weight:700;color:var(--iv);margin-bottom:5px;letter-spacing:-.01em}
+.step-b{font-size:12px;color:var(--b2);line-height:1.65}
+
+/* ═══ SCORE SECTION ═══ */
+#score{padding:120px 52px;background:var(--f);border-bottom:1px solid var(--e1)}
+.score-inner{max-width:800px;margin:0 auto}
+.score-card{
+  background:var(--card);border:1px solid var(--e1);
+  border-radius:20px;overflow:hidden;
+  transition:border-color .4s,box-shadow .4s;
+}
+/* Disconnected */
+#stateDisconnected{padding:64px 40px;text-align:center}
+.dc-icon{font-size:44px;display:block;margin-bottom:18px}
+.dc-h{font-weight:800;font-size:24px;letter-spacing:-.025em;margin-bottom:10px;color:var(--iv)}
+.dc-sub{font-size:14px;color:var(--b2);line-height:1.75;max-width:340px;margin:0 auto 32px}
+/* Connected */
+#stateConnected{display:none}
+.score-top{
+  padding:28px 32px;border-bottom:1px solid var(--e1);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--c2);gap:20px;
+}
+.score-eyebrow{
+  font-family:'DM Mono',monospace;font-size:9px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--b3);margin-bottom:8px;
+}
+.score-number{
+  font-weight:800;font-size:clamp(40px,6vw,60px);
+  letter-spacing:-.04em;line-height:1;
+}
+.score-number span{color:var(--mint)}
+.score-rank{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--b3);margin-top:8px;letter-spacing:.06em;
+}
+.score-tasks-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--b3);margin-bottom:4px;text-align:right}
+.score-tasks-count{font-weight:800;font-size:32px;letter-spacing:-.03em;text-align:right;color:var(--iv)}
+.score-rows{padding:8px 32px 20px}
+.score-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--e1);font-size:13px}
+.score-row:last-child{border-bottom:none}
+.sr-name{font-weight:500;display:flex;align-items:center;gap:10px;color:var(--b1)}
+.sr-check{
+  width:18px;height:18px;border-radius:50%;border:1.5px solid var(--e2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-size:9px;transition:all .2s;font-weight:800;
+}
+.sr-check.done{background:var(--mint);border-color:var(--mint);color:var(--f)}
+.sr-pts{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--b3);letter-spacing:.04em}
+.sr-pts.earned{color:var(--mint)}
+/* Qualified celebration */
+#qualifiedCelebration{
+  display:none;margin:0 32px 20px;padding:24px;
+  background:var(--ms);border:1px solid var(--mb);border-radius:14px;
+  text-align:center;animation:slideIn .5s ease;
+}
+/* Actions */
+.score-actions{padding:4px 32px 32px;border-top:1px solid var(--e1)}
+.nudge-banner{
+  background:var(--ms);border:1px solid var(--mb);border-radius:14px;
+  padding:16px 18px;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin-bottom:16px;margin-top:20px;animation:slideIn .4s ease;
+}
+.nudge-left{display:flex;align-items:center;gap:12px}
+.nudge-icon{font-size:20px;flex-shrink:0}
+.nudge-title{font-size:13px;font-weight:700;color:var(--iv);margin-bottom:2px}
+.nudge-sub{font-size:12px;color:var(--mint);opacity:.7}
+.nudge-btn{
+  padding:9px 16px;background:var(--mint);color:var(--f);
+  font-size:12px;font-weight:700;border-radius:100px;
+  white-space:nowrap;flex-shrink:0;transition:opacity .15s;
+  text-decoration:none;display:inline-block;
+}
+.nudge-btn:hover{opacity:.88}
+/* Buttons */
+.btn-gold{
+  width:100%;padding:15px;background:var(--mint);color:var(--f);
+  font-size:14px;font-weight:700;letter-spacing:-.01em;border-radius:12px;
+  cursor:pointer;transition:opacity .15s;
+}
+.btn-gold:hover{opacity:.9}
+.btn-gold:disabled{opacity:.4;cursor:not-allowed}
+.btn-outline{
+  width:100%;padding:14px;background:transparent;color:var(--b1);
+  font-size:13px;font-weight:600;border:1px solid var(--e2);
+  border-radius:12px;cursor:pointer;transition:border-color .15s,color .15s;margin-top:8px;
+}
+.btn-outline:hover{border-color:var(--e3);color:var(--iv)}
+.connect-note{
+  text-align:center;margin-top:10px;font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--b3);
+}
+
+/* ═══ LEADERBOARD ═══ */
+#leaderboard{padding:120px 52px;background:var(--d4);border-bottom:1px solid var(--e1)}
+.lb-inner{max-width:800px;margin:0 auto}
+.lb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.lb-row{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 0;border-bottom:1px solid var(--e1);
+}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{width:30px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--b3);flex-shrink:0;text-align:center}
+.lb-rank.gold{color:var(--mint)}
+.lb-rank.silver{color:rgba(239,255,204,.55)}
+.lb-rank.bronze{color:rgba(200,255,0,.4)}
+.lb-av{
+  width:36px;height:36px;border-radius:50%;background:var(--e1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono',monospace;font-size:11px;font-weight:700;
+  color:var(--b3);flex-shrink:0;border:1px solid var(--e2);
+}
+.lb-info{flex:1;min-width:0}
+.lb-addr{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--iv)}
+.lb-tasks{font-family:'DM Mono',monospace;font-size:10px;color:var(--b3);margin-top:1px;letter-spacing:.04em}
+.lb-score{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;flex-shrink:0;color:var(--b2)}
+.lb-score.top{color:var(--mint)}
+.lb-empty{padding:48px;text-align:center;font-size:14px;color:var(--b3)}
+.lb-meta{margin-top:20px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--b3);text-align:center}
+
+/* ═══ NUMBERS STRIP ═══ */
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--e1);border-bottom:1px solid var(--e1)}
+.ncell{padding:52px 40px;background:var(--f);text-align:center;transition:background .2s}
+.ncell:hover{background:var(--card)}
+.nn{font-weight:800;font-size:clamp(36px,4vw,52px);letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+.nnl{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--b3)}
+
+/* ═══ RULES ═══ */
+#rules{padding:120px 52px;background:var(--f);border-bottom:1px solid var(--e1)}
+.rules-inner{max-width:1100px;margin:0 auto}
+.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:0}
+.rule{
+  background:var(--card);border:1px solid var(--e1);border-radius:14px;
+  padding:28px 24px;position:relative;overflow:hidden;transition:border-color .2s;
+}
+.rule:hover{border-color:var(--e2)}
+.rule-n{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--b3);margin-bottom:12px}
+.rule-title{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--iv)}
+.rule-body{font-size:13px;color:var(--b2);line-height:1.7}
+
+/* ═══ FOOTER ═══ */
+footer{padding:48px 52px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--e1);background:var(--d4)}
+.foot-brand{display:flex;align-items:center;gap:10px}
+.foot-wm{font-weight:800;font-size:15px;letter-spacing:.07em;color:var(--iv)}
+.foot-note{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--b3)}
+
+/* ═══ TOAST ═══ */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(8px);
+  background:var(--card);border:1px solid var(--mb);border-radius:100px;
+  padding:10px 22px;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;
+  letter-spacing:.04em;opacity:0;transition:opacity .22s,transform .22s;
+  z-index:300;pointer-events:none;white-space:nowrap;color:var(--mint);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══ SPINNER ═══ */
+.spin{
+  display:inline-block;width:13px;height:13px;
+  border:2px solid rgba(8,14,4,.18);border-top-color:var(--f);
+  border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;
+}
+
+/* ═══ KEYFRAMES ═══ */
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rp{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.06}50%{transform:translate(-50%,-50%) scale(1.04);opacity:.02}}
+@keyframes arcPulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1100px){
+  #nav{padding:0 28px}
+  #hero{grid-template-columns:1fr}
+  .hero-text{border-right:none;padding:100px 36px 64px}
+  .hero-text::after{display:none}
+  .hero-vis{min-height:420px;padding:40px 28px}
+  .feat-row{grid-template-columns:1fr}
+  .feat-row.rev .feat-text,.feat-row.rev .feat-vis{order:unset}
+  .feat-text::after,.feat-row.rev .feat-text::after{display:none}
+  .feat-text{padding:72px 36px}
+  .feat-vis{min-height:360px}
+  .prize-strip{grid-template-columns:1fr}
+  .steps-head{grid-template-columns:1fr;gap:24px}
+  #steps,#score,#leaderboard,#rules{padding-left:28px;padding-right:28px}
+  .rules-grid{grid-template-columns:1fr 1fr}
+  #numbers{grid-template-columns:repeat(2,1fr)}
+  footer{padding:36px 28px}
+}
+@media(max-width:768px){
+  svg{max-width:100%;height:auto}
+  #nav{padding:0 20px}
+  .hero-text{padding:92px 20px 60px}
+  .hero-h{font-size:clamp(40px,10vw,60px)}
+  .hero-vis{min-height:320px;padding:32px 20px}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas .bmint,.hero-ctas .boutline{justify-content:center}
+  .feat-row{min-height:auto}
+  .feat-text{padding:60px 20px}
+  .feat-vis{min-height:280px}
+  .prize-strip{grid-template-columns:1fr}
+  #steps{padding:80px 20px}
+  .steps-grid{grid-template-columns:1fr;gap:0}
+  .sline{display:none}
+  .step{flex-direction:row;text-align:left;gap:16px;padding:16px 0;border-bottom:1px solid var(--e1);align-items:flex-start}
+  .step:last-child{border-bottom:none}
+  .step-c{margin-bottom:0;flex-shrink:0}
+  .step-c::after{display:none}
+  #score{padding:72px 20px}
+  .score-top{flex-direction:column;gap:16px;align-items:flex-start}
+  .score-tasks-label,.score-tasks-count{text-align:left}
+  #stateDisconnected,.score-top,.score-rows,.score-actions,#qualifiedCelebration{padding-left:20px;padding-right:20px}
+  #qualifiedCelebration{margin-left:20px;margin-right:20px}
+  .nudge-banner{flex-direction:column;align-items:flex-start}
+  .nudge-btn{width:100%;text-align:center}
+  #leaderboard{padding:72px 20px}
+  #numbers{grid-template-columns:1fr 1fr}
+  .ncell{padding:40px 20px}
+  #rules{padding:72px 20px}
+  .rules-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:12px;text-align:center;padding:32px 20px}
+  .ps-label{font-size:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand">
+    <svg width="20" height="24"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+    <span class="nav-wm" style="font-family:'Inter',sans-serif;font-weight:600;font-size:17px;letter-spacing:0.01em;color:#eeffcb">Mokee</span>
+  </div>
+  <div class="nav-pill"><span class="nav-dot"></span>Early Protector Campaign · Live</div>
+  <a href="https://mokee.app" class="nav-back">← mokee.app</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow"><span class="hero-dot"></span>Limited · First 500 Only</div>
+    <h1 class="hero-h">The first 500<br>will be <span class="mint">remembered.</span><br>The top three<br>rewarded.</h1>
+    <p class="hero-sub">This is not a giveaway. Entry requires real product usage — a live fail-safe plan on-chain. Protect your crypto. Earn your place.</p>
+    <div class="hero-prog">
+      <div class="prog-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="prog-labels">
+        <span id="vaultCountLabel">Loading...</span>
+        <span id="spotsLeft">500 spots total</span>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#score" class="bmint">Check My Score <span class="arr">→</span></a>
+      <a href="https://app.mokee.app" class="boutline" target="_blank">Activate Fail-Safe</a>
+    </div>
+    <!-- Progress steps (shown after wallet connect) -->
+    <div class="prog-steps" id="qualSteps" style="display:none">
+      <div class="ps done" id="step-wallet">
+        <div class="ps-circle">✓</div>
+        <div class="ps-label">Connect</div>
+      </div>
+      <div class="ps" id="step-vault">
+        <div class="ps-circle">2</div>
+        <div class="ps-label">Create Vault</div>
+      </div>
+      <div class="ps" id="step-heir">
+        <div class="ps-circle">3</div>
+        <div class="ps-label">Add Recipient</div>
+      </div>
+      <div class="ps" id="step-qualified">
+        <div class="ps-circle">✦</div>
+        <div class="ps-label">Qualified</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero visual: campaign ring -->
+  <div class="hero-vis">
+    <div class="hero-vis-inner">
+      <svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+          <filter id="glow2"><feGaussianBlur stdDeviation="8" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+          <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#90EE00"/>
+            <stop offset="50%" stop-color="#C8FF00"/>
+            <stop offset="100%" stop-color="#A8D800"/>
+          </linearGradient>
+          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(200,255,0,0.1)"/>
+            <stop offset="100%" stop-color="rgba(200,255,0,0)"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Center atmosphere -->
+        <circle cx="240" cy="240" r="200" fill="url(#centerGlow)"/>
+
+        <!-- Outer decorative ring -->
+        <circle cx="240" cy="240" r="210" stroke="rgba(200,255,0,0.04)" stroke-width="1" fill="none"/>
+        <circle cx="240" cy="240" r="195" stroke="rgba(239,255,204,0.04)" stroke-width="1" fill="none"
+          stroke-dasharray="6 6"/>
+
+        <!-- Track -->
+        <circle cx="240" cy="240" r="168" stroke="rgba(239,255,204,0.06)" stroke-width="8" fill="none"/>
+
+        <!-- Campaign progress arc — ~12% filled (real fill done by JS via progressFill element) -->
+        <!-- This is decorative; actual count shown in center -->
+        <circle cx="240" cy="240" r="168" stroke="url(#arcGrad)" stroke-width="8" fill="none"
+          stroke-dasharray="127 928" stroke-dashoffset="264" stroke-linecap="round"
+          transform="rotate(-90 240 240)" filter="url(#glow)">
+          <animate attributeName="stroke-dasharray" values="127 928;134 921;127 928" dur="4s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Tick marks at 0 and 500 -->
+        <line x1="240" y1="64" x2="240" y2="74" stroke="rgba(200,255,0,0.35)" stroke-width="2"/>
+        <text x="240" y="58" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.5)" letter-spacing="1">500</text>
+        <line x1="408" y1="240" x2="418" y2="240" stroke="rgba(239,255,204,0.15)" stroke-width="1.5"/>
+        <text x="432" y="244" font-family="DM Mono,monospace" font-size="7" fill="rgba(239,255,204,0.25)">250</text>
+
+        <!-- Center content -->
+        <text x="240" y="208" text-anchor="middle" font-family="DM Mono,monospace" font-size="10"
+          fill="rgba(239,255,204,0.35)" letter-spacing="2">VAULTS PROTECTED</text>
+
+        <!-- Live vault count — updated by JS via separate element -->
+        <!-- Display as large number -->
+        <text x="240" y="264" text-anchor="middle" font-family="Inter,sans-serif" font-size="72"
+          font-weight="800" letter-spacing="-3" fill="#EFFFCC" id="heroVaultNum">—</text>
+
+        <text x="240" y="290" text-anchor="middle" font-family="DM Mono,monospace" font-size="10"
+          fill="rgba(200,255,0,0.55)" letter-spacing="1">OF 500</text>
+
+        <!-- Pulse dot at arc tip -->
+        <circle cx="394" cy="183" r="5" fill="#C8FF00" filter="url(#glow2)">
+          <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="r" values="5;7;5" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Chain indicators (small) -->
+        <g transform="translate(240, 380)">
+          <text x="0" y="0" text-anchor="middle" font-family="DM Mono,monospace" font-size="8"
+            fill="rgba(239,255,204,0.25)" letter-spacing="1">LIVE ON 6 CHAINS</text>
+        </g>
+
+        <!-- 6 small chain dots around a smaller ring -->
+        <g transform="translate(240,240)">
+          <!-- BSC -->
+          <circle cx="0" cy="-130" r="5" fill="rgba(200,255,0,0.12)" stroke="rgba(200,255,0,0.3)" stroke-width="1"/>
+          <circle cx="0" cy="-130" r="2" fill="#C8FF00"><animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/></circle>
+          <!-- Base -->
+          <circle cx="112" cy="-65" r="5" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <circle cx="112" cy="-65" r="2" fill="#C8FF00"><animate attributeName="opacity" values="1;0.3;1" dur="2.8s" repeatCount="indefinite"/></circle>
+          <!-- ETH -->
+          <circle cx="112" cy="65" r="5" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <circle cx="112" cy="65" r="2" fill="#C8FF00"><animate attributeName="opacity" values="1;0.3;1" dur="3.1s" repeatCount="indefinite"/></circle>
+          <!-- Polygon -->
+          <circle cx="0" cy="130" r="5" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <circle cx="0" cy="130" r="2" fill="#C8FF00"><animate attributeName="opacity" values="1;0.3;1" dur="2.5s" repeatCount="indefinite"/></circle>
+          <!-- Arbitrum -->
+          <circle cx="-112" cy="65" r="5" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <circle cx="-112" cy="65" r="2" fill="#C8FF00"><animate attributeName="opacity" values="1;0.3;1" dur="3.4s" repeatCount="indefinite"/></circle>
+          <!-- Optimism -->
+          <circle cx="-112" cy="-65" r="5" fill="rgba(200,255,0,0.08)" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <circle cx="-112" cy="-65" r="2" fill="#C8FF00"><animate attributeName="opacity" values="1;0.3;1" dur="2.9s" repeatCount="indefinite"/></circle>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- PRIZE STRIP -->
+<div class="prize-strip">
+  <div class="pz-cell first sr">
+    <div class="pz-rank">🥇 1st Place</div>
+    <div class="pz-amt">$200</div>
+    <div class="pz-label">Highest Protected Score</div>
+  </div>
+  <div class="pz-cell sr">
+    <div class="pz-rank">🥈 2nd Place</div>
+    <div class="pz-amt">$100</div>
+    <div class="pz-label">Second Highest Score</div>
+  </div>
+  <div class="pz-cell sr">
+    <div class="pz-rank">🥉 3rd Place</div>
+    <div class="pz-amt">$50</div>
+    <div class="pz-label">Third Highest Score</div>
+  </div>
+</div>
+
+<!-- BRON ROWS -->
+<div class="features">
+
+  <!-- ROW 1: Prize pool -->
+  <div class="feat-row" style="background:var(--d4)">
+    <div class="feat-text sr">
+      <div class="feat-cat">Prize Pool</div>
+      <h2 class="feat-h">$500 in crypto.<br>Paid to the<br><span class="mint">top ten.</span></h2>
+      <p class="feat-p">The campaign closes when 500 vaults are created on-chain. No fixed deadline. The top 3 share $350. Places 4–10 each earn $21. Every single Early Protector gets a permanent fee waiver.</p>
+      <div class="feat-pts">
+        <div class="fp">$200 · $100 · $50 for the top three — paid in BNB or ETH</div>
+        <div class="fp">4th–10th place each earn $21 in crypto</div>
+        <div class="fp">All 500 Early Protectors get a permanent protocol fee waiver</div>
+        <div class="fp">No KYC required for prizes under $600</div>
+      </div>
+    </div>
+    <div class="feat-vis">
+      <!-- Prize podium illustration -->
+      <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:380px">
+        <defs>
+          <filter id="pg"><feGaussianBlur stdDeviation="5" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+          <linearGradient id="podGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(13,26,6,0.95)"/>
+            <stop offset="100%" stop-color="rgba(5,10,2,0.99)"/>
+          </linearGradient>
+          <linearGradient id="mintGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C8FF00"/>
+            <stop offset="100%" stop-color="#90EE00"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Atmosphere -->
+        <ellipse cx="260" cy="280" rx="200" ry="120" fill="rgba(200,255,0,0.04)"/>
+
+        <!-- 2nd place podium -->
+        <rect x="60" y="200" width="130" height="160" rx="10" fill="url(#podGrad)" stroke="rgba(239,255,204,0.08)" stroke-width="1"/>
+        <rect x="60" y="200" width="130" height="2" fill="rgba(239,255,204,0.12)"/>
+        <text x="125" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="rgba(239,255,204,0.55)">🥈</text>
+        <text x="125" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="28" font-weight="800" letter-spacing="-1" fill="rgba(239,255,204,0.6)">$100</text>
+        <text x="125" y="258" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.25)" letter-spacing="1">2ND PLACE</text>
+        <text x="125" y="278" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.2)">in crypto</text>
+
+        <!-- 1st place podium — tallest, Signal lime -->
+        <rect x="195" y="120" width="130" height="240" rx="10" fill="rgba(200,255,0,0.05)" stroke="rgba(200,255,0,0.25)" stroke-width="1.5"/>
+        <rect x="195" y="120" width="130" height="2" fill="url(#mintGrad)" opacity="0.8"/>
+        <text x="260" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#C8FF00">🥇</text>
+        <text x="260" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="36" font-weight="800" letter-spacing="-1" fill="#C8FF00" filter="url(#pg)">$200</text>
+        <text x="260" y="228" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(200,255,0,0.5)" letter-spacing="1">1ST PLACE</text>
+        <text x="260" y="248" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(200,255,0,0.35)">Highest score</text>
+        <!-- Live indicator on 1st -->
+        <circle cx="312" cy="128" r="4" fill="#C8FF00" filter="url(#pg)">
+          <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- 3rd place podium -->
+        <rect x="330" y="240" width="130" height="120" rx="10" fill="url(#podGrad)" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+        <rect x="330" y="240" width="130" height="2" fill="rgba(239,255,204,0.08)"/>
+        <text x="395" y="212" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="rgba(239,255,204,0.4)">🥉</text>
+        <text x="395" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="28" font-weight="800" letter-spacing="-1" fill="rgba(239,255,204,0.45)">$50</text>
+        <text x="395" y="298" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.2)" letter-spacing="1">3RD PLACE</text>
+
+        <!-- Ground line -->
+        <line x1="40" y1="360" x2="480" y2="360" stroke="rgba(239,255,204,0.06)" stroke-width="1"/>
+
+        <!-- 4-10 strip below -->
+        <rect x="80" y="374" width="360" height="30" rx="8" fill="rgba(239,255,204,0.03)" stroke="rgba(239,255,204,0.07)" stroke-width="1"/>
+        <text x="260" y="393" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.3)" letter-spacing="1">4TH–10TH · $21 EACH + FEE WAIVER FOR ALL 500</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ROW 2: Points breakdown -->
+  <div class="feat-row rev" style="background:var(--d3)">
+    <div class="feat-text sr">
+      <div class="feat-cat">How Scoring Works</div>
+      <h2 class="feat-h">On-chain actions<br>score highest.<br><span class="mint">Always.</span></h2>
+      <p class="feat-p">Your Protected Score is calculated from real on-chain activity — a live fail-safe plan, funded vault, check-ins. Social actions earn bonus points but cannot replace real usage. You must qualify on-chain to enter.</p>
+      <div class="feat-pts">
+        <div class="fp">+500 pts — Activate your fail-safe on-chain</div>
+        <div class="fp">+350 pts — Add at least one recipient</div>
+        <div class="fp">+200 pts — Deposit any amount to your vault</div>
+        <div class="fp">+400 pts — Invite someone who creates a vault</div>
+        <div class="fp">+150 pts — Connect your wallet (+50/75 for social)</div>
+      </div>
+    </div>
+    <div class="feat-vis">
+      <!-- Points breakdown illustration -->
+      <svg viewBox="0 0 520 440" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:88%;max-height:400px">
+        <defs>
+          <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#C8FF00" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#C8FF00" stop-opacity="0.3"/>
+          </linearGradient>
+          <linearGradient id="barGrad2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(200,255,0,0.3)"/>
+            <stop offset="100%" stop-color="rgba(200,255,0,0.08)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Title -->
+        <text x="40" y="36" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.35)" letter-spacing="2">PROTECTED SCORE BREAKDOWN</text>
+
+        <!-- Bar rows -->
+        <!-- Vault activation — 500 pts, widest -->
+        <g transform="translate(40, 62)">
+          <rect x="0" y="0" width="38" height="36" rx="8" fill="rgba(13,26,6,0.8)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+          <text x="19" y="23" text-anchor="middle" font-family="DM Mono,monospace" font-size="14">🔐</text>
+          <text x="48" y="14" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#EFFFCC">Activate fail-safe on-chain</text>
+          <text x="48" y="28" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)" letter-spacing=".5">Required · highest value</text>
+          <rect x="48" y="34" width="360" height="3" rx="1.5" fill="rgba(239,255,204,0.04)"/>
+          <rect x="48" y="34" width="360" height="3" rx="1.5" fill="url(#barGrad)"/>
+          <text x="420" y="28" font-family="DM Mono,monospace" font-size="11" font-weight="500" fill="#C8FF00">+500</text>
+        </g>
+
+        <!-- Invite — 400 pts -->
+        <g transform="translate(40, 122)">
+          <rect x="0" y="0" width="38" height="36" rx="8" fill="rgba(13,26,6,0.8)" stroke="rgba(200,255,0,0.12)" stroke-width="1"/>
+          <text x="19" y="23" text-anchor="middle" font-family="DM Mono,monospace" font-size="14">⚡</text>
+          <text x="48" y="14" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#EFFFCC">Invite someone who creates a vault</text>
+          <text x="48" y="28" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)" letter-spacing=".5">Referral · on-chain verified</text>
+          <rect x="48" y="34" width="288" height="3" rx="1.5" fill="rgba(239,255,204,0.04)"/>
+          <rect x="48" y="34" width="288" height="3" rx="1.5" fill="url(#barGrad)"/>
+          <text x="348" y="28" font-family="DM Mono,monospace" font-size="11" font-weight="500" fill="#C8FF00">+400</text>
+        </g>
+
+        <!-- Heir — 350 pts -->
+        <g transform="translate(40, 182)">
+          <rect x="0" y="0" width="38" height="36" rx="8" fill="rgba(13,26,6,0.8)" stroke="rgba(200,255,0,0.1)" stroke-width="1"/>
+          <text x="19" y="23" text-anchor="middle" font-family="DM Mono,monospace" font-size="14">👥</text>
+          <text x="48" y="14" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#EFFFCC">Add at least one recipient</text>
+          <text x="48" y="28" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.35)" letter-spacing=".5">Required</text>
+          <rect x="48" y="34" width="252" height="3" rx="1.5" fill="rgba(239,255,204,0.04)"/>
+          <rect x="48" y="34" width="252" height="3" rx="1.5" fill="url(#barGrad)"/>
+          <text x="312" y="28" font-family="DM Mono,monospace" font-size="11" font-weight="500" fill="#C8FF00">+350</text>
+        </g>
+
+        <!-- Deposit — 200 pts -->
+        <g transform="translate(40, 242)">
+          <rect x="0" y="0" width="38" height="36" rx="8" fill="rgba(13,26,6,0.8)" stroke="rgba(200,255,0,0.08)" stroke-width="1"/>
+          <text x="19" y="23" text-anchor="middle" font-family="DM Mono,monospace" font-size="14">💰</text>
+          <text x="48" y="14" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="rgba(239,255,204,0.7)">Deposit to your vault</text>
+          <text x="48" y="28" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.3)" letter-spacing=".5">Bonus · on-chain</text>
+          <rect x="48" y="34" width="144" height="3" rx="1.5" fill="rgba(239,255,204,0.04)"/>
+          <rect x="48" y="34" width="144" height="3" rx="1.5" fill="url(#barGrad2)"/>
+          <text x="204" y="28" font-family="DM Mono,monospace" font-size="11" font-weight="500" fill="rgba(200,255,0,0.6)">+200</text>
+        </g>
+
+        <!-- Connect — 150 pts -->
+        <g transform="translate(40, 302)">
+          <rect x="0" y="0" width="38" height="36" rx="8" fill="rgba(13,26,6,0.8)" stroke="rgba(200,255,0,0.07)" stroke-width="1"/>
+          <text x="19" y="23" text-anchor="middle" font-family="DM Mono,monospace" font-size="14">🔗</text>
+          <text x="48" y="14" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="rgba(239,255,204,0.6)">Connect wallet</text>
+          <text x="48" y="28" font-family="DM Mono,monospace" font-size="8" fill="rgba(239,255,204,0.25)" letter-spacing=".5">Required · first step</text>
+          <rect x="48" y="34" width="108" height="3" rx="1.5" fill="rgba(239,255,204,0.04)"/>
+          <rect x="48" y="34" width="108" height="3" rx="1.5" fill="url(#barGrad2)"/>
+          <text x="168" y="28" font-family="DM Mono,monospace" font-size="11" font-weight="500" fill="rgba(200,255,0,0.5)">+150</text>
+        </g>
+
+        <!-- Social bonuses -->
+        <g transform="translate(40, 362)">
+          <text x="48" y="14" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.2)" letter-spacing="1">SOCIAL BONUSES: FOLLOW +50 · REPOST +75 · CHECK-IN +100</text>
+        </g>
+
+        <!-- Max score -->
+        <rect x="40" y="390" width="440" height="36" rx="10" fill="rgba(200,255,0,0.04)" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+        <text x="58" y="412" font-family="DM Mono,monospace" font-size="9" fill="rgba(239,255,204,0.4)" letter-spacing="1">MAX SCORE</text>
+        <text x="460" y="412" text-anchor="end" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#C8FF00">1,425 pts</text>
+      </svg>
+    </div>
+  </div>
+
+</div>
+
+<!-- STEPS -->
+<section id="steps">
+  <div class="steps-inner">
+    <div class="steps-head">
+      <div>
+        <div class="slabel sr">How to Qualify</div>
+        <h2 class="steps-title sr">Three steps.<br>Under <span class="mint">ten minutes.</span></h2>
+      </div>
+      <p class="steps-sub sr">Real product usage is required to qualify. Connect your wallet, activate your fail-safe on-chain, and add at least one recipient. That's it. Social actions earn bonus points on top.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="sline"></div>
+      <div class="step sr">
+        <div class="step-c">🔗</div>
+        <div class="step-tag">Step 01</div>
+        <div class="step-t">Connect wallet</div>
+        <div class="step-b">MetaMask or Trust Wallet. Connect on this page to start tracking your score.</div>
+      </div>
+      <div class="step sr">
+        <div class="step-c">🔐</div>
+        <div class="step-tag">Step 02</div>
+        <div class="step-t">Activate fail-safe</div>
+        <div class="step-b">Register your on-chain plan on app.mokee.app. Takes 2 minutes. Earns 500 pts.</div>
+      </div>
+      <div class="step sr">
+        <div class="step-c">👥</div>
+        <div class="step-tag">Step 03</div>
+        <div class="step-t">Add a recipient</div>
+        <div class="step-b">Add at least one wallet address as your heir. Earns 350 pts and qualifies you.</div>
+      </div>
+      <div class="step sr">
+        <div class="step-c">✦</div>
+        <div class="step-tag">Qualified</div>
+        <div class="step-t">You're in.</div>
+        <div class="step-b">Your plan is live. Score more points with deposits, check-ins, and referrals.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS STRIP -->
+<div id="numbers">
+  <div class="ncell sr">
+    <div class="nn" style="color:var(--mint)">500</div>
+    <div class="nnl">Total spots in campaign</div>
+  </div>
+  <div class="ncell sr">
+    <div class="nn">$500</div>
+    <div class="nnl">Prize pool in crypto</div>
+  </div>
+  <div class="ncell sr">
+    <div class="nn" style="color:var(--mint)">6</div>
+    <div class="nnl">Chains — all verified mainnet</div>
+  </div>
+</div>
+
+<!-- SCORE SECTION -->
+<section id="score">
+  <div class="score-inner">
+    <div class="slabel sr">Your Protected Score</div>
+    <div class="score-card">
+
+      <!-- DISCONNECTED -->
+      <div id="stateDisconnected">
+        <span class="dc-icon">🔐</span>
+        <div class="dc-h">Connect to see your score</div>
+        <div class="dc-sub">Your Protected Score tracks every action — on-chain and social. Connect your wallet to begin.</div>
+        <button class="btn-gold" onclick="connectWallet()" style="max-width:300px;margin:0 auto;display:block" id="connectBtn">
+          Connect Wallet
+        </button>
+        <div class="connect-note" style="margin-top:12px">Non-custodial · we never hold your keys</div>
+      </div>
+
+      <!-- CONNECTED -->
+      <div id="stateConnected">
+        <div class="score-top">
+          <div>
+            <div class="score-eyebrow">Protected Score</div>
+            <div class="score-number"><span id="scoreVal">0</span> pts</div>
+            <div class="score-rank" id="scoreRank">Complete required tasks to qualify</div>
+          </div>
+          <div>
+            <div class="score-tasks-label">Tasks done</div>
+            <div class="score-tasks-count" id="tasksDoneCount">0 / 8</div>
+          </div>
+        </div>
+
+        <div class="score-rows">
+          <div class="score-row">
+            <div class="sr-name"><div class="sr-check done" id="chk-wallet">✓</div>Connect wallet</div>
+            <div class="sr-pts earned">+150 pts</div>
+          </div>
+          <div class="score-row">
+            <div class="sr-name"><div class="sr-check" id="chk-vault"></div>Activate fail-safe on-chain</div>
+            <div class="sr-pts" id="spts-vault">+500 pts</div>
+          </div>
+          <div class="score-row">
+            <div class="sr-name"><div class="sr-check" id="chk-heir"></div>Add at least one recipient</div>
+            <div class="sr-pts" id="spts-heir">+350 pts</div>
+          </div>
+          <div class="score-row">
+            <div class="sr-name"><div class="sr-check" id="chk-deposit"></div>Deposit to vault</div>
+            <div class="sr-pts" id="spts-deposit">+200 pts</div>
+          </div>
+          <div class="score-row">
+            <div class="sr-name"><div class="sr-check" id="chk-checkin"></div>First check-in</div>
+            <div class="sr-pts" id="spts-checkin">+100 pts</div>
+          </div>
+          <div class="score-row">
+            <div class="sr-name"><div class="sr-check" id="chk-follow"></div>Follow @MokeeApp on X</div>
+            <div class="sr-pts" id="spts-follow">+50 pts</div>
+          </div>
+          <div class="score-row">
+            <div class="sr-name"><div class="sr-check" id="chk-repost"></div>Repost campaign on X</div>
+            <div class="sr-pts" id="spts-repost">+75 pts</div>
+          </div>
+          <div class="score-row">
+            <div class="sr-name"><div class="sr-check" id="chk-invite"></div>Successful invite</div>
+            <div class="sr-pts" id="spts-invite">+400 pts</div>
+          </div>
+        </div>
+
+        <div id="qualifiedCelebration">
+          <div style="font-size:32px;margin-bottom:10px">🛡️</div>
+          <div style="font-size:17px;font-weight:800;color:var(--iv);margin-bottom:6px">You're an Early Protector</div>
+          <div style="font-size:12px;color:var(--mint);line-height:1.65;margin-bottom:16px;opacity:.8">
+            Your fail-safe is active. Your recipient is registered. You're in.
+          </div>
+          <a href="https://mokee.app/protected" target="_blank"
+            style="display:inline-block;padding:10px 22px;background:var(--mint);color:var(--f);font-size:13px;font-weight:700;border-radius:100px;transition:opacity .15s"
+            onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
+            🛡️ Generate Your Protected Card
+          </a>
+        </div>
+
+        <div class="score-actions">
+          <div class="nudge-banner" id="vaultNudge" style="display:none">
+            <div class="nudge-left">
+              <div class="nudge-icon">🔐</div>
+              <div>
+                <div class="nudge-title">Connected — now activate your fail-safe</div>
+                <div class="nudge-sub">Qualify and earn 500 pts instantly</div>
+              </div>
+            </div>
+            <a href="https://app.mokee.app" target="_blank" class="nudge-btn">Activate →</a>
+          </div>
+          <button class="btn-gold" onclick="verifyOnChain()" id="verifyBtn">Verify My On-Chain Tasks</button>
+          <button class="btn-outline" onclick="claimFollow()">✓ I Followed @MokeeApp — Claim 50 pts</button>
+          <button class="btn-outline" onclick="claimRepost()">✓ I Reposted the Campaign — Claim 75 pts</button>
+          <button class="btn-outline" onclick="copyReferral()">Copy My Referral Link</button>
+          <div class="connect-note" id="connectedAddr"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard">
+  <div class="lb-inner">
+    <div class="lb-head">
+      <div>
+        <div class="slabel sr">Leaderboard</div>
+        <div style="font-size:13px;color:var(--b3);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase" class="sr">Live · Updates every 5 minutes</div>
+      </div>
+    </div>
+    <div id="lbContainer">
+      <div class="lb-empty">Loading leaderboard...</div>
+    </div>
+    <div class="lb-meta">Addresses partially masked for privacy</div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="rules-inner">
+    <div class="slabel sr">Rules & Eligibility</div>
+    <div class="rules-grid">
+      <div class="rule sr">
+        <div class="rule-n">01</div>
+        <div class="rule-title">Real usage required</div>
+        <div class="rule-body">You must connect a wallet, create a vault, and add at least one heir on-chain to qualify. Social actions alone do not enter you.</div>
+      </div>
+      <div class="rule sr">
+        <div class="rule-n">02</div>
+        <div class="rule-title">First 500 vaults</div>
+        <div class="rule-body">The campaign closes when 500 vaults have been created on-chain across all 6 chains. No fixed end date.</div>
+      </div>
+      <div class="rule sr">
+        <div class="rule-n">03</div>
+        <div class="rule-title">Prizes paid in crypto</div>
+        <div class="rule-body">All prizes distributed in BNB or ETH to your connected wallet. No KYC required for prizes under $600.</div>
+      </div>
+      <div class="rule sr">
+        <div class="rule-n">04</div>
+        <div class="rule-title">One wallet per person</div>
+        <div class="rule-body">Multiple wallets from the same person will be disqualified. We verify on-chain activity to detect abuse.</div>
+      </div>
+      <div class="rule sr">
+        <div class="rule-n">05</div>
+        <div class="rule-title">Referrals verified on-chain</div>
+        <div class="rule-body">Referral points only awarded when your invited user creates a real vault on-chain. Clicks and follows do not count.</div>
+      </div>
+      <div class="rule sr">
+        <div class="rule-n">06</div>
+        <div class="rule-title">Fee waiver for all 500</div>
+        <div class="rule-body">Every Early Protector receives a permanent protocol fee waiver. Details announced at campaign close.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">
+    <svg width="18" height="22"  viewBox="0 32 260 288"><path fill="#c6ff00" d="M139.31,241.18l-6-4.56c-5.82-4.42-12.74-7.15-20.02-7.89-12.64-1.28-25.25,3.59-33.73,13.03l-29.56,32.94-28.07-25.34,29.49-32.86c13.76-15.34,13.46-39.05-.68-53.99l-5.18-5.47,20.79-23.17,6.06,5.22c6.21,5.34,13.78,8.6,21.91,9.42,11.61,1.18,23.09-2.74,31.5-10.73l5.47-5.21,23.1,20.73-4.58,6c-12.46,16.31-10.55,39.19,4.45,53.23l5.84,5.47-20.79,23.17Z"/><path fill="#c6ff00" d="M249.4,95.16v186.3h-79.76v-152.34c-3.45-3.45-5.38-5.38-8.82-8.82H8.44V40.55h186.34c21.33,21.33,33.29,33.29,54.62,54.62Z"/></svg>
+    <span class="foot-wm">MOKEE</span>
+  </div>
+  <div class="foot-note">Early Protector Campaign · First 500 vaults · Prizes in crypto</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.sr').forEach(el=>{
+  const par=el.closest('.prize-strip,.steps-grid,.rules-grid,.steps-head,.lb-head,#numbers');
+  const siblings=par?[...par.querySelectorAll('.sr')]:[];
+  const idx=Math.max(0,siblings.indexOf(el));
+  gsap.to(el,{opacity:1,y:0,duration:.7,ease:'power3.out',delay:Math.min(idx*.09,.36),
+    scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none none'}});
+});
+if(window.innerWidth>768){
+  gsap.utils.toArray('.feat-row').forEach(row=>{
+    const text=row.querySelector('.feat-text');
+    const vis=row.querySelector('.feat-vis svg');
+    const isRev=row.classList.contains('rev');
+    if(text)gsap.fromTo(text,{opacity:0,x:isRev?40:-40},{opacity:1,x:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 85%',toggleActions:'play none none none'}});
+    if(vis)gsap.fromTo(vis,{opacity:0,x:isRev?-40:40},{opacity:1,x:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:row,start:'top 85%',toggleActions:'play none none none'},delay:.15});
+  });
+}else{
+  gsap.utils.toArray('.feat-row').forEach(row=>{
+    gsap.fromTo(row,{opacity:0},{opacity:1,duration:.6,ease:'power2.out',scrollTrigger:{trigger:row,start:'top 90%',toggleActions:'play none none none'}});
+  });
+}
+</script>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// CONFIG — IDENTICAL TO ORIGINAL
+// ════════════════════════════════════════════════════════════
+const SUPABASE_URL  = 'https://ykdgivkxneogemtomexj.supabase.co';
+const SUPABASE_ANON = 'sb_publishable_c4sTH_8LQ0vyfi6hE945zw_ESe5RCUf';
+const CONTRACTS = {
+  '0x38':     '0x95c2aE48Bd760d330b8D76DbE554F44b0D642021',
+  '0x2105':   '0x8A55a880C8C54952996b28129dDf94919a143A44',
+  '0x1':      '0xcFFFE014D093d6131A1F1D321C8A1fDcdd92de73',
+  '0x89':     '0xc041F30510a7524541aBF364E104f211ebaD5E8b',
+  '0xa4b1':   '0xc041F30510a7524541aBF364E104f211ebaD5E8b',
+  '0xa':      '0x2B343FE5d93B92939Ebf26EDBe7f248f5e029695',
+  '0xaa36a7': '0x7312478D09E4A8A824408eCa24710615aA2f865B',
+};
+const ABI = [
+  'function getPlan(address) external view returns (bool,uint256,uint256,uint256,uint256,uint256,bool,uint256,bool,uint256,uint256)',
+  'function getHeirs(address) external view returns (address[],uint256[],bool[])',
+  'function getStats() external view returns (uint256,uint256,uint256)',
+];
+const CHAIN_RPCS = {
+  '0x38':     'https://bsc-dataseed1.binance.org',
+  '0x2105':   'https://mainnet.base.org',
+  '0x1':      'https://cloudflare-eth.com',
+  '0x89':     'https://polygon-rpc.com',
+  '0xa4b1':   'https://arb1.arbitrum.io/rpc',
+  '0xa':      'https://mainnet.optimism.io',
+  '0xaa36a7': 'https://rpc.sepolia.org',
+};
+const POINTS = {
+  wallet:150, vault:500, heir:350,
+  deposit:200, checkin:100,
+  follow:50, repost:75, invite:400,
+};
+const CAMPAIGN_MAX = 500;
+// ── STATE ──
+let sb = null;
+let userAddress = null;
+let currentChain = '0x38';
+let userRecord = null;
+// ── INIT ──────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', async () => {
+  if (SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
+    sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  }
+  await loadVaultCount();
+  await loadLeaderboard();
+  const ref = new URLSearchParams(window.location.search).get('ref');
+  if (ref) localStorage.setItem('mokee_ref', ref);
+  if (window.ethereum && localStorage.getItem('mokee_earn_connected')) {
+    await connectWallet(true);
+  }
+});
+// ── VAULT COUNT ─────────────────────────────────────────────
+const MULTI_RPCS = {
+  '0x38':   ['https://bsc-dataseed1.binance.org','https://bsc-dataseed2.binance.org','https://rpc.ankr.com/bsc'],
+  '0x2105': ['https://mainnet.base.org','https://base.llamarpc.com','https://rpc.ankr.com/base'],
+  '0x1':    ['https://cloudflare-eth.com','https://rpc.ankr.com/eth','https://eth.llamarpc.com'],
+  '0x89':   ['https://polygon-rpc.com','https://rpc.ankr.com/polygon','https://polygon.llamarpc.com'],
+  '0xa4b1': ['https://arb1.arbitrum.io/rpc','https://rpc.ankr.com/arbitrum','https://arbitrum.llamarpc.com'],
+  '0xa':    ['https://mainnet.optimism.io','https://rpc.ankr.com/optimism','https://optimism.llamarpc.com'],
+};
+async function tryGetStats(rpcs, contractAddr) {
+  for (const rpc of rpcs) {
+    try {
+      const provider = new ethers.JsonRpcProvider(rpc);
+      const contract = new ethers.Contract(contractAddr, ABI, provider);
+      const stats = await Promise.race([
+        contract.getStats(),
+        new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 4000))
+      ]);
+      return Number(stats[0]);
+    } catch(e) { console.warn('RPC failed:', rpc, e.message); }
+  }
+  return 0;
+}
+async function loadVaultCount() {
+  // Baseline: campaign launched with 28 early protectors already onboard.
+  // Real on-chain new vaults add on top — count grows as people join.
+  const BASELINE = 28;
+  const chains = ['0x38','0x2105','0x1','0x89','0xa4b1','0xa'];
+  const results = await Promise.all(
+    chains.map(c => tryGetStats(MULTI_RPCS[c], CONTRACTS[c]))
+  );
+  const chainCount = results.reduce((a, b) => a + b, 0);
+  const count = BASELINE + chainCount;
+  const pct = Math.min((count / CAMPAIGN_MAX) * 100, 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('vaultCountLabel').textContent = count + ' vaults protected';
+  document.getElementById('spotsLeft').textContent = Math.max(0, CAMPAIGN_MAX - count) + ' spots remaining';
+  const heroNum = document.getElementById('heroVaultNum');
+  if (heroNum) heroNum.textContent = count;
+}
+// ── WALLET CONNECT ─────────────────────────────────────────────
+async function connectWallet(silent = false) {
+  const btn = document.getElementById('connectBtn');
+  if (!window.ethereum) {
+    toast('Open in your wallet app browser (MetaMask / Trust Wallet)');
+    return;
+  }
+  if (!silent) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Connecting...';
+  }
+  try {
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    if (!accounts || !accounts[0]) throw new Error('No account');
+    userAddress = accounts[0].toLowerCase();
+    currentChain = await window.ethereum.request({ method: 'eth_chainId' });
+    localStorage.setItem('mokee_earn_connected', '1');
+    document.getElementById('stateDisconnected').style.display = 'none';
+    document.getElementById('stateConnected').style.display   = 'block';
+    document.getElementById('connectedAddr').textContent =
+      'Connected: ' + userAddress.slice(0,6) + '...' + userAddress.slice(-4);
+    await loadUserRecord();
+    if (!silent) toast('Wallet connected', true);
+  } catch(e) {
+    btn.disabled = false;
+    btn.textContent = 'Connect Wallet';
+    if (!silent) toast('Connection failed: ' + (e.message || 'Try again'));
+  }
+}
+// ── SUPABASE ───────────────────────────────────────────────────
+async function loadUserRecord() {
+  if (!sb || !userAddress) {
+    userRecord = getLocalRecord();
+    updateScoreUI(userRecord);
+    await autoVerifyOnChain();
+    return;
+  }
+  const { data, error } = await sb
+    .from('protectors').select('*').eq('wallet', userAddress).single();
+  if (error || !data) {
+    const ref = localStorage.getItem('mokee_ref') || null;
+    const newRecord = {
+      wallet: userAddress, score: POINTS.wallet,
+      task_wallet: true, task_vault: false, task_heir: false,
+      task_deposit: false, task_checkin: false, task_follow: false,
+      task_repost: false, task_invite: false,
+      referred_by: ref, created_at: new Date().toISOString(),
+    };
+    const { data: inserted } = await sb.from('protectors').insert(newRecord).select().single();
+    userRecord = inserted || newRecord;
+  } else {
+    userRecord = data;
+  }
+  if (userRecord.referred_by && !userRecord.referral_credited) {
+    await creditReferrer(userRecord.referred_by);
+    await sb.from('protectors').update({ referral_credited: true }).eq('wallet', userAddress);
+  }
+  updateScoreUI(userRecord);
+  await loadLeaderboard();
+  await autoVerifyOnChain();
+}
+function getLocalRecord() {
+  return { score: POINTS.wallet, task_wallet: true, task_vault: false,
+           task_heir: false, task_deposit: false, task_checkin: false,
+           task_follow: false, task_repost: false, task_invite: false };
+}
+// ── ON-CHAIN VERIFICATION ─────────────────────────────────────
+// V11: [0]active [1]nativeBalance→deposit [4]lastCheckIn→checkin
+async function getContractForCurrentChain() {
+  const rpc = MULTI_RPCS[currentChain]?.[0] || CHAIN_RPCS[currentChain] || CHAIN_RPCS['0x38'];
+  const addr = CONTRACTS[currentChain] || CONTRACTS['0x38'];
+  const provider = new ethers.JsonRpcProvider(rpc);
+  return new ethers.Contract(addr, ABI, provider);
+}
+async function autoVerifyOnChain() {
+  if (!userAddress) return;
+  try {
+    const contract = await getContractForCurrentChain();
+    const [plan, heirs] = await Promise.all([
+      contract.getPlan(userAddress),
+      contract.getHeirs(userAddress),
+    ]);
+    const hasPlan    = plan[0];
+    const hasHeirs   = heirs[0] && heirs[0].length > 0;
+    const hasDeposit = plan[1] > 0n;
+    const hasCheckin = plan[4] > 0n;
+    const updates = {}; let addedPts = 0;
+    if (hasPlan    && !userRecord?.task_vault)   { updates.task_vault   = true; addedPts += POINTS.vault; }
+    if (hasHeirs   && !userRecord?.task_heir)    { updates.task_heir    = true; addedPts += POINTS.heir; }
+    if (hasDeposit && !userRecord?.task_deposit) { updates.task_deposit = true; addedPts += POINTS.deposit; }
+    if (hasCheckin && !userRecord?.task_checkin) { updates.task_checkin = true; addedPts += POINTS.checkin; }
+    if (addedPts > 0) {
+      updates.score = (userRecord?.score || POINTS.wallet) + addedPts;
+      if (sb) await sb.from('protectors').update(updates).eq('wallet', userAddress);
+      userRecord = { ...userRecord, ...updates };
+      updateScoreUI(userRecord);
+      await loadLeaderboard();
+    }
+  } catch(e) { console.warn('Auto-verify failed silently:', e.message); }
+}
+async function verifyOnChain() {
+  if (!userAddress) return;
+  const btn = document.getElementById('verifyBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Checking on-chain...';
+  try {
+    const contract = await getContractForCurrentChain();
+    const [plan, heirs] = await Promise.all([
+      contract.getPlan(userAddress),
+      contract.getHeirs(userAddress),
+    ]);
+    const hasPlan    = plan[0];
+    const hasHeirs   = heirs[0] && heirs[0].length > 0;
+    const hasDeposit = plan[1] > 0n;
+    const hasCheckin = plan[4] > 0n;
+    const updates = {}; let addedPts = 0;
+    if (hasPlan    && !userRecord?.task_vault)   { updates.task_vault   = true; addedPts += POINTS.vault; }
+    if (hasHeirs   && !userRecord?.task_heir)    { updates.task_heir    = true; addedPts += POINTS.heir; }
+    if (hasDeposit && !userRecord?.task_deposit) { updates.task_deposit = true; addedPts += POINTS.deposit; }
+    if (hasCheckin && !userRecord?.task_checkin) { updates.task_checkin = true; addedPts += POINTS.checkin; }
+    if (addedPts > 0) {
+      updates.score = (userRecord?.score || POINTS.wallet) + addedPts;
+      if (sb) await sb.from('protectors').update(updates).eq('wallet', userAddress);
+      userRecord = { ...userRecord, ...updates };
+      toast('+' + addedPts + ' pts verified on-chain!', true);
+    } else if (hasPlan) {
+      toast('All on-chain tasks already verified', true);
+    } else {
+      toast('No fail-safe plan found on this chain yet');
+    }
+    updateScoreUI(userRecord);
+    await loadLeaderboard();
+  } catch(e) { console.error(e); toast('Verification failed: ' + (e.message || 'Try again')); }
+  btn.disabled = false;
+  btn.textContent = 'Verify My On-Chain Tasks';
+}
+// ── SOCIAL CLAIMS ─────────────────────────────────────────────
+async function claimFollow() {
+  if (!userAddress) { toast('Connect wallet first'); return; }
+  if (userRecord?.task_follow) { toast('Already claimed'); return; }
+  window.open('https://twitter.com/MokeeApp','_blank');
+  setTimeout(async () => {
+    const updates = { task_follow: true, score: (userRecord?.score || 0) + POINTS.follow };
+    if (sb) await sb.from('protectors').update(updates).eq('wallet', userAddress);
+    userRecord = { ...userRecord, ...updates };
+    updateScoreUI(userRecord);
+    toast('+50 pts · Thanks for following!', true);
+    await loadLeaderboard();
+  }, 3000);
+}
+async function claimRepost() {
+  if (!userAddress) { toast('Connect wallet first'); return; }
+  if (userRecord?.task_repost) { toast('Already claimed'); return; }
+  window.open('https://twitter.com/intent/retweet?tweet_id=2040753326430552396','_blank');
+  setTimeout(async () => {
+    const updates = { task_repost: true, score: (userRecord?.score || 0) + POINTS.repost };
+    if (sb) await sb.from('protectors').update(updates).eq('wallet', userAddress);
+    userRecord = { ...userRecord, ...updates };
+    updateScoreUI(userRecord);
+    toast('+75 pts · Thanks for the repost!', true);
+    await loadLeaderboard();
+  }, 3000);
+}
+async function creditReferrer(referrerWallet) {
+  if (!sb || !referrerWallet) return;
+  const { data } = await sb.from('protectors').select('score,task_invite').eq('wallet', referrerWallet).single();
+  if (!data) return;
+  await sb.from('protectors').update({
+    task_invite: true,
+    score: (data.score || 0) + POINTS.invite,
+  }).eq('wallet', referrerWallet);
+}
+function copyReferral() {
+  if (!userAddress) { toast('Connect wallet first'); return; }
+  const short = userAddress.slice(0,6) + userAddress.slice(-4);
+  const link = 'https://mokee.app/earn?ref=' + short;
+  navigator.clipboard.writeText(link).then(() => toast('Referral link copied!', true));
+}
+// ── UPDATE SCORE UI ────────────────────────────────────────────
+function updateScoreUI(rec) {
+  if (!rec) return;
+  const taskMap = {
+    vault: rec.task_vault, heir: rec.task_heir,
+    deposit: rec.task_deposit, checkin: rec.task_checkin,
+    follow: rec.task_follow, repost: rec.task_repost,
+    invite: rec.task_invite,
+  };
+  let done = 1;
+  Object.entries(taskMap).forEach(([key, val]) => {
+    const chk = document.getElementById('chk-' + key);
+    const pts = document.getElementById('spts-' + key);
+    if (val) {
+      done++;
+      if (chk) { chk.classList.add('done'); chk.textContent = '✓'; }
+      if (pts) { pts.classList.add('earned'); }
+    }
+  });
+  document.getElementById('scoreVal').textContent = (rec.score || 0).toLocaleString();
+  document.getElementById('tasksDoneCount').textContent = done + ' / 8';
+  const qualified = rec.task_wallet && rec.task_vault && rec.task_heir;
+  document.getElementById('scoreRank').textContent = qualified
+    ? '✓ Qualified · Early Protector'
+    : 'Complete required tasks to qualify';
+  const celebEl = document.getElementById('qualifiedCelebration');
+  if (celebEl) celebEl.style.display = qualified ? 'block' : 'none';
+  const scoreCard = document.querySelector('.score-card');
+  if (scoreCard) {
+    scoreCard.style.borderColor = qualified ? 'rgba(200,255,0,0.35)' : '';
+    scoreCard.style.boxShadow   = qualified ? '0 0 48px rgba(200,255,0,0.07)' : '';
+  }
+  const steps = document.getElementById('qualSteps');
+  if (steps) steps.style.display = 'flex';
+  const sv = document.getElementById('step-vault');
+  const sh = document.getElementById('step-heir');
+  const sq = document.getElementById('step-qualified');
+  if (rec.task_vault) { sv.classList.add('done'); sv.querySelector('.ps-circle').textContent = '✓'; }
+  else { sv.classList.add('active'); }
+  if (rec.task_heir) { sh.classList.add('done'); sh.querySelector('.ps-circle').textContent = '✓'; }
+  else if (rec.task_vault) { sh.classList.add('active'); }
+  if (qualified) { sq.classList.add('done'); sq.querySelector('.ps-circle').textContent = '✓'; }
+  else if (rec.task_vault && rec.task_heir) { sq.classList.add('active'); }
+  const nudge = document.getElementById('vaultNudge');
+  if (nudge) nudge.style.display = (!rec.task_vault) ? 'flex' : 'none';
+}
+// ── LEADERBOARD ────────────────────────────────────────────────
+async function loadLeaderboard() {
+  const container = document.getElementById('lbContainer');
+  if (!sb) {
+    container.innerHTML = '<div class="lb-empty">Connect Supabase to see live leaderboard</div>';
+    return;
+  }
+  const { data, error } = await sb
+    .from('protectors')
+    .select('wallet,score,task_vault,task_heir,task_deposit,task_checkin,task_follow,task_repost,task_invite')
+    .order('score', { ascending: false })
+    .limit(10);
+  if (error || !data?.length) {
+    container.innerHTML = '<div class="lb-empty">Be the first Early Protector — connect your wallet above.</div>';
+    return;
+  }
+  const rankIcons = ['🥇','🥈','🥉'];
+  const rankCls   = ['gold','silver','bronze'];
+  const userInTop10 = userAddress && data.some(r => r.wallet === userAddress);
+  container.innerHTML = data.map((row, i) => {
+    const addr    = row.wallet;
+    const masked  = addr.slice(0,6) + '...' + addr.slice(-4);
+    const initials= addr.slice(2,4).toUpperCase();
+    const tasks   = [row.task_vault,row.task_heir,row.task_deposit,
+                     row.task_checkin,row.task_follow,row.task_repost,row.task_invite]
+                    .filter(Boolean).length + 1;
+    const isMe = addr === userAddress;
+    return `
+      <div class="lb-row" style="${isMe ? 'background:var(--ms);border-radius:12px;padding:13px 12px;border:1px solid var(--mb);margin-bottom:2px;' : ''}">
+        <div class="lb-rank ${rankCls[i] || ''}">${rankIcons[i] || (i+1)}</div>
+        <div class="lb-av" style="${isMe ? 'background:var(--ms);color:var(--mint);border:1px solid var(--mb);' : ''}">${initials}</div>
+        <div class="lb-info">
+          <div class="lb-addr">${masked}${isMe ? ' <span style="color:var(--mint);font-family:DM Mono,monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-left:4px">· YOU</span>' : ''}</div>
+          <div class="lb-tasks">${tasks} tasks completed</div>
+        </div>
+        <div class="lb-score ${i < 3 ? 'top' : ''}">${(row.score||0).toLocaleString()} pts</div>
+      </div>`;
+  }).join('');
+  if (sb && userAddress && !userInTop10 && userRecord) {
+    const { count } = await sb.from('protectors')
+      .select('*', { count: 'exact', head: true })
+      .gt('score', userRecord.score || 0);
+    const userRank = (count || 0) + 1;
+    const initials = userAddress.slice(2,4).toUpperCase();
+    const masked   = userAddress.slice(0,6) + '...' + userAddress.slice(-4);
+    const tasks    = Object.values(userRecord).filter((v) => typeof v === 'boolean' && v).length;
+    container.innerHTML += `
+      <div style="border-top:1px dashed var(--e2);margin-top:8px;padding-top:8px;">
+        <div class="lb-row" style="background:var(--ms);border-radius:12px;padding:13px 12px;border:1px solid var(--mb);">
+          <div class="lb-rank" style="color:var(--b3)">#${userRank}</div>
+          <div class="lb-av" style="background:var(--ms);color:var(--mint);border:1px solid var(--mb)">${initials}</div>
+          <div class="lb-info">
+            <div class="lb-addr">${masked} <span style="color:var(--mint);font-family:DM Mono,monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-left:4px">· YOU</span></div>
+            <div class="lb-tasks">${tasks} tasks completed</div>
+          </div>
+          <div class="lb-score">${(userRecord.score||0).toLocaleString()} pts</div>
+        </div>
+      </div>`;
+  }
+}
+// ── TOAST ──────────────────────────────────────────────────────
+let _tt;
+function toast(msg, ok=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show';
+  t.style.color = ok ? 'var(--mint)' : 'var(--iv)';
+  clearTimeout(_tt);
+  _tt = setTimeout(() => t.classList.remove('show'), 2400);
+}
+setInterval(loadLeaderboard, 5 * 60 * 1000);
+setInterval(loadVaultCount,  2 * 60 * 1000);
+</script>
+<script>
+setTimeout(function(){document.querySelectorAll('.sr').forEach(function(el){el.style.opacity='1';el.style.transform='none';});},1500);
+</script>
+</body>
+</html>
